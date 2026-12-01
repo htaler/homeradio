@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Home Radio</title>
 <meta name="theme-color" content="#14161a">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="64x64" href="/icons/favicon-64.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Radio">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <style>
 :root {
   --bg: #f4f2ee; --card: #ffffff; --ink: #1d1f23; --muted: #6b6f78; --line: #e3e0da;
@@ -92,6 +99,11 @@ dialog::backdrop { background: rgba(0,0,0,.45); }
 .ad-meta h3 { margin: 0 0 4px; font-size: 19px; line-height: 1.25; }
 .ad-meta .t { color: var(--muted); font-size: 14px; }
 .ad-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+#install-btn { font-size: 13px; padding: 6px 11px; color: var(--muted); }
+.inst { padding: 20px 22px 18px; }
+.inst h3 { margin: 0 0 10px; font-size: 18px; }
+.inst ol { margin: 0 0 8px; padding-left: 20px; } .inst li { margin: 4px 0; }
+.inst kbd { background: var(--chip); border-radius: 5px; padding: 1px 6px; font: inherit; font-size: 13.5px; }
 .ad-close { position: absolute; top: 8px; right: 8px; background: var(--chip); padding: 6px 11px; }
 .tracks { list-style: none; margin: 0; padding: 0 8px 12px; }
 .tracks li { display: flex; gap: 10px; align-items: baseline; padding: 9px 10px; border-radius: 8px; cursor: pointer; }
@@ -109,6 +121,7 @@ dialog::backdrop { background: rgba(0,0,0,.45); }
   <div class="top">
     <h1>📻 Home Radio</h1>
     <nav id="nav" hidden><a href="/" data-view="radio">Radio</a><a href="/plex" data-view="plex">Albums</a></nav>
+    <button id="install-btn" hidden title="Add Home Radio to your Dock or home screen">⬇ Install app</button>
   </div>
 
   <!-- ===== Radio view ===== -->
@@ -164,6 +177,7 @@ dialog::backdrop { background: rgba(0,0,0,.45); }
 </main>
 
 <dialog id="album"><div id="album-body"></div></dialog>
+<dialog id="install" style="width:min(460px, calc(100% - 24px))"><button class="ad-close" data-close>✕</button><div class="inst" id="install-body"></div></dialog>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -594,6 +608,62 @@ $("nav").addEventListener("click", (e) => {
   e.preventDefault(); showView(a.dataset.view, true);
 });
 window.addEventListener("popstate", () => showView(location.pathname.startsWith("/plex") ? "plex" : "radio"));
+
+// =====================================================================
+// Install as an app (Dock / home screen). Chrome & Edge give a real install prompt only on
+// HTTPS; on http://<NAS-IP> they still offer "Create shortcut… / Open as window", so the
+// button falls back to short per-browser steps.
+let installEvt = null;
+const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+if ("serviceWorker" in navigator && isSecureContext) navigator.serviceWorker.register("/sw.js").catch(() => {});
+window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvt = e; });
+window.addEventListener("appinstalled", () => { $("install-btn").hidden = true; $("install").close(); });
+$("install-btn").hidden = standalone();
+
+function installSteps() {
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const android = /Android/.test(ua);
+  const edge = /Edg\//.test(ua), chrome = /Chrome\//.test(ua) && !edge, firefox = /Firefox\//.test(ua);
+  const safari = /Safari\//.test(ua) && !chrome && !edge && !/CriOS|FxiOS|EdgiOS/.test(ua);
+  if (ios) return ["iPhone / iPad", [
+    "Tap <kbd>Share</kbd> (the square with the arrow).",
+    "Choose <kbd>Add to Home Screen</kbd>, then <kbd>Add</kbd>."]];
+  if (android) return ["Android", [
+    "Open the browser menu <kbd>⋮</kbd>.",
+    "Choose <kbd>Add to Home screen</kbd> (or <kbd>Install app</kbd>)."]];
+  if (safari) return ["Safari on Mac", [
+    "In the menu bar choose <kbd>File</kbd> → <kbd>Add to Dock…</kbd>",
+    "Click <kbd>Add</kbd>. It opens in its own window and shows up in Launchpad."]];
+  if (edge) return ["Edge", [
+    "Open the menu <kbd>…</kbd> → <kbd>Apps</kbd> → <kbd>Install this site as an app</kbd>.",
+    "If that's greyed out: <kbd>…</kbd> → <kbd>More tools</kbd> → <kbd>Pin to taskbar</kbd> / <kbd>Create shortcut</kbd>."]];
+  if (chrome) return ["Chrome", [
+    "Open the menu <kbd>⋮</kbd> → <kbd>Cast, save and share</kbd> → <kbd>Create shortcut…</kbd>",
+    "Tick <kbd>Open as window</kbd> and click <kbd>Create</kbd>.",
+    "On a Mac it lands in <kbd>~/Applications/Chrome Apps</kbd>. Open it, then right-click its Dock icon → <kbd>Options</kbd> → <kbd>Keep in Dock</kbd>."]];
+  if (firefox) return ["Firefox", [
+    "Firefox on desktop can't install web apps.",
+    "Open this page in Safari (<kbd>File</kbd> → <kbd>Add to Dock</kbd>) or Chrome instead."]];
+  return ["Your browser", ["Look in the browser menu for <kbd>Install</kbd>, <kbd>Add to Dock</kbd> or <kbd>Add to Home screen</kbd>."]];
+}
+
+$("install-btn").addEventListener("click", async () => {
+  if (installEvt) {                       // HTTPS + Chrome/Edge: the browser's own dialog
+    installEvt.prompt();
+    const { outcome } = await installEvt.userChoice;
+    installEvt = null;
+    if (outcome === "accepted") return;
+  }
+  const [who, steps] = installSteps();
+  $("install-body").innerHTML = `<h3>Install Home Radio</h3>
+    <div class="t" style="color:var(--muted);margin-bottom:10px">${esc(who)}: it gets its own icon and window, no more hunting through tabs.</div>
+    <ol>${steps.map(s => `<li>${s}</li>`).join("")}</ol>`;
+  $("install").showModal();
+});
+$("install").addEventListener("click", (e) => {
+  if (e.target === $("install") || e.target.closest("[data-close]")) $("install").close();
+});
 
 (async function init() {
   refresh(); setInterval(refresh, 3000);

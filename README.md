@@ -10,6 +10,7 @@ A small self-hosted web app that puts internet radio, your **Plex music library*
 - **Paste any link**: a stream URL, `.pls`/`.m3u`, a YouTube video or live stream, a **YouTube / YouTube Music playlist or album** (plays as a queue), or anything else [yt-dlp](https://github.com/yt-dlp/yt-dlp) understands. Plays audio only. Only the **link** (and a name) is saved for one-tap replay; the audio itself is streamed each time and never downloaded or stored.
 - **Now playing**: track titles from the AudioAddict and Radio Paradise APIs, or ICY stream metadata.
 - **"This device"**: play in the browser itself. Radio streams go straight from the station to the browser, and the server only steps in for YouTube and formats the browser can't play. Lock-screen controls via the Media Session API.
+- **Installable app**: an **⬇ Install app** button adds Home Radio to the Dock or home screen with its own icon and window (Safari *Add to Dock*, Chrome *Create shortcut → Open as window*, iOS *Add to Home Screen*). Over HTTPS, Chrome and Edge show their one-click install prompt instead. The service worker has no fetch handler, so streams never pass through it.
 - Per-speaker volume and stop; several speakers can play different things at once.
 - **Nothing is downloaded or stored**: audio is streamed and decoded in memory, and the server's data folder holds only settings and links (~100 KB).
 
