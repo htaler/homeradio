@@ -160,6 +160,32 @@ async def index(_):
     return web.FileResponse(HERE / "static" / "index.html", headers={"Cache-Control": "no-cache"})
 
 
+# ---------- installable app (Dock / home screen icon) ----------
+
+@routes.get("/manifest.webmanifest")
+async def manifest(_):
+    return web.FileResponse(HERE / "static" / "manifest.webmanifest",
+                            headers={"Content-Type": "application/manifest+json", "Cache-Control": "no-cache"})
+
+
+@routes.get("/sw.js")
+async def service_worker(_):
+    # Served from the root so its scope covers both / and /plex.
+    return web.FileResponse(HERE / "static" / "sw.js",
+                            headers={"Content-Type": "text/javascript", "Cache-Control": "no-cache"})
+
+
+@routes.get("/apple-touch-icon.png")
+@routes.get("/favicon.ico")
+async def root_icon(req):
+    # Safari and iOS ask for these at fixed root paths even with <link> tags present.
+    name = "apple-touch-icon.png" if "apple" in req.path else "favicon-64.png"
+    return web.FileResponse(HERE / "static" / "icons" / name, headers={"Cache-Control": "public, max-age=86400"})
+
+
+routes.static("/icons", HERE / "static" / "icons")
+
+
 @routes.get("/api/catalog")
 async def api_catalog(_):
     c = ctx.catalog
