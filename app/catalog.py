@@ -15,6 +15,8 @@ import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from directory import Directory
+
 UA = {"User-Agent": "home-radio/1.0"}
 CACHE_MAX_AGE = 7 * 24 * 3600
 
@@ -183,13 +185,15 @@ class Catalog:
         self.data, self.key = data, listen_key
         (data / "cache").mkdir(parents=True, exist_ok=True)
         self.saved_file = data / "stations.json"
+        self.pins_file = data / "pins.json"
+        self.directory = Directory(data / "cache" / "curated.json")
         self._lock = threading.Lock()
         self._track_cache = {}
 
     # --- AudioAddict ---
-    def channels(self, net):
+    def channels(self, net, force=False):
         cache = self.data / "cache" / f"{net}.json"
-        if cache.exists() and time.time() - cache.stat().st_mtime < CACHE_MAX_AGE:
+        if not force and cache.exists() and time.time() - cache.stat().st_mtime < CACHE_MAX_AGE:
             return json.loads(cache.read_text())
         try:
             data = [{"id": c["id"], "key": c["key"], "name": c["name"]}
@@ -198,7 +202,32 @@ class Catalog:
             cache.write_text(json.dumps(data))
             return data
         except Exception:
+            if force:
+                raise
             return json.loads(cache.read_text()) if cache.exists() else []
+
+    def aa_updated(self):
+        files = [self.data / "cache" / f"{n}.json" for n in NETWORKS]
+        return int(min((f.stat().st_mtime for f in files if f.exists()), default=0))
+
+    def update_aa(self):
+        """Re-fetch every network's channel list. -> {"added", "removed", "count", "errors"}."""
+        if not self.key:
+            raise ValueError("no AudioAddict listen key configured")
+        added, removed, errors, total = [], [], [], 0
+        for net, (name, _) in NETWORKS.items():
+            cache = self.data / "cache" / f"{net}.json"
+            old = {c["key"]: c["name"] for c in json.loads(cache.read_text())} if cache.exists() else {}
+            try:
+                new = {c["key"]: c["name"] for c in self.channels(net, force=True)}
+            except Exception as e:
+                errors.append(f"{name}: {e}")
+                total += len(old)
+                continue
+            total += len(new)
+            added += [f"{name} · {new[k]}" for k in sorted(new.keys() - old.keys())]
+            removed += [f"{name} · {old[k]}" for k in sorted(old.keys() - new.keys())]
+        return {"added": added, "removed": removed, "count": total, "errors": errors}
 
     def favorites(self):
         """DI.FM favorites from favorites.pls (exported from di.fm), matched by key or title."""
@@ -261,6 +290,46 @@ class Catalog:
         with self._lock:
             items = [s for s in self.saved() if s["id"] != sid]
             self.saved_file.write_text(json.dumps(items, indent=1, ensure_ascii=False))
+        self.set_pins([p for p in self.pins() if p["key"] != f"saved/{sid}"])
+
+    # --- "My stations": pinned sources, shared by every device ---
+    # A pin is {"key": "aa/di/deephouse" | "builtin/rp0" | "saved/<id>" | "curated/<id>", "name"}.
+    # The name is only a fallback label: the page shows the current name from the catalog.
+    def pins(self):
+        try:
+            return json.loads(self.pins_file.read_text())
+        except FileNotFoundError:
+            return self._seed_pins()
+        except Exception:
+            return []
+
+    def _seed_pins(self):
+        """First start: what the old page showed up front - built-ins, saved links, DI.FM favourites."""
+        pins = [{"key": f"builtin/{b['id']}", "name": b["name"]} for b in BUILTIN]
+        pins += [{"key": f"saved/{s['id']}", "name": s["name"]} for s in self.saved()]
+        try:
+            pins += [{"key": f"aa/di/{f['key']}", "name": f"DI.FM · {f['name']}"} for f in self.favorites()]
+        except Exception:
+            pass
+        self.set_pins(pins)
+        return pins
+
+    def set_pins(self, pins):
+        clean, seen = [], set()
+        for p in pins[:300]:
+            key, name = str(p.get("key", "")), str(p.get("name", ""))[:200]
+            if not re.fullmatch(r"(aa/\w+/[\w-]+|builtin/\w+|saved/\w+|curated/[\w-]+)", key) or key in seen:
+                continue
+            seen.add(key)
+            clean.append({"key": key, "name": name})
+        with self._lock:
+            self.pins_file.write_text(json.dumps(clean, indent=1, ensure_ascii=False))
+        return clean
+
+    def add_pin(self, key, name):
+        pins = self.pins()
+        if not any(p["key"] == key for p in pins):
+            self.set_pins(pins + [{"key": key, "name": name}])
 
     # --- source descriptor -> Playable ---
     def playable(self, src):
@@ -280,6 +349,11 @@ class Catalog:
         if t == "builtin":
             b = next(b for b in BUILTIN if b["id"] == src["id"])
             return Playable(b["name"], "radio", urls=[b["url"]], meta=tuple(b["meta"]))
+        if t == "curated":
+            s = self.directory.station(src.get("id", ""))
+            if not s:
+                raise ValueError("this station is no longer in the curated list")
+            return Playable(s["name"], "radio", urls=[s["url"]], meta=("icy",))
         if t == "saved":
             s = next((s for s in self.saved() if s["id"] == src["id"]), None)
             if not s:

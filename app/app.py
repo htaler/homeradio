@@ -190,10 +190,35 @@ routes.static("/icons", HERE / "static" / "icons")
 async def api_catalog(_):
     c = ctx.catalog
     nets, favs = await asyncio.gather(asyncio.to_thread(c.networks), asyncio.to_thread(c.favorites))
+    cur = c.directory.data()
     return web.json_response({"networks": nets, "favorites": favs,
                               "builtin": [{"id": b["id"], "name": b["name"]} for b in BUILTIN],
                               "saved": [{k: s[k] for k in ("id", "name", "kind", "url")} for s in c.saved()],
+                              "curated": {"source": cur.get("source"), "updated": cur.get("updated", 0),
+                                          "genres": cur.get("genres", [])},
+                              "aa_updated": c.aa_updated(),
+                              "pins": await asyncio.to_thread(c.pins),
                               "plex": ctx.plex is not None})
+
+
+@routes.put("/api/pins")
+async def api_pins(req):
+    pins = (await req.json()).get("pins")
+    if not isinstance(pins, list):
+        return bad("pins must be a list")
+    return web.json_response({"pins": await asyncio.to_thread(ctx.catalog.set_pins, pins)})
+
+
+@routes.post("/api/catalog/update")
+async def api_catalog_update(_):
+    """Re-fetch both lists: AudioAddict's channels and the curated directory. Each reports what changed."""
+    async def run(fn):
+        try:
+            return await asyncio.to_thread(fn)
+        except Exception as e:
+            return {"error": str(e)}
+    aa, cur = await asyncio.gather(run(ctx.catalog.update_aa), run(ctx.catalog.directory.update))
+    return web.json_response({"audioaddict": aa, "curated": cur})
 
 
 @routes.get("/api/state")
@@ -264,6 +289,7 @@ async def api_add_saved(req):
         entry = await asyncio.to_thread(ctx.catalog.add_saved, body.get("url", ""), (body.get("name") or "").strip() or None)
     except Exception as e:
         return bad(f"Can't play that link: {e}")
+    await asyncio.to_thread(ctx.catalog.add_pin, f"saved/{entry['id']}", entry["name"])   # new links go to My stations
     return web.json_response(entry)
 
 

@@ -1,0 +1,3830 @@
+{
+"source": "https://github.com/deroverda/recommended-radio-streams",
+"genres": [
+{
+"id": "ambient-lo-fi-chill",
+"name": "Ambient, Lo-Fi & Chill",
+"stations": [
+{
+"id": "9128",
+"name": "9128",
+"desc": "Ambient and drone from the A Strangely Isolated Place label.",
+"home": "https://9128.live",
+"fav": true,
+"url": "https://streams.radio.co/s0aa1e6f4a/listen"
+},
+{
+"id": "a-m-ambient",
+"name": "a.m. Ambient",
+"desc": "Bright, positive daytime ambient, the sister station to Ambient Sleeping Pill.",
+"home": "https://amambient.com/",
+"fav": false,
+"url": "http://radio.stereoscenic.com/ama-h"
+},
+{
+"id": "ambient-sleeping-pill",
+"name": "Ambient Sleeping Pill",
+"desc": "Beat-free stream for sleep or focus.",
+"home": "https://stereoscenic.com/",
+"fav": false,
+"url": "http://radio.stereoscenic.com/asp-h"
+},
+{
+"id": "ambient-fm",
+"name": "Ambient.FM",
+"desc": "One person's slowed-down electronica, stretched to 19-minute tracks, entirely human-made.",
+"home": "https://ambient.fm/",
+"fav": false,
+"url": "https://phoebe.streamerr.co:4140/ambient.mp3"
+},
+{
+"id": "ambinature-radio",
+"name": "Ambinature Radio",
+"desc": "Listener-supported nature sounds with no music, no beats, no ads, since 2015.",
+"home": "https://www.ambinature.xyz/",
+"fav": false,
+"url": "https://nature-rex.radioca.st/stream"
+},
+{
+"id": "birdsong-fm",
+"name": "Birdsong FM",
+"desc": "A short birdsong recording, played on a continuous loop.",
+"home": "https://www.birdsong.fm/",
+"fav": false,
+"url": "https://a1.radio.co/s5c5da6a36/listen"
+},
+{
+"id": "cafe-del-mar",
+"name": "Cafe Del Mar",
+"desc": "Chillout compilations from the Ibiza sunset bar, since José Padilla's 1994 Volumen Uno.",
+"home": "https://cafedelmar.com/radio",
+"fav": false,
+"url": "https://streams.radio.co/se1a320b47/listen"
+},
+{
+"id": "chilltraxx",
+"name": "ChillTraxx",
+"desc": "Listener-supported downtempo and chillout, broadcast from Oakland, California.",
+"home": "https://www.chilltrax.com/",
+"fav": false,
+"url": "https://streamssleu.chilltrax.com/stream"
+},
+{
+"id": "coderadio",
+"name": "CodeRadio",
+"desc": "Jazzy beats to code to, from freeCodeCamp.",
+"home": "https://www.freecodecamp.org/news/code-radio/",
+"fav": false,
+"url": "https://coderadio-admin-v2.freecodecamp.org/listen/coderadio/radio.mp3"
+},
+{
+"id": "dark-ambient-radio",
+"name": "Dark Ambient Radio",
+"desc": "Dark ambient only since 2006, with track info provided through forum comments.",
+"home": "https://www.darkambientradio.de/news.php",
+"fav": false,
+"url": "http://s3.viastreaming.net:8835/,"
+},
+{
+"id": "dinamo-fm-sleep",
+"name": "Dinamo.FM - Sleep",
+"desc": "Ambient and downtempo from an independent broadcaster based in Istanbul.",
+"home": "https://dinamo.fm/content/4/channels",
+"fav": false,
+"url": "http://channels.dinamo.fm/sleep-mp3"
+},
+{
+"id": "echoes-of-bluemars-bluemars",
+"name": "Echoes of Bluemars · Bluemars",
+"desc": "Archived tribute to Bluemars, the ambient stream that went dark in 2013.",
+"home": "http://echoesofbluemars.org/",
+"fav": true,
+"url": "http://streams.echoesofbluemars.org:8000/bluemars"
+},
+{
+"id": "echoes-of-bluemars-cryosleep",
+"name": "Echoes of Bluemars · Cryosleep",
+"desc": "Archived tribute to Bluemars, the ambient stream that went dark in 2013.",
+"home": "http://echoesofbluemars.org/",
+"fav": true,
+"url": "http://streams.echoesofbluemars.org:8000/cryosleep"
+},
+{
+"id": "echoes-of-bluemars-voices-from-within",
+"name": "Echoes of Bluemars · Voices From Within",
+"desc": "Archived tribute to Bluemars, the ambient stream that went dark in 2013.",
+"home": "http://echoesofbluemars.org/",
+"fav": true,
+"url": "http://streams.echoesofbluemars.org:8000/voicesfromwithin"
+},
+{
+"id": "fluid-radio",
+"name": "Fluid Radio",
+"desc": "Experimental ambient and modern classical from Daniel Crossley's Bristol label, since 2010.",
+"home": "https://www.fluid-radio.co.uk/",
+"fav": false,
+"url": "http://uk4-vn.webcast-server.net:9270/,"
+},
+{
+"id": "the-kyoto-connection",
+"name": "The Kyoto Connection",
+"desc": "Japanese-inspired ambient from an Argentine band that waited 20 years to visit Japan.",
+"home": "https://www.thekyotoconnection.com/",
+"fav": false,
+"url": "https://server.laradio.online:59009/live"
+},
+{
+"id": "lofi-radio",
+"name": "Lofi Radio",
+"desc": "Lo-fi beats overlapping with tracks also heard on Lofi Girl's streams.",
+"home": "https://boxradio.net/en/radio/lofi-radio",
+"fav": false,
+"url": "https://boxradio-edge-00.streamafrica.net/lofi"
+},
+{
+"id": "moon-phase-radio-ambient",
+"name": "Moon Phase Radio - Ambient",
+"desc": "Ambient, broadcasting since 2010, themed around the stillness of the moon.",
+"home": "https://www.moonphaseradio.com/",
+"fav": false,
+"url": "https://cp12.serverse.com/proxy/moonphase/stream"
+},
+{
+"id": "moss-garden",
+"name": "Moss Garden",
+"desc": "Ambient stream layered with listener-submitted field recordings from around the world.",
+"home": "https://moss.garden",
+"fav": false,
+"url": "https://radio.moss.garden/listen/moss_garden/radio.mp3"
+},
+{
+"id": "mountain-chill",
+"name": "Mountain Chill",
+"desc": "Only full-time chillout FM station in the US, run by two brothers from Telluride since 2011.",
+"home": "https://mountainchill.com",
+"fav": false,
+"url": "https://mountain-chill.radiocult.fm/stream"
+},
+{
+"id": "nts-field-recordings",
+"name": "NTS - Field Recordings",
+"desc": "Listener-submitted field recordings of homes, cities, and gardens worldwide.",
+"home": "https://www.nts.live/infinite-mixtapes/field-recordings",
+"fav": false,
+"url": "https://stream-mixtape-geo.ntslive.net/mixtape23"
+},
+{
+"id": "nts-slow-focus",
+"name": "NTS - Slow Focus",
+"desc": "Drone, ambient, and ragas.",
+"home": "https://www.nts.live/infinite-mixtapes/slow-focus",
+"fav": false,
+"url": "https://stream-mixtape-geo.ntslive.net/mixtape"
+},
+{
+"id": "psyndora-chillout",
+"name": "Psyndora - Chillout",
+"desc": "Ambient and psybient channel from a Patras, Greece psytrance station.",
+"home": "https://www.psyndora.com/chill.html",
+"fav": false,
+"url": "https://cast.magicstreams.gr:9125/;"
+},
+{
+"id": "radio-isla-negra-slowbeat",
+"name": "Radio Isla Negra - Slowbeat",
+"desc": "Listener-supported downtempo and ambient from Isla Negra, Chile, since 1999.",
+"home": "https://www.radioislanegra.com/",
+"fav": false,
+"url": "https://radioislanegra.org/radio/8000/basic.aac"
+},
+{
+"id": "rain-thunderstorms-sounds",
+"name": "Rain & Thunderstorms Sounds",
+"desc": "Continuous rain and thunderstorm sounds for sleep and relaxation, part of the Box Radio network.",
+"home": "https://boxradio.net/en/radio/rain-thunderstorms-sounds",
+"fav": false,
+"url": "https://boxradio-edge-01.streamafrica.net/rain"
+},
+{
+"id": "sleepbot-environmental-broadcast",
+"name": "Sleepbot Environmental Broadcast",
+"desc": "One of the oldest ambient streams online, running since 1999 as Ambience for the Masses.",
+"home": "https://sleepbot.com/ambience/broadcast/",
+"fav": true,
+"url": "http://primarystream.sleepbot.com:8218/seb"
+},
+{
+"id": "sleepscapes-rain",
+"name": "Sleepscapes · Rain",
+"desc": "Rain and ocean waves for sleep, from the creator of an Art Bell archive.",
+"home": "https://www.willstare.com/sleep/",
+"fav": false,
+"url": "https://stream.willstare.com:8850/,"
+},
+{
+"id": "sleepscapes-waves",
+"name": "Sleepscapes · Waves",
+"desc": "Rain and ocean waves for sleep, from the creator of an Art Bell archive.",
+"home": "https://www.willstare.com/sleep/",
+"fav": false,
+"url": "https://stream.willstare.com:8860/,"
+},
+{
+"id": "somafm-doomed",
+"name": "SomaFM - Doomed",
+"desc": "Dark industrial and ambient music with a Halloween mood all year round.",
+"home": "https://somafm.com/doomed/",
+"fav": false,
+"url": "https://ice5.somafm.com/doomed-256-mp3"
+},
+{
+"id": "somafm-drone-zone",
+"name": "SomaFM - Drone Zone",
+"desc": "Atmospheric textures with minimal beats.",
+"home": "https://somafm.com/listen/",
+"fav": true,
+"url": "https://somafm.com/dronezone256.pls"
+},
+{
+"id": "somafm-groove-salad",
+"name": "SomaFM - Groove Salad",
+"desc": "Ambient and downtempo beats and grooves.",
+"home": "https://somafm.com/groovesalad/",
+"fav": true,
+"url": "https://somafm.com/groovesalad256.pls"
+},
+{
+"id": "somafm-secret-agent",
+"name": "SomaFM - Secret Agent",
+"desc": "Spy-film lounge, cinematic downtempo and 60s European pop, from Henry Mancini to William Orbit.",
+"home": "https://somafm.com/secretagent/",
+"fav": false,
+"url": "https://ice6.somafm.com/secretagent-128-mp3"
+},
+{
+"id": "subsonic-radio-sr-one",
+"name": "Subsonic Radio · SR One",
+"desc": "Unofficial recordings from Disney theme-park attractions, resorts, and parades, across 16 channels since the mid-2000s.",
+"home": "https://www.subsonicradio.com/",
+"fav": false,
+"url": "https://www.subsonicradio.com:8443/requests.mp3"
+},
+{
+"id": "subsonic-radio-sr-two-extended-plays",
+"name": "Subsonic Radio · SR Two - Extended Plays",
+"desc": "Unofficial recordings from Disney theme-park attractions, resorts, and parades, across 16 channels since the mid-2000s.",
+"home": "https://www.subsonicradio.com/",
+"fav": false,
+"url": "https://www.subsonicradio.com:8443/longbois.mp3"
+},
+{
+"id": "subsonic-radio-wedway-peoplemover",
+"name": "Subsonic Radio · WEDWay PeopleMover",
+"desc": "Unofficial recordings from Disney theme-park attractions, resorts, and parades, across 16 channels since the mid-2000s.",
+"home": "https://www.subsonicradio.com/",
+"fav": false,
+"url": "https://www.subsonicradio.com:8443/wedway.mp3"
+}
+]
+},
+{
+"id": "classical-opera",
+"name": "Classical & Opera",
+"stations": [
+{
+"id": "ancient-fm",
+"name": "Ancient FM",
+"desc": "Medieval and Renaissance music on period instruments.",
+"home": "https://ancientfm.com/",
+"fav": false,
+"url": "https://mediaserv73.live-streams.nl:18058/stream"
+},
+{
+"id": "bbc-radio-3",
+"name": "BBC Radio 3",
+"desc": "Classical, jazz, and world music from the BBC. Live concerts and the Proms.",
+"home": "https://www.bbc.co.uk/sounds/play/live/bbc_radio_three",
+"fav": true,
+"url": "http://as-hls-ww-live.akamaized.net/pool_23461179/live/ww/bbc_radio_three/bbc_radio_three.isml/bbc_radio_three-audio%3d128000.norewind.m3u8"
+},
+{
+"id": "bru-zane",
+"name": "Bru Zane",
+"desc": "Archive of French Romantic music (1780-1920) from the Palazzetto Bru Zane in Venice, since 2016.",
+"home": "https://bru-zane.com/classical-radio/",
+"fav": false,
+"url": "https://uk2.streamingpulse.com/ssl/bzr"
+},
+{
+"id": "classical-california",
+"name": "Classical California",
+"desc": "Classical from LA and San Francisco, home of SF Symphony and SF Opera broadcasts.",
+"home": "https://www.classicalcalifornia.org/",
+"fav": false,
+"url": "https://14103.live.streamtheworld.com/KUSCAAC96.aac"
+},
+{
+"id": "concertzender-baroque",
+"name": "Concertzender - Baroque",
+"desc": "Independent Dutch station's baroque channel, focused on lesser-known works and period performance.",
+"home": "https://www.concertzender.nl/",
+"fav": true,
+"url": "http://streams.greenhost.nl:8080/barok"
+},
+{
+"id": "crb-classical-99-5",
+"name": "CRB Classical 99.5",
+"desc": "Home of the Boston Symphony Orchestra.",
+"home": "https://www.classicalwcrb.org/",
+"fav": false,
+"url": "https://wgbh-live.streamguys1.com/classical-hi"
+},
+{
+"id": "france-musique",
+"name": "France Musique",
+"desc": "French public classical, jazz, and contemporary, with live concerts.",
+"home": "https://www.radiofrance.fr/francemusique",
+"fav": false,
+"url": "http://icecast.radiofrance.fr/francemusique-hifi.aac"
+},
+{
+"id": "france-musique-la-contemporaine",
+"name": "France Musique - La Contemporaine",
+"desc": "Contemporary classical focusing on living composers and world premieres.",
+"home": "https://www.radiofrance.fr/francemusique/radio-contemporaine",
+"fav": true,
+"url": "http://icecast.radiofrance.fr/francemusiquelacontemporaine-hifi.aac"
+},
+{
+"id": "linn-classical",
+"name": "Linn Classical",
+"desc": "High fidelity classical from Linn's audiophile catalog.",
+"home": "https://www.linn.co.uk/linn-radio",
+"fav": false,
+"url": "http://radio.linn.co.uk:8004/stream"
+},
+{
+"id": "mrg-fm-operaradio",
+"name": "MRG.fm - OperaRadio",
+"desc": "Opera recordings and performances.",
+"home": "https://www.w.mrg.fm/",
+"fav": false,
+"url": "http://listen.mrg.fm:8110/,"
+},
+{
+"id": "nts-sheet-music",
+"name": "NTS - Sheet Music",
+"desc": "Classical works, baroque through contemporary composition.",
+"home": "https://www.nts.live/infinite-mixtapes/sheet-music",
+"fav": false,
+"url": "https://stream-mixtape-geo.ntslive.net/mixtape35"
+},
+{
+"id": "radio-suisse-classique",
+"name": "Radio Suisse Classique",
+"desc": "Swiss public radio for classical and opera.",
+"home": "https://www.radioswissclassic.ch/en",
+"fav": false,
+"url": "http://stream.srg-ssr.ch/m/rsc_fr/mp3_128"
+},
+{
+"id": "rco-live",
+"name": "RCO Live",
+"desc": "Archival concert recordings from the Royal Concertgebouw Orchestra, Amsterdam.",
+"home": "https://www.concertgebouworkest.nl/nl/radio/",
+"fav": false,
+"url": "https://ice.cr1.streamzilla.xlcdn.com:8000/sz=RCOLiveWebradio=mp3-192"
+},
+{
+"id": "wbjc-91-5",
+"name": "WBJC 91.5",
+"desc": "Non-commercial classical from Baltimore, on air since 1951 with live local hosts.",
+"home": "https://www.wbjc.com/",
+"fav": false,
+"url": "https://ice64.securenetsystems.net/WBJC"
+},
+{
+"id": "wfmt",
+"name": "WFMT",
+"desc": "Classical and opera from Chicago, home of Lyric Opera of Chicago broadcasts.",
+"home": "https://www.wfmt.com/",
+"fav": true,
+"url": "https://wfmt.streamguys1.com/main-source"
+},
+{
+"id": "whisperings-solo-piano-radio",
+"name": "Whisperings: Solo Piano Radio",
+"desc": "Started 2003 because no radio format existed for solo piano music.",
+"home": "https://www.solopianoradio.com/",
+"fav": false,
+"url": "https://pianosolo.streamguys1.com/live"
+},
+{
+"id": "wmnr",
+"name": "WMNR",
+"desc": "Independent classical from Monroe, Connecticut, with live Tanglewood and BSO concert broadcasts.",
+"home": "https://www.wmnr.org/",
+"fav": false,
+"url": "https://wmnr.streamguys1.com/live"
+},
+{
+"id": "wqxr-105-9",
+"name": "WQXR 105.9",
+"desc": "New York Public Radio's classical station, live concerts from major NYC venues.",
+"home": "https://www.wqxr.org/",
+"fav": false,
+"url": "http://stream.wqxr.org/wqxr"
+}
+]
+},
+{
+"id": "campus-public-radio",
+"name": "Campus & Public Radio",
+"stations": [
+{
+"id": "bff-fm",
+"name": "BFF.fm",
+"desc": "San Francisco's Mission District, 115 volunteer DJs, short for Best Frequencies Forever.",
+"home": "https://bff.fm/",
+"fav": false,
+"url": "http://stream.bff.fm/1/BFF.fm.mp3"
+},
+{
+"id": "ciut-89-5",
+"name": "CIUT 89.5",
+"desc": "Freeform from University of Toronto, underground electronic, jazz, and indie rock.",
+"home": "https://www.ciut.fm/",
+"fav": false,
+"url": "https://ice23.securenetsystems.net/CIUT"
+},
+{
+"id": "ckut-90-3",
+"name": "CKUT 90.3",
+"desc": "Volunteer-run from McGill University, aiming to be \"a mic for the mic-less.\"",
+"home": "https://ckut.ca",
+"fav": false,
+"url": "https://ckut.out.airtime.pro/ckut_a"
+},
+{
+"id": "kalx-90-7",
+"name": "KALX 90.7",
+"desc": "Student and volunteer-run from UC Berkeley, broadcasting since 1962.",
+"home": "https://kalx.berkeley.edu/",
+"fav": false,
+"url": "https://stream.kalx.berkeley.edu:8443/kalx-320.aac"
+},
+{
+"id": "kcrw-eclectic24",
+"name": "KCRW - Eclectic24",
+"desc": "KCRW's continuous music stream from Santa Monica, the public station's DJs, no talk breaks.",
+"home": "https://www.kcrw.com/",
+"fav": true,
+"url": "https://streams.kcrw.com/e24_mp3"
+},
+{
+"id": "kfjc-89-7",
+"name": "KFJC 89.7",
+"desc": "Foothill College teaching lab, experimental audio art, 8 station hours weekly to earn airtime.",
+"home": "https://kfjc.org",
+"fav": true,
+"url": "http://netcast.kfjc.org/kfjc-320k-aac"
+},
+{
+"id": "kspc-88-7",
+"name": "KSPC 88.7",
+"desc": "Claremont student-run featuring underground music and non-commercial culture.",
+"home": "https://kspc.org/",
+"fav": false,
+"url": "https://kspc.radioca.st/stream"
+},
+{
+"id": "kusf",
+"name": "KUSF",
+"desc": "Student-run freeform from USF. Internet-only since losing its FM signal in 2011.",
+"home": "https://www.kusf.org",
+"fav": false,
+"url": "https://listen.kusf.org/stream"
+},
+{
+"id": "kutx-98-9",
+"name": "KUTX 98.9",
+"desc": "Austin public radio. Indie rock, Americana, and Texas music.",
+"home": "https://kutx.org",
+"fav": false,
+"url": "https://streams.kut.org/4428_192.mp3"
+},
+{
+"id": "kvrx-91-7",
+"name": "KVRX 91.7",
+"desc": "Student-run freeform from UT Austin.",
+"home": "https://kvrx.org/",
+"fav": false,
+"url": "https://kvrx.org/now_playing/stream"
+},
+{
+"id": "kxlu-88-9",
+"name": "KXLU 88.9",
+"desc": "Los Angeles student-run, focused on underground rock and independent sets.",
+"home": "https://kxlu.com/",
+"fav": false,
+"url": "https://kxlu.streamguys1.com/kxlu-hi"
+},
+{
+"id": "kzsu-stanford-90-1",
+"name": "KZSU Stanford 90.1",
+"desc": "Student-run from Stanford, with an 80,000-disc library and an annual Day of Noise.",
+"home": "https://kzsu.stanford.edu",
+"fav": false,
+"url": "http://kzsu-streams.stanford.edu/kzsu-1-256.mp3"
+},
+{
+"id": "prun",
+"name": "Prun'",
+"desc": "Student station from Nantes since 1999, covering emerging artists across groove, hip-hop, funk, and electronic.",
+"home": "https://www.prun.net/",
+"fav": false,
+"url": "https://www.prun.net/stream"
+},
+{
+"id": "radio-kr",
+"name": "Radio KRŠ",
+"desc": "Montenegro's first student broadcaster, since 2014, with the slogan \"We break the silence.\"",
+"home": "https://radiokrs.com/",
+"fav": false,
+"url": "https://stream.radiokrs.me:8443/lq.mp3"
+},
+{
+"id": "subcity-radio",
+"name": "Subcity Radio",
+"desc": "No-playlist student collective from the University of Glasgow, 200+ contributors since 1995.",
+"home": "https://subcity.org/",
+"fav": false,
+"url": "https://stream.subcity.org/listen"
+},
+{
+"id": "uct-radio",
+"name": "UCT Radio",
+"desc": "Student-run from the University of Cape Town since 1976, with a South African music quota.",
+"home": "https://www.uct.ac.za/radio",
+"fav": false,
+"url": "https://edge.iono.fm/xice/uctradio_live_high.aac"
+},
+{
+"id": "wfmu-give-the-drummer-radio",
+"name": "WFMU - Give the Drummer Radio",
+"desc": "Doug Schulkind's 2010 offshoot, over two dozen shows hosted remotely by music obsessives.",
+"home": "https://www.wfmu.org/drummer",
+"fav": true,
+"url": "http://stream0.wfmu.org/drummer"
+},
+{
+"id": "wfmu-rock-n-soul",
+"name": "WFMU - Rock 'n' Soul",
+"desc": "Rock, R&B, and soul.",
+"home": "https://wfmu.org/",
+"fav": false,
+"url": "http://wfmu.org/wfmu_rock.pls"
+},
+{
+"id": "wfmu-sheena-s-jungle-room",
+"name": "WFMU - Sheena's Jungle Room",
+"desc": "Garage, surf, and rockabilly.",
+"home": "https://wfmu.org/",
+"fav": false,
+"url": "http://stream0.wfmu.org/sheena"
+},
+{
+"id": "wfmu-91-1",
+"name": "WFMU 91.1",
+"desc": "Longest-running US freeform station, on air since 1958, freeform since 1967, now in Jersey City.",
+"home": "https://wfmu.org",
+"fav": true,
+"url": "https://wfmu.org/wfmu.pls"
+},
+{
+"id": "wmse-91-7",
+"name": "WMSE 91.7",
+"desc": "From Milwaukee School of Engineering, anti-established since 1981.",
+"home": "https://wmse.org/",
+"fav": false,
+"url": "https://wmse.streamguys1.com/wmselivemp3"
+},
+{
+"id": "wncw-88-7",
+"name": "WNCW 88.7",
+"desc": "Americana, roots, and folk from Isothermal Community College in the North Carolina foothills, since 1989.",
+"home": "https://www.wncw.org/",
+"fav": false,
+"url": "https://wncw-live-a.edge.audiocdn.com/6286_56k.aac"
+},
+{
+"id": "wnyc-new-sounds",
+"name": "WNYC - New Sounds",
+"desc": "John Schaefer's genre-free music discovery show, on New York Public Radio since 1982.",
+"home": "https://www.newsounds.org",
+"fav": true,
+"url": "http://q2stream.wqxr.org/q2"
+},
+{
+"id": "wrir-97-3",
+"name": "WRIR 97.3",
+"desc": "All-volunteer low-power FM from Richmond, playing what other stations won't, since 2005.",
+"home": "https://wrir.org",
+"fav": false,
+"url": "https://live.wrir.org/"
+},
+{
+"id": "wsum-91-7",
+"name": "WSUM 91.7",
+"desc": "Student-run from UW-Madison, named Best College Station in the Nation by IBS.",
+"home": "https://wsum.org/",
+"fav": false,
+"url": "https://ice23.securenetsystems.net/WSUMFM"
+},
+{
+"id": "wtju-91-1",
+"name": "WTJU 91.1",
+"desc": "Classical to jazz to folk from the University of Virginia.",
+"home": "https://wtju.net",
+"fav": false,
+"url": "https://streams.wtju.net/wtju-live.mp3"
+},
+{
+"id": "wxyc-89-3",
+"name": "WXYC 89.3",
+"desc": "From UNC Chapel Hill, first to stream online, in 1994.",
+"home": "https://wxyc.org/",
+"fav": true,
+"url": "https://audio-mp3.ibiblio.org/wxyc.mp3"
+},
+{
+"id": "wzrd-88-3",
+"name": "WZRD 88.3",
+"desc": "Freeform from Northeastern Illinois University, students and alumni on air since 1974.",
+"home": "https://wzrdchicago.org/",
+"fav": false,
+"url": "https://wzrd.streamguys1.com/live"
+}
+]
+},
+{
+"id": "global-independent-online-communities",
+"name": "Global Independent & Online Communities",
+"stations": [
+{
+"id": "20ft-radio",
+"name": "20ft Radio",
+"desc": "Music from a former factory in Kyiv.",
+"home": "https://www.20ftradio.net/",
+"fav": false,
+"url": "https://20ft-radio.radiocult.fm/stream"
+},
+{
+"id": "313-fm",
+"name": "313.FM",
+"desc": "Electronic music born in the depths of a Detroit warehouse.",
+"home": "https://www.313.fm/",
+"fav": false,
+"url": "http://icecast.ofdoom.com:8000/burst.mp3"
+},
+{
+"id": "8-ball-radio",
+"name": "8 Ball Radio",
+"desc": "NYC artist collective running radio, zines, and public-access TV from Chinatown since 2014.",
+"home": "https://8ballradio.nyc",
+"fav": false,
+"url": "https://eightball.out.airtime.pro/eightball_a"
+},
+{
+"id": "8radio-com",
+"name": "8Radio.com",
+"desc": "Independent alternative from Dublin, founded in 2013 by ex-Phantom FM's Simon Maher.",
+"home": "https://8radio.com/",
+"fav": false,
+"url": "https://edge4.audioxi.com/8RADIO"
+},
+{
+"id": "aaja-music-channel-1",
+"name": "Aaja Music · Channel 1",
+"desc": "Electronic and DJ sets from a bar in a Deptford railway arch, London.",
+"home": "https://aajamusic.com/",
+"fav": false,
+"url": "https://aaja.radiocult.fm/stream"
+},
+{
+"id": "aaja-music-channel-2",
+"name": "Aaja Music · Channel 2",
+"desc": "Electronic and DJ sets from a bar in a Deptford railway arch, London.",
+"home": "https://aajamusic.com/",
+"fav": false,
+"url": "https://aaja-2.radiocult.fm/stream"
+},
+{
+"id": "amplitudes-radio",
+"name": "Amplitudes Radio",
+"desc": "DJ sets and regional culture from a Bordeaux-area collective.",
+"home": "https://amplitudesradio.com/",
+"fav": false,
+"url": "https://listen.radioking.com/radio/591304/stream/654688"
+},
+{
+"id": "bad-radio",
+"name": "Bad Radio",
+"desc": "Independent project where DJs apply for weekly hour-long shows, including ambient and more.",
+"home": "https://badradio.biz/",
+"fav": false,
+"url": "http://server.badradio.biz:8000/stream"
+},
+{
+"id": "bangkok-community-radio-bcr",
+"name": "Bangkok Community Radio (BCR)",
+"desc": "Underground electronic from a studio above a Bangkok record shop, since 2021.",
+"home": "https://www.bangkokcommunityradio.com/",
+"fav": false,
+"url": "https://bcr.radiocult.fm/stream"
+},
+{
+"id": "behind-loud-tracks",
+"name": "Behind Loud Tracks",
+"desc": "French friends' collective for music discovery, sharing, and sound creation, launched 2025.",
+"home": "https://blt-radio.com/",
+"fav": false,
+"url": "https://play.radioking.io/blt-radio"
+},
+{
+"id": "black-rhino-radio",
+"name": "Black Rhino Radio",
+"desc": "Music and arts collective from Bucharest, broadcasting dub, bass, jazz, and hip-hop.",
+"home": "https://blackrhinoradio.com/",
+"fav": false,
+"url": "https://blackrhinoradio.out.airtime.pro/blackrhinoradio_a"
+},
+{
+"id": "cashmere-radio",
+"name": "Cashmere Radio",
+"desc": "Experimental not-for-profit from Berlin, treating radio itself as the art form.",
+"home": "https://cashmereradio.com",
+"fav": false,
+"url": "https://cashmereradio.out.airtime.pro/cashmereradio_a"
+},
+{
+"id": "clyde-built-radio",
+"name": "Clyde Built Radio",
+"desc": "Glasgow music from a tiny studio in the Barras Market, since 2020.",
+"home": "https://www.clydebuiltradio.com/",
+"fav": false,
+"url": "https://clydebuiltradio.out.airtime.pro/clydebuiltradio_a"
+},
+{
+"id": "dandelion-radio",
+"name": "Dandelion Radio",
+"desc": "Inspired by John Peel, home of the Festive 50 since 2006.",
+"home": "https://dandelionradio.com/",
+"fav": true,
+"url": "https://www.dandelionradio.com/DandelionRadio.pls"
+},
+{
+"id": "datafruits",
+"name": "Datafruits",
+"desc": "Cooperative freeform broadcaster with minimal editorial control, listener-supported since 2012.",
+"home": "https://datafruits.fm/",
+"fav": false,
+"url": "https://streampusher-relay.club/datafruits.mp3"
+},
+{
+"id": "depa-radio",
+"name": "Depa Radio",
+"desc": "Live broadcasts from the DJ booth at Departamento, a bar in Roma, Mexico City.",
+"home": "https://www.depa.radio/",
+"fav": false,
+"url": "https://servidor15-2.brlogic.com:7006/live"
+},
+{
+"id": "dia",
+"name": "DIA!",
+"desc": "Basque-language music and culture from Saint-Jean-de-Luz, launched at a festival in 2019.",
+"home": "https://www.diaradio.live/",
+"fav": false,
+"url": "https://livestream.diaradio.live/main"
+},
+{
+"id": "dial-radio",
+"name": "Dial Radio",
+"desc": "No accounts, no DJs, anyone contributes a playlist for one of four daily time slots.",
+"home": "https://dialradio.live/",
+"fav": false,
+"url": "https://cast.dialradio.live/stream.aac"
+},
+{
+"id": "do-you-radio",
+"name": "Do!! You!!! Radio",
+"desc": "Started by ex-NTS breakfast host Charlie Bones in 2021.",
+"home": "https://doyou.world/",
+"fav": false,
+"url": "https://doyouworld.out.airtime.pro/doyouworld_a"
+},
+{
+"id": "dublab",
+"name": "dublab",
+"desc": "Future roots music from a Los Angeles non-profit, since 1999.",
+"home": "https://dublab.com",
+"fav": true,
+"url": "http://dublab.out.airtime.pro:8000/dublab_a"
+},
+{
+"id": "dublin-digital-radio",
+"name": "Dublin Digital Radio",
+"desc": "Award-winning volunteer community radio from Dublin, covering music, art, and politics since 2016.",
+"home": "https://listen.dublindigitalradio.com/",
+"fav": true,
+"url": "https://dublin-digital-radio.radiocult.fm/stream"
+},
+{
+"id": "the-dump",
+"name": "The Dump",
+"desc": "Obscure music across genres, intentionally unpolished.",
+"home": "https://www.thedumpradio.com/",
+"fav": false,
+"url": "https://radio.turbo.net.au/stream-hq"
+},
+{
+"id": "east-village-radio",
+"name": "East Village Radio",
+"desc": "Freeform since 2003, from a 1st Avenue shopfront studio in New York City.",
+"home": "https://eastvillageradio.com/",
+"fav": false,
+"url": "https://east-village-radio.radiocult.fm/stream"
+},
+{
+"id": "fango-radio",
+"name": "Fango Radio",
+"desc": "Unusual and rarely-heard music, words, and sounds from Pistoia, Tuscany.",
+"home": "https://www.fangoradio.com/",
+"fav": false,
+"url": "https://pantano.ovh:8444/pantano"
+},
+{
+"id": "fbi-radio",
+"name": "fbi.radio",
+"desc": "Sydney's independent non-profit, half Australian music, half of that from Sydney, since 2003.",
+"home": "https://www.fbi.radio/",
+"fav": false,
+"url": "https://streamer.fbiradio.com/stream"
+},
+{
+"id": "foundation-fm",
+"name": "Foundation FM",
+"desc": "House, garage, and bass from a women and queer-led London collective.",
+"home": "https://foundation.fm/",
+"fav": false,
+"url": "https://streamer.radio.co/s0628bdd53/listen"
+},
+{
+"id": "fritto-fm",
+"name": "Fritto FM",
+"desc": "Community-built from Milan, hosting live shows and mixes from emerging local artists, since 2015.",
+"home": "https://fritto.fm/",
+"fav": false,
+"url": "https://frittofm2020.out.airtime.pro/frittofm2020_a"
+},
+{
+"id": "gatekeeper-radio",
+"name": "Gatekeeper Radio",
+"desc": "Non-profit experimental station from Berlin, turning urban spaces into temporary physical broadcast sites.",
+"home": "https://gatekeeperradio.com/",
+"fav": false,
+"url": "https://azuracast.gatekeeperradio.com/listen/gatekeeper_radio/radio.mp3"
+},
+{
+"id": "great-circles",
+"name": "Great Circles",
+"desc": "Record shop, label, and live broadcasts from a Frankford Avenue studio in Philadelphia.",
+"home": "https://greatcircles.net/",
+"fav": false,
+"url": "https://audio-edge-ey5nr.ams.s.radiomast.io/799da8fd-389e-4923-9068-77c725c6e82f"
+},
+{
+"id": "hkcr",
+"name": "HKCR",
+"desc": "Artist and musician-run outlet in Wan Chai, Hong Kong, since 2016.",
+"home": "https://hkcr.live/",
+"fav": false,
+"url": "https://stream-test.hkcr.live/hls/main.m3u8"
+},
+{
+"id": "hollow-earth-radio",
+"name": "Hollow Earth Radio",
+"desc": "Freeform Seattle station, one of The Wire's 100 essential stations, featuring found sound and local music.",
+"home": "https://khuh.fm/",
+"fav": false,
+"url": "http://centova.rockhost.com:8001/stream"
+},
+{
+"id": "ida",
+"name": "IDA",
+"desc": "Non-profit station and bar/studio split across Tallinn and Helsinki, open Thursday to Saturday nights.",
+"home": "https://www.idaidaida.net/",
+"fav": false,
+"url": "https://broadcast.idaidaida.net:8000/stream"
+},
+{
+"id": "internet-public-radio",
+"name": "Internet Public Radio",
+"desc": "Independent outlet in Guadalajara, with local and international DJs, musicians, and artists.",
+"home": "https://www.internetpublicradio.live/",
+"fav": false,
+"url": "https://stream-relay-geo.internetpublicradio.live/stream/main"
+},
+{
+"id": "kchung-radio",
+"name": "KCHUNG Radio",
+"desc": "Artist co-operative from above a phở restaurant in Chinatown, Los Angeles, since 2011.",
+"home": "https://www.kchungradio.org/",
+"fav": false,
+"url": "https://kchung-radio-01e54a81.radiocult.fm/stream"
+},
+{
+"id": "kindred",
+"name": "Kindred",
+"desc": "Record shop and weekly live broadcasts from a Mount Pleasant storefront in London.",
+"home": "https://kindredeverything.com/",
+"fav": false,
+"url": "https://kindred.radiocult.fm/stream"
+},
+{
+"id": "kiosk-radio",
+"name": "Kiosk Radio",
+"desc": "Electronic and jazz from a wooden shack in a park in Brussels.",
+"home": "https://kioskradio.com/",
+"fav": true,
+"url": "https://kioskradiobxl.out.airtime.pro/kioskradiobxl_b"
+},
+{
+"id": "kpiss",
+"name": "KPISS",
+"desc": "DJ-run freeform from Brooklyn - 'The Golden Stream'.",
+"home": "https://kpiss.fm/",
+"fav": false,
+"url": "https://das-edge14-live365-dal02.cdnstream.com/a18444"
+},
+{
+"id": "kwsx-radio",
+"name": "KWSX Radio",
+"desc": "Live DJ shows alongside a rotating library that shifts mood through the day.",
+"home": "https://radio.kwsx.online/",
+"fav": false,
+"url": "https://stream.kwsx.online/listen/kwsx/radio-med.mp3"
+},
+{
+"id": "lahmacun-radio",
+"name": "Lahmacun Radio",
+"desc": "Subculture and underground music from a former factory in Budapest's 8th district, since 2018.",
+"home": "https://www.lahmacun.hu/",
+"fav": false,
+"url": "https://streaming.lahmacun.hu/radio/8000/radio.mp3"
+},
+{
+"id": "the-lake-radio",
+"name": "The Lake Radio",
+"desc": "Copenhagen art radio with a fully randomized stream, nobody knows what plays next.",
+"home": "https://thelakeradio.com",
+"fav": false,
+"url": "http://hyades.shoutca.st:8627/stream"
+},
+{
+"id": "le-grigri",
+"name": "Le Grigri",
+"desc": "Associative Paris outlet mixing jazz, hip-hop, soul, and world sounds.",
+"home": "https://www.le-grigri.com/",
+"fav": false,
+"url": "https://www.radioking.com/play/legrigri/273715"
+},
+{
+"id": "le-mellotron",
+"name": "Le Mellotron",
+"desc": "Independent from a Paris bar, soul, funk, hip-hop, jazz, and Brazilian beats.",
+"home": "https://lemellotron.com",
+"fav": true,
+"url": "https://listen.radioking.com/radio/477719/stream/534044"
+},
+{
+"id": "loose-antenna",
+"name": "Loose Antenna",
+"desc": "Lausanne community radio rooted in its pirate tradition, featuring DJ sets and marginal voices.",
+"home": "https://looseantenna.fm/",
+"fav": false,
+"url": "https://stream.looseantenna.fm/radio/8000/default.mp3"
+},
+{
+"id": "loose-fm",
+"name": "Loose FM",
+"desc": "Experimental broadcasts from a Hoxton basement, now operating from a shipping container with illuminated eyes.",
+"home": "https://loose.fm/",
+"fav": false,
+"url": "https://loosefm.radiocult.fm/stream"
+},
+{
+"id": "the-lot-radio",
+"name": "The Lot Radio",
+"desc": "DJ sets from a Brooklyn shipping container.",
+"home": "https://www.thelotradio.com",
+"fav": true,
+"url": "https://livepeercdn.studio/hls/85c28sa2o8wppm58/index.m3u8"
+},
+{
+"id": "lyl-radio",
+"name": "LYL Radio",
+"desc": "Auto-financed DIY broadcast from Lyon, hosting local and international shows since 2015.",
+"home": "https://lyl.live/",
+"fav": false,
+"url": "https://icecast.lyl.live/live"
+},
+{
+"id": "mondo-bongo-radio",
+"name": "Mondo Bongo Radio",
+"desc": "Genre-hopping, timeless music from around the world. Non-profit, Greece-based since 2011.",
+"home": "https://mondobongoradio.com",
+"fav": false,
+"url": "https://cast.mndbng.com/hls/mondobongo/aac_hifi.m3u8"
+},
+{
+"id": "montez-press-radio",
+"name": "Montez Press Radio",
+"desc": "Publisher-run art broadcasts from a Canal Street storefront in Manhattan's Chinatown.",
+"home": "https://radio.montezpress.com/",
+"fav": false,
+"url": "https://stream.montezpress.com/icecast/music"
+},
+{
+"id": "mouthfull",
+"name": "Mouthfull",
+"desc": "Non-profit from Aotearoa New Zealand since 2017, with a live listener chatroom alongside every show.",
+"home": "https://mouthfull.live/",
+"fav": false,
+"url": "https://mouthfull-radio.radiocult.fm/stream"
+},
+{
+"id": "muito-radio",
+"name": "Muito Radio",
+"desc": "Independent community radio from Buenos Aires built on the syncretic spirit of 1960s Brazilian tropicalismo.",
+"home": "https://www.muitoradio.com/",
+"fav": false,
+"url": "https://muitoradio.out.airtime.pro/muitoradio_a"
+},
+{
+"id": "mutant-radio",
+"name": "Mutant Radio",
+"desc": "Experimental electronic from a former power station in Tbilisi.",
+"home": "https://www.mutantradio.net",
+"fav": false,
+"url": "https://listen.radioking.com/radio/282820/stream/328621"
+},
+{
+"id": "n10-as",
+"name": "n10.as",
+"desc": "Volunteer-run Montreal freeform, death metal to dub to medieval music. Pronounced \"antennas.\"",
+"home": "https://n10.as/",
+"fav": false,
+"url": "https://n10as.radiocult.fm/stream"
+},
+{
+"id": "nebulah-radio",
+"name": "Nebulah Radio",
+"desc": "World music and electronic from Brest, run by Mascarade Records since 2019.",
+"home": "https://www.nebulah-radio.com/",
+"fav": false,
+"url": "https://listen.radioking.com/radio/314507/stream/361754"
+},
+{
+"id": "ness-radio",
+"name": "Ness Radio",
+"desc": "House, electro, jazz, soul, and hip-hop from Marrakech, active since 2008.",
+"home": "https://nessradio.com/",
+"fav": false,
+"url": "https://radio.nessradio.net:8212/nessradio-hd"
+},
+{
+"id": "netil-radio",
+"name": "Netil Radio",
+"desc": "Broadcasting from a converted shipping container atop Netil Market in Hackney.",
+"home": "https://netilradio.com/",
+"fav": false,
+"url": "https://netilradio.out.airtime.pro/netilradio_a"
+},
+{
+"id": "neu-radio",
+"name": "NEU Radio",
+"desc": "Independent Bologna radio from a park studio and MAMbo museum, playing indie, electronic, jazz, and more.",
+"home": "https://www.neuradio.it/",
+"fav": false,
+"url": "https://radio.eduneu.eu:8020/radio.mp3"
+},
+{
+"id": "newtown-radio",
+"name": "Newtown Radio",
+"desc": "Freeform from a former brewery in Bushwick, Brooklyn, hosting DJs and live sessions since 2009.",
+"home": "https://newtownradio.com/",
+"fav": false,
+"url": "https://streaming.radio.co/s0d090ee43/listen"
+},
+{
+"id": "noods-radio",
+"name": "Noods Radio",
+"desc": "Rare and deep cuts for record collectors, from Bristol.",
+"home": "https://noodsradio.com/",
+"fav": true,
+"url": "https://noods-radio.radiocult.fm/stream"
+},
+{
+"id": "norrm",
+"name": "Norrm",
+"desc": "Weekly shows from local and international DJs, broadcasting above their bar in Bandung since 2017.",
+"home": "https://www.norrm.com/",
+"fav": false,
+"url": "https://listen.norrm.com/default"
+},
+{
+"id": "nts-1",
+"name": "NTS · 1",
+"desc": "Founded in Hackney in 2011, DJs from 80+ countries, two channels, and a vast mixtape archive. (, ) and mixtapes.",
+"home": "https://www.nts.live/",
+"fav": true,
+"url": "http://stream-relay-geo.ntslive.net/stream"
+},
+{
+"id": "nts-2",
+"name": "NTS · 2",
+"desc": "Founded in Hackney in 2011, DJs from 80+ countries, two channels, and a vast mixtape archive. (, ) and mixtapes.",
+"home": "https://www.nts.live/",
+"fav": true,
+"url": "http://stream-relay-geo.ntslive.net/stream2"
+},
+{
+"id": "ola-radio",
+"name": "Ola Radio",
+"desc": "Electronic and avant-garde music from a Marseille collective, since 2019.",
+"home": "https://www.olaradio.fr/",
+"fav": false,
+"url": "https://ola-radio.radiocult.fm/stream"
+},
+{
+"id": "operator-radio",
+"name": "Operator Radio",
+"desc": "Alternative sounds from a blue shipping container in Rotterdam, broadcasting since 2017.",
+"home": "https://operator-radio.com/",
+"fav": false,
+"url": "https://origin.streamnerd.nl/operator/operator/icecast.audio"
+},
+{
+"id": "palanga-street-radio",
+"name": "Palanga Street Radio",
+"desc": "DIY community radio started in a Vilnius flat on Palanga Street, since 2017.",
+"home": "https://palanga.live/",
+"fav": false,
+"url": "https://stream.palanga.live:8443/palanga128.mp3"
+},
+{
+"id": "paranoise-radio",
+"name": "Paranoise Radio",
+"desc": "Pirate radio turned international collective, started by students in Thessaloniki in 2008.",
+"home": "https://www.paranoiseradio.com/",
+"fav": false,
+"url": "https://paranoisewebcast.radioca.st/stream"
+},
+{
+"id": "parea-radio",
+"name": "Parea Radio",
+"desc": "Athens community broadcaster named for parea, Greek for friends gathered around sound.",
+"home": "https://parearadio.com/",
+"fav": false,
+"url": "https://parea-radio-b7474105.radiocult.fm/stream"
+},
+{
+"id": "pi-ata-radio",
+"name": "Piñata Radio",
+"desc": "Bar in Montpellier with live broadcasts from emerging local and international artists.",
+"home": "https://www.pinataradio.com/",
+"fav": false,
+"url": "https://listen.radioking.com/radio/96031/stream/134656"
+},
+{
+"id": "radio-80000",
+"name": "Radio 80000",
+"desc": "Munich's electronic underground from a converted shipping container, since 2015.",
+"home": "https://www.radio80k.de/",
+"fav": false,
+"url": "https://radio80k.out.airtime.pro/radio80k_a"
+},
+{
+"id": "radio-banda-larga",
+"name": "Radio Banda Larga",
+"desc": "Started with a live broadcast from a terrace in Turin's Parco del Valentino, 2011.",
+"home": "https://rbl.media/",
+"fav": false,
+"url": "https://rblmedia-a4a44e62.radiocult.fm/stream"
+},
+{
+"id": "radio-buena-vida",
+"name": "Radio Buena Vida",
+"desc": "Community radio and café-bar from Govanhill, Glasgow, covering every genre from punk to jungle.",
+"home": "https://buenavida.co.uk/",
+"fav": false,
+"url": "https://s4.radio.co/s69b281ac0/listen"
+},
+{
+"id": "radio-centraal",
+"name": "Radio Centraal",
+"desc": "Independent and non-commercial from Antwerp since 1980, brain and rhythm.",
+"home": "https://www.radiocentraal.be/",
+"fav": false,
+"url": "http://streams.movemedia.eu:8530/"
+},
+{
+"id": "radio-dopo",
+"name": "Radio Dopo",
+"desc": "Community station from Palermo, launched 2025 via EU-funded partnership with Kiosk Radio and Refuge Worldwide.",
+"home": "https://radiodopo.it/",
+"fav": false,
+"url": "https://streaming.radio.co/s807721f02/listen"
+},
+{
+"id": "radio-kapita",
+"name": "Radio Kapitał",
+"desc": "Artist and activist broadcasts from Warsaw's Old Town, since 2019.",
+"home": "https://radiokapital.pl/",
+"fav": false,
+"url": "https://radiokapitalpl.out.airtime.pro/radiokapitalpl_a"
+},
+{
+"id": "radio-meuh",
+"name": "Radio Meuh",
+"desc": "Electronic, soul, and funk from the French Alps.",
+"home": "https://www.radiomeuh.com/",
+"fav": true,
+"url": "http://radiomeuh.ice.infomaniak.ch/radiomeuh-128.mp3"
+},
+{
+"id": "radio-nopal",
+"name": "Radio Nopal",
+"desc": "Live from a storefront in San Rafael, Mexico City, using open-source hardware.",
+"home": "https://radionopal.com/",
+"fav": false,
+"url": "https://radio.mensajito.mx/nopalA"
+},
+{
+"id": "radio-nova",
+"name": "Radio Nova",
+"desc": "Paris station founded in 1981, pioneering hip-hop, world music, and electronic in France.",
+"home": "https://www.nova.fr/radios/radio-nova/",
+"fav": false,
+"url": "https://novazz.ice.infomaniak.ch/novazz-128.mp3"
+},
+{
+"id": "radio-pinpon",
+"name": "Radio Pinpon",
+"desc": "Community radio from a psychiatric hospital in Niort, France, run by patients and staff.",
+"home": "https://www.facebook.com/radiopinpon/",
+"fav": false,
+"url": "https://listen.radioking.com/radio/142627/stream/182797"
+},
+{
+"id": "radio-quantica",
+"name": "Radio Quantica",
+"desc": "Underground shows from a Lisbon community collective, since 2015.",
+"home": "https://www.radioquantica.com/",
+"fav": false,
+"url": "https://libretime.radioquantica.com/main.mp3"
+},
+{
+"id": "radio-raheem",
+"name": "Radio Raheem",
+"desc": "Independent, music-focused Milan station based at the Triennale since 2017.",
+"home": "https://radioraheem.it/",
+"fav": false,
+"url": "https://radioraheem.out.airtime.pro/radioraheem_a"
+},
+{
+"id": "radio-relativa",
+"name": "Radio Relativa",
+"desc": "Experimental sounds and young artists from a Madrid community collective.",
+"home": "https://radiorelativa.eu/",
+"fav": false,
+"url": "https://streamer.radio.co/sd6131729c/listen"
+},
+{
+"id": "radio-reverb-97-2",
+"name": "Radio Reverb 97.2",
+"desc": "Brighton's licensed community station, started during the 2004 Brighton Festival.",
+"home": "https://radioreverb.com",
+"fav": false,
+"url": "https://listen-radioreverb.sharp-stream.com/radioreverb.mp3"
+},
+{
+"id": "radio-sam-sam",
+"name": "Radio Sam Sam",
+"desc": "World grooves, jazz beats, and psych-folk from the SAM SAM Festival in the Fontainebleau Forest.",
+"home": "https://samsam.world/",
+"fav": false,
+"url": "https://listen.radioking.com/radio/742276/stream/808768"
+},
+{
+"id": "radio-santana-breda",
+"name": "Radio Santana Breda",
+"desc": "From a 1980s FM DX hobbyist, now playing Philadelphia soul, Motown, and synth-pop.",
+"home": "https://radiosantana.blogspot.com/?m=0",
+"fav": false,
+"url": "https://server7.radio-streams.net/proxy/santana/stream"
+},
+{
+"id": "radio-sofa",
+"name": "Radio Sofa",
+"desc": "Electronic music collective, founded in April 2020 to keep Paris venues alive during COVID closures.",
+"home": "https://www.radio-sofa.com/",
+"fav": false,
+"url": "https://radio.radio-sofa.com/listen/radio_sofa/radio.mp3"
+},
+{
+"id": "radio-tsonami",
+"name": "Radio Tsonami",
+"desc": "Experimental broadcasting from Valparaíso, treating radio as social communication.",
+"home": "https://radiotsonami.org/",
+"fav": false,
+"url": "https://radio-tsonami-b24c40dc.radiocult.fm/stream"
+},
+{
+"id": "radio-vilnius",
+"name": "Radio Vilnius",
+"desc": "Independent community radio and physical meeting point in Vilnius, with 100-plus residents.",
+"home": "https://radiovilnius.live/",
+"fav": false,
+"url": "https://transliacija.audiomastering.lt/radiovilnius-mp3"
+},
+{
+"id": "reform-radio",
+"name": "Reform Radio",
+"desc": "Manchester station since 2014, now in a listed warehouse after leaving Old Granada Studios.",
+"home": "https://www.reformradio.co.uk/",
+"fav": false,
+"url": "https://testform.out.airtime.pro/testform_a"
+},
+{
+"id": "refuge-worldwide",
+"name": "Refuge Worldwide",
+"desc": "Berlin community radio born from refugee-aid fundraisers in Neukölln.",
+"home": "https://refugeworldwide.com/",
+"fav": false,
+"url": "https://streaming.radio.co/s3699c5e49/listen"
+},
+{
+"id": "resonance-104-4-fm",
+"name": "Resonance 104.4 FM",
+"desc": "London's radio art station, run by the London Musicians' Collective since 2002.",
+"home": "https://www.resonancefm.com/",
+"fav": false,
+"url": "http://stream.resonance.fm:8000/resonance"
+},
+{
+"id": "retreat-radio",
+"name": "Retreat Radio",
+"desc": "Independent non-commercial broadcasts and events from Malmö, Scandinavia and beyond.",
+"home": "https://www.retreatradio.net/",
+"fav": false,
+"url": "https://retreatradio.out.airtime.pro/retreatradio_b"
+},
+{
+"id": "rinse-fm",
+"name": "Rinse FM",
+"desc": "London pirate-turned-legal, pioneering grime and dubstep from Tower Hamlets since 1994.",
+"home": "https://www.rinse.fm/channels/uk",
+"fav": true,
+"url": "https://admin.stream.rinse.fm/proxy/rinse_uk/stream"
+},
+{
+"id": "rovr",
+"name": "ROVR",
+"desc": "Anti-algorithm mix, no talk or ads, from a record shop and café in Soho, London.",
+"home": "https://www.rovr.live/",
+"fav": false,
+"url": "https://hls-prod.rovr.live/prod/stream_plus02/llhls.m3u8"
+},
+{
+"id": "rukh-radio",
+"name": "Rukh Radio",
+"desc": "Non-commercial DIY community station from Odesa, Ukraine, focused on experimental and alternative music and countercultures.",
+"home": "https://rukh.live/",
+"fav": false,
+"url": "https://a1.asurahosting.com/listen/rukh/radio.mp3"
+},
+{
+"id": "rytmabad-radio",
+"name": "Rytmabad Radio",
+"desc": "Tashkent's community station for Central Asia's underground electronic DJs and producers.",
+"home": "https://rytmabad.com/",
+"fav": false,
+"url": "https://dashboard.rytmabad.radio/listen/radio.mp3"
+},
+{
+"id": "sauna-radio",
+"name": "Sauna Radio",
+"desc": "DJ sets and performances broadcast from a sauna cabin in Stockholm, Saturdays.",
+"home": "https://www.saunaradio.com/",
+"fav": false,
+"url": "https://stream.saunaradio.com/live"
+},
+{
+"id": "sey-isfj-r-ur-community-radio",
+"name": "Seyðisfjörður Community Radio",
+"desc": "Experimental, founded in 2016 in a small East Iceland fishing town, broadcasting on 107.1FM.",
+"home": "https://www.seydisfjordurcommunityradio.net/",
+"fav": false,
+"url": "https://seyisfjorur-community-radio.radiocult.fm/stream"
+},
+{
+"id": "slack-radio",
+"name": "Slack Radio",
+"desc": "Artist-run, listener-funded SubGenius station from a 1979 parody religion.",
+"home": "https://www.slackradio.org/",
+"fav": false,
+"url": "https://slackradiolive.com/listen/slack_radio/radio.mp3"
+},
+{
+"id": "soho-radio",
+"name": "Soho Radio",
+"desc": "Independent from a street-level Soho studio, every genre from rockabilly to jazz, since 2014.",
+"home": "https://sohoradio.com/",
+"fav": false,
+"url": "https://sohoradiomusic.doughunt.co.uk:8010/320mp3"
+},
+{
+"id": "station-station",
+"name": "Station Station",
+"desc": "Music, literary mixtapes, and sound creations from Paris's Station Gare des Mines.",
+"home": "https://stationstation.fr/",
+"fav": false,
+"url": "https://libretime.stationstation.fr/main"
+},
+{
+"id": "stayfm",
+"name": "stayfm",
+"desc": "Independent, member-run community station from Augsburg, founded in 2018 as a non-profit association.",
+"home": "https://stayfm.com/",
+"fav": false,
+"url": "https://stayfm.com:8443/archive"
+},
+{
+"id": "stegi-radio",
+"name": "STEGI.RADIO",
+"desc": "Art radio from the Onassis Stegi cultural centre in Athens, with Mediterranean and global sounds.",
+"home": "https://stegi.radio/",
+"fav": false,
+"url": "https://movementathens.out.airtime.pro/movementathens_a"
+},
+{
+"id": "studio-n-au",
+"name": "Studio Néau",
+"desc": "Free community radio in a converted shipping container in Eupen, East Belgium, since 2021.",
+"home": "https://www.studioneau.be/",
+"fav": false,
+"url": "https://studioneau.out.airtime.pro/studioneau_a"
+},
+{
+"id": "subtle-radio",
+"name": "Subtle Radio",
+"desc": "Community-led station from Hackney, London, broadcasting since 2018 to support grassroots electronic music.",
+"home": "https://www.subtleradio.com/",
+"fav": false,
+"url": "https://subtle-radio-dd2656d9.radiocult.fm/stream"
+},
+{
+"id": "thf-radio",
+"name": "THF Radio",
+"desc": "Experimental broadcasts from the former gatehouse at Tempelhof Airport, Berlin.",
+"home": "https://www.thfradio.de/",
+"fav": false,
+"url": "https://thf-radio-7ec0e6ee.radiocult.fm/stream"
+},
+{
+"id": "three-d-radio-93-7-fm",
+"name": "Three D Radio 93.7 FM",
+"desc": "Volunteer-run alternative FM from Adelaide, no playlists, 120+ announcers, since 1979.",
+"home": "https://www.threedradio.com/",
+"fav": false,
+"url": "https://sounds.threedradio.com/stream"
+},
+{
+"id": "t-rkult-ra",
+"name": "Tīrkultūra",
+"desc": "Experimental radio art from Riga, founded in 2015 by a fashion designer and two artists.",
+"home": "https://www.tirkultura.lv/",
+"fav": false,
+"url": "https://s3.radio.co/s216811754/listen"
+},
+{
+"id": "tsubaki-fm",
+"name": "TSUBAKI fm",
+"desc": "Independent music broadcast from Tokyo, Kyoto, Nagoya, Hiroshima, and Okinawa.",
+"home": "https://tsubakifm.com/",
+"fav": false,
+"url": "https://edge.mixlr.com/channel/vgmet"
+},
+{
+"id": "veneno",
+"name": "Veneno",
+"desc": "Cultural broadcasts from downtown São Paulo, connecting artists and collectives, since 2018.",
+"home": "https://veneno.live/",
+"fav": false,
+"url": "https://radio.veneno.live/stream/main"
+},
+{
+"id": "wgxc-90-7",
+"name": "WGXC 90.7",
+"desc": "Wave Farm's FM from the Upper Hudson Valley, \"Radio for Open Ears\".",
+"home": "https://wavefarm.org/radio/wgxc/schedule",
+"fav": false,
+"url": "https://audio.wavefarm.org/wgxc.mp3"
+},
+{
+"id": "worldwide-fm",
+"name": "Worldwide FM",
+"desc": "Founded by Gilles Peterson, jazz, soul, and global sounds from London.",
+"home": "https://www.worldwidefm.net/",
+"fav": true,
+"url": "https://worldwide-fm.radiocult.fm/stream"
+},
+{
+"id": "xray-fm",
+"name": "XRAY.fm",
+"desc": "Portland non-profit putting local DJs and the city's underground music scene on air.",
+"home": "https://xray.fm/",
+"fav": false,
+"url": "https://listen.xray.fm/stream"
+},
+{
+"id": "zabrij-radio",
+"name": "Zabrij Radio",
+"desc": "Founded in Zagreb in 2025, pivoted from global sound exploration to underrepresented Balkan music.",
+"home": "https://www.zabrijradio.org/",
+"fav": false,
+"url": "https://zabrij-radio.radiocult.fm/stream"
+}
+]
+},
+{
+"id": "decades-oldies-nostalgia",
+"name": "Decades, Oldies & Nostalgia",
+"stations": [
+{
+"id": "antioch-otr",
+"name": "Antioch OTR",
+"desc": "Old-time radio favoring shows first aired on today's date, hand-checked from a 70,000-show Illinois archive.",
+"home": "https://radio.macinmind.com/",
+"fav": false,
+"url": "http://stream.radio.macinmind.com:8000/listen"
+},
+{
+"id": "arctic-outpost-radio",
+"name": "Arctic Outpost Radio",
+"desc": "Shellac 78s from 1902-1958, big band, jazz, swing, vintage country and blues.",
+"home": "https://www.aor.am/",
+"fav": false,
+"url": "https://radio.streemlion.com:3475/stream"
+},
+{
+"id": "beatles-radio",
+"name": "Beatles Radio",
+"desc": "Nothing but the Beatles and solo projects.",
+"home": "https://you.radio/station/exclusiveradio-beatles",
+"fav": false,
+"url": "http://stream.zeno.fm/e4auhdgm6cquv"
+},
+{
+"id": "flower-power-radio",
+"name": "Flower Power Radio",
+"desc": "Hits from the 1950s, 60s and 70s, rock, pop, soul, Motown and disco.",
+"home": "https://www.flowerpowerradio.com/",
+"fav": false,
+"url": "http://uk1.streamingpulse.com:7000/,"
+},
+{
+"id": "great-big-radio",
+"name": "Great Big Radio",
+"desc": "Power pop of the 60s-80s from New York, forgotten songs next to the hits.",
+"home": "https://www.greatbigradio.com/",
+"fav": false,
+"url": "https://pstnet5.shoutcastnet.com:10064/stream"
+},
+{
+"id": "j-club-bandstand",
+"name": "J-Club Bandstand",
+"desc": "Jazz music from the 1930s and 1940s.",
+"home": "https://jclubbandstand.torontocast.stream/stations/index.html",
+"fav": false,
+"url": "https://cast1.torontocast.com:2060/stream"
+},
+{
+"id": "luxuriamusic",
+"name": "LuxuriaMusic",
+"desc": "Surf, bossa nova, exotica, and space-age lounge.",
+"home": "https://luxuriamusic.com",
+"fav": true,
+"url": "http://ice10.securenetsystems.net/LUXOMP3"
+},
+{
+"id": "mad-music-radio-oldies-radio",
+"name": "Mad Music Radio - Oldies Radio",
+"desc": "Oldies and soft rock hits through the 70s.",
+"home": "https://wgdr.rocks/",
+"fav": false,
+"url": "http://janus.shoutca.st:8259/,"
+},
+{
+"id": "majestic-jukebox",
+"name": "Majestic Jukebox",
+"desc": "40s-80s oldies, jazz, swing, rock'n'roll and big band.",
+"home": "https://www.majesticjukeboxradio.com",
+"fav": false,
+"url": "https://uk3.internet-radio.com/proxy/majesticjukebox/live"
+},
+{
+"id": "old-time-radio",
+"name": "Old Time Radio",
+"desc": "1930s-50s radio shows (comedy, westerns, mystery).",
+"home": "https://oldtime.radio/",
+"fav": false,
+"url": "https://kea.cdnstream.com/1893_128"
+},
+{
+"id": "psychedelicized",
+"name": "Psychedelicized",
+"desc": "60s-70s psychedelic and garage rock.",
+"home": "https://psychedelicized.com/",
+"fav": true,
+"url": "https://stream.psychedelicized.com/listen/psychedelicized/radio.mp3"
+},
+{
+"id": "pumpkin-fm-1940s",
+"name": "Pumpkin FM - 1940s",
+"desc": "Hits and shows from the 1940s.",
+"home": "https://pumpkinfm.com/",
+"fav": false,
+"url": "https://cast2.asurahosting.com/proxy/1940sradio/stream"
+},
+{
+"id": "the-quiet-village",
+"name": "The Quiet Village",
+"desc": "Exotica, Hawaiian, and lounge music.",
+"home": "https://www.digitiki.com/radio.html",
+"fav": false,
+"url": "http://broadcast.shoutcheap.com:8424/stream"
+},
+{
+"id": "radio-caroline",
+"name": "Radio Caroline",
+"desc": "Album rock from the original 1964 pirate ship station, now licensed.",
+"home": "https://radiocaroline.co.uk",
+"fav": true,
+"url": "http://78.129.202.200:8040/,"
+},
+{
+"id": "radio-dismuke",
+"name": "Radio Dismuke",
+"desc": "Popular music and jazz from 1925-1935.",
+"home": "http://dismuke.org",
+"fav": false,
+"url": "http://stream2.early1900s.org:8000/,"
+},
+{
+"id": "the-retro-attic",
+"name": "The Retro Attic",
+"desc": "50s-70s oldies and forgotten tracks.",
+"home": "https://www.retroatticrareoldiesradio.com/",
+"fav": true,
+"url": "http://103.226.246.212:8159/stream"
+},
+{
+"id": "smrn5001",
+"name": "SMRN5001",
+"desc": "60s and 70s music from a personal archive in Emerald Hills, California.",
+"home": "https://smrn5001.com/",
+"fav": false,
+"url": "https://cast1.sql2.smrn.com/5001"
+},
+{
+"id": "technicolor-web-of-sound",
+"name": "Technicolor Web of Sound",
+"desc": "1960s psychedelic and hippie-era pop.",
+"home": "https://www.techwebsound.com/",
+"fav": false,
+"url": "http://streaming.live365.com/a01650"
+},
+{
+"id": "ultimate-oldies-radio",
+"name": "Ultimate Oldies Radio",
+"desc": "50s-80s hits and music history.",
+"home": "https://ultimateoldiesradio.com",
+"fav": false,
+"url": "https://puma.streemlion.com:1785/stream"
+},
+{
+"id": "van-morrison-radio",
+"name": "Van Morrison Radio",
+"desc": "Van Morrison's catalogue, all day.",
+"home": "https://you.radio/station/exclusiveradio-van-morrison",
+"fav": false,
+"url": "https://streaming.exclusive.radio/er/vanmorrison/icecast.audio"
+},
+{
+"id": "vintage-obscura-radio",
+"name": "Vintage Obscura Radio",
+"desc": "Reddit-sourced rarities, pre-2000 tracks with under 30,000 YouTube views at discovery.",
+"home": "https://vintageobscura.net/",
+"fav": false,
+"url": "https://radio.vintageobscura.net/stream"
+},
+{
+"id": "walm-classic-vinyl",
+"name": "WALM - Classic Vinyl",
+"desc": "Classic rock and vinyl-based hits.",
+"home": "https://walmradio.com/classic/",
+"fav": false,
+"url": "https://icecast.walmradio.com:8443/classic"
+},
+{
+"id": "walm-old-time-radio",
+"name": "WALM - Old Time Radio",
+"desc": "1930s-50s radio dramas, comedies, and westerns, played from original 78-rpm discs.",
+"home": "https://walmradio.com/otr",
+"fav": false,
+"url": "https://icecast.walmradio.com:8443/otr"
+},
+{
+"id": "wayback-radio",
+"name": "Wayback Radio",
+"desc": "Hosted trip back to the golden age of Top 40, from Des Moines.",
+"home": "https://www.waybackradio.org/",
+"fav": false,
+"url": "https://s5.citrus3.com:8244/stream"
+}
+]
+},
+{
+"id": "electronic",
+"name": "Electronic",
+"stations": [
+{
+"id": "54house-fm",
+"name": "54house.fm",
+"desc": "House via weekly label shows from Defected, Toolroom, Circoloco, and more.",
+"home": "https://www.54house.fm/",
+"fav": false,
+"url": "https://54house.fm:9013/stream"
+},
+{
+"id": "after-hours-fm",
+"name": "After Hours FM",
+"desc": "Trance and progressive live sets since 2006, home of the End of Year Countdown.",
+"home": "https://ah.fm",
+"fav": false,
+"url": "http://fr.ah.fm:8000/,"
+},
+{
+"id": "badradio",
+"name": "BADRADIO",
+"desc": "Phonk, trap and hip hop from New Zealand, every track sent in by its artist.",
+"home": "https://badradio.nz/",
+"fav": false,
+"url": "https://s2.radio.co/s2b2b68744/listen"
+},
+{
+"id": "bassdrive",
+"name": "Bassdrive",
+"desc": "Drum and bass since 2001, with live sets from DJs worldwide.",
+"home": "https://www.bassdrive.com",
+"fav": false,
+"url": "https://www.bassdrive.com/bassdrive.m3u"
+},
+{
+"id": "blue-marlin-ibiza",
+"name": "Blue Marlin Ibiza",
+"desc": "House and lounge from Ibiza.",
+"home": "http://www.bluemarlinibiza.com/radio/live",
+"fav": false,
+"url": "https://ibizasonica.streaming-pro.com:8001/bluemarlin"
+},
+{
+"id": "bondi-radio",
+"name": "Bondi Radio",
+"desc": "Sydney house and deep grooves, relaunched by DJ Hodgie in the 2020 lockdown.",
+"home": "https://bondiradio.com.au/",
+"fav": false,
+"url": "https://streaming.radio.co/sfd68ddd77/listen"
+},
+{
+"id": "cafe-mambo",
+"name": "Cafe Mambo",
+"desc": "Ibiza sunset sounds from the bar Javier Anadon opened on San Antonio's coastal rocks in 1994.",
+"home": "https://cafemamboibiza.com/",
+"fav": false,
+"url": "http://streamer.radio.co/sd7b28e5f3/listen"
+},
+{
+"id": "centreforce",
+"name": "Centreforce",
+"desc": "UK acid house pirate station from the late 1980s, relaunched legally on DAB in 2018.",
+"home": "https://centreforceradio.com/",
+"fav": false,
+"url": "http://centreforce.streamgb.com:8830/320"
+},
+{
+"id": "deeper-shades-of-house",
+"name": "Deeper Shades of House",
+"desc": "Weekly deep house, hand-mixed by Lars Behrenroth since 2002, no generative AI in the selection.",
+"home": "https://radio.deepershades.net",
+"fav": false,
+"url": "https://andromeda.housejunkie.ca/radio/8000/radio.mp3"
+},
+{
+"id": "deepvibes-radio",
+"name": "Deepvibes Radio",
+"desc": "Deep house mixes from DJs worldwide, featuring live sessions and guest mixes.",
+"home": "http://www.deepvibes.co.uk/",
+"fav": false,
+"url": "http://88.208.218.19:9106/stream"
+},
+{
+"id": "dogglounge",
+"name": "Dogglounge",
+"desc": "Deep house sets from founder Odogg, streaming continuously since 2003.",
+"home": "https://dogglounge.com/",
+"fav": false,
+"url": "http://dogglounge.com:8000/,"
+},
+{
+"id": "dub-ninja",
+"name": "Dub Ninja",
+"desc": "Dub techno and ambient for focus.",
+"home": "https://dub.ninja/",
+"fav": false,
+"url": "https://dub.ninja/live"
+},
+{
+"id": "ebm-radio",
+"name": "EBM Radio",
+"desc": "EBM, dark electro, industrial, synthpop and related electronic sounds from Germany.",
+"home": "https://www.ebm-radio.de/index.php",
+"fav": false,
+"url": "http://www.ebm-radio.org:7000/hq"
+},
+{
+"id": "electro-swing-revolution",
+"name": "Electro Swing Revolution",
+"desc": "Electro swing, neo swing, and swing house, run by DJ Justin Fidèle in Berlin since 2012.",
+"home": "https://www.electroswing-radio.com/",
+"fav": false,
+"url": "https://streamer.radio.co/s2c3cc784b/listen"
+},
+{
+"id": "eurodance-radio",
+"name": "Eurodance Radio",
+"desc": "90s Eurodance from a private maxi-CD collection, remastered by the owner.",
+"home": "https://www.eurodance-radio.com/",
+"fav": false,
+"url": "http://daydeeeurodance.stream.laut.fm/daydeeeurodance"
+},
+{
+"id": "freak-beats-tekno-radio",
+"name": "Freak Beats Tekno Radio",
+"desc": "Tribe, hardtek and acid techno from the underground European free-party scene.",
+"home": "https://freakbeats.nexuscast.com",
+"fav": false,
+"url": "http://fr1.nexuscast.com:8042/;stream.mp3"
+},
+{
+"id": "frisky-radio",
+"name": "Frisky Radio",
+"desc": "Underground electronic DJ mixes since 2008.",
+"home": "https://frisky.fm/",
+"fav": false,
+"url": "http://stream2.friskyradio.com/frisky_mp3_hi"
+},
+{
+"id": "groove-radio",
+"name": "GROOVE RADIO",
+"desc": "Founded 1992 by LA DJ Swedish Egil, first US DJ culture format.",
+"home": "https://www.grooveradio.com/",
+"fav": false,
+"url": "https://streams.radio.co/s14193ab17/listen"
+},
+{
+"id": "intergalactic-fm-cybernetic-broadcasting-system",
+"name": "Intergalactic FM - Cybernetic Broadcasting System",
+"desc": "Pirate-born cult station from The Hague, electro, disco, and deep cuts.",
+"home": "https://intergalactic.fm/",
+"fav": true,
+"url": "http://radio.intergalactic.fm:80/1"
+},
+{
+"id": "intergalactic-fm-disco-fetish",
+"name": "Intergalactic FM - Disco Fetish",
+"desc": "Italo, disco, and old-school cuts from the pirate-born cult station in The Hague.",
+"home": "https://intergalactic.fm/",
+"fav": false,
+"url": "https://radio.intergalactic.fm/2A"
+},
+{
+"id": "isekoi-radio-main-channel",
+"name": "ISEKOI Radio - Main Channel",
+"desc": "Electronic music framed as transmissions from an exoplanet 63 light-years away, since 2023.",
+"home": "https://isekoi-radio.com/",
+"fav": true,
+"url": "https://public.isekoi-radio.com/listen/isekoi/radio.mp3"
+},
+{
+"id": "italoradio-fm",
+"name": "Italoradio.fm",
+"desc": "Classic and new Italo-disco.",
+"home": "https://italoradio.fm/",
+"fav": false,
+"url": "http://cc6.beheerstream.com:8102/stream"
+},
+{
+"id": "kool-fm",
+"name": "Kool FM",
+"desc": "Jungle and drum and bass pioneer from 1991, now broadcasting from Rinse FM's studio.",
+"home": "https://www.rinse.fm/channels/kool",
+"fav": false,
+"url": "https://admin.stream.rinse.fm/proxy/kool/stream"
+},
+{
+"id": "limbik-frequencies",
+"name": "Limbik Frequencies",
+"desc": "A mix of ambient, downtempo, glitch, and electronica from Milwaukee, leaning late-90s IDM.",
+"home": "https://limbikfreq.com/public/limbik_frequencies",
+"fav": false,
+"url": "https://limbikfreq.com/listen/limbik_frequencies/320.mp3"
+},
+{
+"id": "minimal-mix-radio",
+"name": "Minimal Mix Radio",
+"desc": "Deep tech house and dub techno mixes from a Polish DJ trio.",
+"home": "https://minimalmix.com/",
+"fav": false,
+"url": "http://orion.shoutca.st:8750/stream"
+},
+{
+"id": "modular-station",
+"name": "Modular Station",
+"desc": "Modular-synth and test-gear music, techno to musique concrète to noise, English-language, French-run, since 2014.",
+"home": "https://modular-station.com/",
+"fav": false,
+"url": "https://broadcast.modular-station.com/listen/modular_station/radio.aac"
+},
+{
+"id": "nightride-fm",
+"name": "Nightride FM",
+"desc": "Synthwave, darksynth, chillsynth, and EBSM from a sister station to Rekt Network.",
+"home": "https://nightride.fm/",
+"fav": true,
+"url": "https://stream.nightride.fm/nightride.mp3"
+},
+{
+"id": "nightwave-plaza",
+"name": "Nightwave Plaza",
+"desc": "Vaporwave, future funk, and city pop.",
+"home": "https://plaza.one/",
+"fav": false,
+"url": "https://radio.plaza.one/ogg"
+},
+{
+"id": "nts-4-to-the-floor",
+"name": "NTS - 4 To The Floor",
+"desc": "House and techno across the decades, Chicago to Detroit.",
+"home": "https://www.nts.live/infinite-mixtapes/4-to-the-floor",
+"fav": false,
+"url": "https://stream-mixtape-geo.ntslive.net/mixtape5"
+},
+{
+"id": "nts-labyrinth",
+"name": "NTS - Labyrinth",
+"desc": "Atmospheric breaks and tripped-out techno for getting lost in.",
+"home": "https://www.nts.live/infinite-mixtapes/labyrinth",
+"fav": false,
+"url": "https://stream-mixtape-geo.ntslive.net/mixtape31"
+},
+{
+"id": "nts-poolside",
+"name": "NTS - Poolside",
+"desc": "Balearic, boogie, and sophisti-pop.",
+"home": "https://www.nts.live/infinite-mixtapes/poolside",
+"fav": false,
+"url": "https://stream-mixtape-geo.ntslive.net/mixtape4"
+},
+{
+"id": "nts-sweat",
+"name": "NTS - Sweat",
+"desc": "Party music from soundsystems, block parties, and carnivals worldwide.",
+"home": "https://www.nts.live/infinite-mixtapes/sweat",
+"fav": false,
+"url": "https://stream-mixtape-geo.ntslive.net/mixtape24"
+},
+{
+"id": "old-skool-rave-tapes",
+"name": "Old Skool Rave Tapes",
+"desc": "UK old skool rave, hardcore, jungle, and early drum and bass from restored pirate-radio tapes.",
+"home": "https://oldskoolravetapes.co.uk/",
+"fav": false,
+"url": "https://azuracast.oldskoolravetapes.co.uk/listen/old_skool_rave_tapes/listen"
+},
+{
+"id": "openlab-fm",
+"name": "OpenLab FM",
+"desc": "Live DJ sets from Ibiza, broadcasting the island's club and beach scene.",
+"home": "https://openlab.fm",
+"fav": false,
+"url": "https://ice09.fluidstream.net/openlab.aac"
+},
+{
+"id": "poolsuite-fm",
+"name": "Poolsuite FM",
+"desc": "Poolside soundtrack of disco, yacht rock, Balearic, and summer classics.",
+"home": "https://poolsuite.net/",
+"fav": false,
+"url": "https://s5.radio.co/sc9cb59935/listen"
+},
+{
+"id": "radio-biptunia",
+"name": "Radio BipTunia",
+"desc": "One artist's experimental electronic catalog.",
+"home": "https://biptunia.com/",
+"fav": false,
+"url": "https://ecast.myautodj.com:1380/listen.mp3"
+},
+{
+"id": "radio-dy10",
+"name": "Radio DY10",
+"desc": "Dance and trippy electronic from Nantes.",
+"home": "https://www.radiody10.com/",
+"fav": false,
+"url": "https://flux.radiody10.com/live"
+},
+{
+"id": "radio-isla-negra-upbeat",
+"name": "Radio Isla Negra - Upbeat",
+"desc": "High-energy electronica from the same Chilean station as Slowbeat, since 1999.",
+"home": "https://www.radioislanegra.com/",
+"fav": false,
+"url": "https://radioislanegra.org/listen/up/stream"
+},
+{
+"id": "radio-italopower",
+"name": "Radio ItaloPower!",
+"desc": "Italo disco, Hi-NRG and spacesynth from the golden synth-pop years.",
+"home": "https://italopower.com",
+"fav": false,
+"url": "https://stream.deevaradio.net:10443/italopower"
+},
+{
+"id": "rekt-network",
+"name": "Rekt Network",
+"desc": "Drum and bass, dubstep, and dark techno, the main channel of Rekt Network.",
+"home": "https://rekt.network/",
+"fav": false,
+"url": "https://stream.rekt.network/hls/rekt/aac_hifi.m3u8"
+},
+{
+"id": "sanctuary-radio",
+"name": "Sanctuary Radio",
+"desc": "Dark electro, EBM, goth, and industrial across three channels, online since 1995.",
+"home": "https://www.sanctuaryradio.com/",
+"fav": false,
+"url": "https://stream.sanctuaryradio.com/mainchannel_hq"
+},
+{
+"id": "serrebiradio",
+"name": "SerrebiRadio",
+"desc": "House, trance, and hard dance, programmed by a blind DJ in Vancouver.",
+"home": "https://serrebiradio.com",
+"fav": false,
+"url": "https://radio.serrebiradio.com/listen/serrebiradio/SerrebiRadio"
+},
+{
+"id": "skylab-radio",
+"name": "Skylab Radio",
+"desc": "Experimental electronic and avant-garde from Melbourne.",
+"home": "https://skylab-radio.com/",
+"fav": false,
+"url": "https://stream.skylab-radio.com/live"
+},
+{
+"id": "sovietwave",
+"name": "Sovietwave",
+"desc": "Contemporary Russian music styled after dreams from the Soviet past.",
+"home": "https://sovietwave.su/",
+"fav": false,
+"url": "http://station.waveradio.org/soviet.mp3"
+},
+{
+"id": "space-dogs",
+"name": "Space dogs",
+"desc": "Sci-fi pop, easy listening, indie, disco, and poptronika mixtapes.",
+"home": "https://www.spacedogsradio.com/",
+"fav": false,
+"url": "https://listen2.streamaudio.co:8042/stream"
+},
+{
+"id": "sub-fm",
+"name": "Sub.FM",
+"desc": "Community-run bass music since 2004, dubstep, garage, and grime.",
+"home": "https://www.sub.fm/",
+"fav": false,
+"url": "http://subfm.radioca.st/Sub.FM"
+},
+{
+"id": "synthetic-fm",
+"name": "Synthetic FM",
+"desc": "Synth, darkwave, and EBM from three hobbyists building playlists by hand, no algorithms.",
+"home": "https://syntheticfm.com/about",
+"fav": true,
+"url": "https://mediaserv38.live-streams.nl:18040/live"
+},
+{
+"id": "synthetic-fm-new-italo-generation",
+"name": "Synthetic FM - New Italo Generation",
+"desc": "Italo disco and synth pop from three hobbyists building playlists by hand, no algorithms.",
+"home": "https://syntheticfm.com/about",
+"fav": false,
+"url": "https://mediaserv38.live-streams.nl:18030/stream"
+},
+{
+"id": "systrum-sistum-ssr2",
+"name": "Systrum Sistum - SSR2",
+"desc": "IDM, glitch, and downtempo from a not-for-profit revived in 2018, broadcasting between Brisbane and Budapest.",
+"home": "https://systrum.net/",
+"fav": false,
+"url": "https://systrum.net/SSR2"
+},
+{
+"id": "teknival-radio",
+"name": "TEKnival Radio",
+"desc": "Hard techno and rave.",
+"home": "https://teknivalradio.com/",
+"fav": false,
+"url": "https://listen.teknivalradio.com/listen/teknivalradio/radio.mp3"
+},
+{
+"id": "tm-radio",
+"name": "TM Radio",
+"desc": "Underground DJ mixes since 2006, progressive house, tech house, and deep techno.",
+"home": "https://tm-radio.com/",
+"fav": false,
+"url": "https://stream.tm-radio.com/tribalmixes"
+}
+]
+},
+{
+"id": "funk-soul-hip-hop-disco",
+"name": "Funk, Soul, Hip-Hop & Disco",
+"stations": [
+{
+"id": "90s90s-hiphop-rap",
+"name": "90s90s - HipHop & Rap",
+"desc": "Golden-age 90s rap, from Snoop Doggy Dogg and Notorious B.I.G. to Germany's Fettes Brot.",
+"home": "https://www.90s90s.de/radios",
+"fav": false,
+"url": "https://streams.90s90s.de/hiphop/mp3-192"
+},
+{
+"id": "comala-radio",
+"name": "Comala Radio",
+"desc": "Soul, funk, house, Brazilian, and African groove from the SupaGroovalistic collective in Lille, since 2017.",
+"home": "https://www.comalaradio.com/",
+"fav": false,
+"url": "https://listen.radioking.com/radio/38120/stream/74519"
+},
+{
+"id": "dinamo-fm-discotheque",
+"name": "dinamo.fm - DiSCOTHEQUE",
+"desc": "70s New York disco selected by Istanbul-based DJs.",
+"home": "https://dinamo.fm/content/4/channels",
+"fav": false,
+"url": "http://channels.dinamo.fm/discotheque-mp3"
+},
+{
+"id": "disco-factory-fm",
+"name": "Disco Factory FM",
+"desc": "Volunteer friends spinning vinyl-only 12-inch disco, funk, and soul from the 70s-80s.",
+"home": "https://www.discofactory.fm",
+"fav": false,
+"url": "https://s5.radio.co/s253044a7a/listen"
+},
+{
+"id": "the-face-radio",
+"name": "The Face Radio",
+"desc": "Soul, funk, disco and mod from a Brooklyn collective, since 2016.",
+"home": "https://thefaceradio.com/",
+"fav": false,
+"url": "https://the-face-radio.radiocult.fm/stream"
+},
+{
+"id": "funk-the-planet",
+"name": "Funk the Planet",
+"desc": "Programmed by Santa Barbara DJ Vince Leo, classic and modern funk.",
+"home": "https://funkthepla.net/",
+"fav": false,
+"url": "https://streaming.live365.com/a01484"
+},
+{
+"id": "funky-ass-tunes",
+"name": "Funky Ass Tunes",
+"desc": "Funk, soul, rare groove, and lounge from Dublin.",
+"home": "https://www.funkyasstunes.com/",
+"fav": false,
+"url": "https://ams1.reliastream.com/proxy/john12/stream"
+},
+{
+"id": "the-funky-channel",
+"name": "The Funky Channel",
+"desc": "Driven by a couple of old-school funk and disco addicts.",
+"home": "https://thefunkychannel.com/",
+"fav": false,
+"url": "http://cast3.my-control-panel.com:8170/stream"
+},
+{
+"id": "funky-radio",
+"name": "Funky Radio",
+"desc": "Italian-run funk from 1963-1982, vinyl-era selections and deep cuts.",
+"home": "https://funky.radio/",
+"fav": false,
+"url": "https://funkyradio.streamingmedia.it/play.mp3"
+},
+{
+"id": "groove-cabane",
+"name": "Groove Cabane",
+"desc": "Festive funk, soul, and disco DJ sets from a French collective.",
+"home": "https://www.groovecabane.com/",
+"fav": false,
+"url": "https://listen.radioking.com/radio/314264/stream/361499"
+},
+{
+"id": "international-rare-groove",
+"name": "International Rare Groove",
+"desc": "Soul, funk, and jazz from London.",
+"home": "https://www.irgradio.net/",
+"fav": false,
+"url": "https://s131.radiolize.com/radio/8110/radio.mp3"
+},
+{
+"id": "la-patate-douce",
+"name": "La Patate Douce",
+"desc": "Disco-funk, Afro-soul, and house from France.",
+"home": "https://www.lapatatedouceradio.com/",
+"fav": true,
+"url": "https://listen.radioking.com/radio/285742/stream/472984"
+},
+{
+"id": "le-bon-mix",
+"name": "Le Bon Mix",
+"desc": "Funk, disco, jazz, and soul from the Basque coast, also on FM and DAB+.",
+"home": "https://www.lebonmix.radio/en/",
+"fav": false,
+"url": "https://stream10.xdevel.com/audio13s976748-2017/stream/icecast.audio"
+},
+{
+"id": "mad-radio-bogot",
+"name": "Mad Radio - Bogotá",
+"desc": "Funk, disco, hip-hop, and indie from a Bogotá vinyl bar, since 2017.",
+"home": "https://madradio.co/",
+"fav": false,
+"url": "https://c25.radioboss.fm/stream/171"
+},
+{
+"id": "mojo-radio",
+"name": "Mojo Radio",
+"desc": "Deep funk and dancefloor jazz from the Mojo Club on Hamburg's Reeperbahn.",
+"home": "https://www.mojo.de/mojo-radio/",
+"fav": false,
+"url": "https://stream.laut.fm/mojo"
+},
+{
+"id": "mrg-fm-planet-hip-hop",
+"name": "MRG.fm - Planet Hip Hop",
+"desc": "Old-school rap and hip-hop from The Mondello Radio Group.",
+"home": "https://www.w.mrg.fm/",
+"fav": false,
+"url": "http://listen.mrg.fm:8100/stream"
+},
+{
+"id": "nonstop-casiopea",
+"name": "Nonstop Casiopea",
+"desc": "Round-the-clock Japanese jazz fusion from Casiopea and T-Square, studio albums and live sets.",
+"home": "https://nonstopcasiopea.com/",
+"fav": false,
+"url": "https://nonstopcasiopea.radioca.st/;"
+},
+{
+"id": "nts-feelings",
+"name": "NTS - Feelings",
+"desc": "Soul, gospel, and boogie warmth from doo-wop to disco.",
+"home": "https://www.nts.live/infinite-mixtapes/feelings",
+"fav": false,
+"url": "https://stream-mixtape-geo.ntslive.net/mixtape27"
+},
+{
+"id": "nts-low-key",
+"name": "NTS - Low Key",
+"desc": "Lo-fi hip-hop and smooth R&B.",
+"home": "https://www.nts.live/infinite-mixtapes/100-percent-hip-hop",
+"fav": false,
+"url": "https://stream-mixtape-geo.ntslive.net/mixtape2"
+},
+{
+"id": "nts-rap-house",
+"name": "NTS - Rap House",
+"desc": "Nonstop trap, drill, and rap from both sides of the Atlantic.",
+"home": "https://www.nts.live/infinite-mixtapes/rap-house",
+"fav": false,
+"url": "https://stream-mixtape-geo.ntslive.net/mixtape22"
+},
+{
+"id": "nuance-radio",
+"name": "Nuance Radio",
+"desc": "Jazz, funk, electronic, and hip-hop, from a French collective.",
+"home": "https://nuance.radio/",
+"fav": false,
+"url": "http://admin.nuance.radio/hls/nuance_radio/aac_hifi.m3u8"
+},
+{
+"id": "panacea-radio",
+"name": "Panacea Radio",
+"desc": "Named from Latin for all-healing, playing jazz funk and soul with live UK presenters.",
+"home": "https://www.panacearadio.net/",
+"fav": false,
+"url": "https://stream-15.aiir.com/kqwcuxfxcwhtv"
+},
+{
+"id": "pool-fm",
+"name": "Pool FM",
+"desc": "São Paulo dance station since 1985, credited with starting Brazil's remix scene.",
+"home": "https://www.poolfm.com.br/",
+"fav": false,
+"url": "https://radios.poolwebwork.com.br/8010/stream"
+},
+{
+"id": "radio-bar-sardine",
+"name": "Radio Bar Sardine",
+"desc": "Jazz, folk, soul, and disco from Bordeaux.",
+"home": "https://radiobarsardine.wixsite.com/radio-bar-sardine",
+"fav": false,
+"url": "https://listen.radioking.com/radio/552908/stream/612230"
+},
+{
+"id": "radio-krimi",
+"name": "Radio Krimi",
+"desc": "Hip-hop, funk, and jazz with a noir aesthetic.",
+"home": "http://radiokrimi.com",
+"fav": true,
+"url": "https://radio13.pro-fhi.net/flux-nwsimjda2/stream"
+},
+{
+"id": "radio-nova-hip-hop",
+"name": "Radio Nova - Hip-Hop",
+"desc": "Nova's dedicated hip-hop channel, French and international.",
+"home": "https://www.nova.fr/radios/",
+"fav": false,
+"url": "https://nova-odn.ice.infomaniak.ch/nova-odn-256.aac"
+},
+{
+"id": "radio-nula-classic",
+"name": "Radio Nula - Classic",
+"desc": "Soul, funk, disco, and hip-hop from a Ljubljana DJ collective, since 2008.",
+"home": "https://radionula.com",
+"fav": false,
+"url": "https://strm.radionula.com/channel4"
+},
+{
+"id": "sensimedia-hip-hop",
+"name": "Sensimedia Hip Hop",
+"desc": "LA reggae and hip-hop network since 1999, among the first broadcasting online.",
+"home": "https://sensimedia.net/radio/stations/hiphop",
+"fav": false,
+"url": "https://sensihiphop.radioca.st/stream"
+},
+{
+"id": "somafm-seven-inch-soul",
+"name": "SomaFM - Seven Inch Soul",
+"desc": "Vintage soul from a DJ's own collection, nearly all original 45 rpm vinyl singles.",
+"home": "https://somafm.com/7soul/",
+"fav": false,
+"url": "https://ice2.somafm.com/7soul-128-aac"
+},
+{
+"id": "street-sounds-radio",
+"name": "Street Sounds Radio",
+"desc": "Soul, boogie, jazz-funk, and electro from the Street Sounds label, since 1982.",
+"home": "https://www.streetsoundsradio.com/",
+"fav": false,
+"url": "https://streaming.broadcastradio.com:10525/streetsd"
+},
+{
+"id": "swiss-groove",
+"name": "Swiss Groove",
+"desc": "Non-profit jazz and funk founded 2003 by Zurich music collectors.",
+"home": "https://www.swissgroove.ch",
+"fav": false,
+"url": "https://relay1.swissgroove.ch/;"
+},
+{
+"id": "totally-wired-radio",
+"name": "Totally Wired Radio",
+"desc": "Soul, mod, and rare groove from the Acid Jazz Records label, London.",
+"home": "https://totallywiredradio.com",
+"fav": false,
+"url": "https://totallywired.out.airtime.pro/totallywired_a"
+},
+{
+"id": "wefunk",
+"name": "WEFUNK",
+"desc": "Montreal hip-hop, funk, and soul mix-show since 1996.",
+"home": "https://wefunkradio.com/",
+"fav": false,
+"url": "http://www.wefunkradio.com/play/radio.pls"
+},
+{
+"id": "wwoz-90-7",
+"name": "WWOZ 90.7",
+"desc": "New Orleans jazz, funk, and soul.",
+"home": "https://www.wwoz.org/",
+"fav": true,
+"url": "https://www.wwoz.org/listen/hi"
+},
+{
+"id": "yumi-co-radio",
+"name": "Yumi Co. Radio",
+"desc": "Future funk, city pop and anime groove, running since 2019.",
+"home": "https://yumicoradio.net/",
+"fav": false,
+"url": "https://yumicoradio.net:8443/stream"
+}
+]
+},
+{
+"id": "jazz-blues",
+"name": "Jazz & Blues",
+"stations": [
+{
+"id": "aardvark-blues-fm",
+"name": "Aardvark Blues FM",
+"desc": "Texas blues station since 2013, Delta to Chicago and modern blues.",
+"home": "https://aardvarkbluesfm.com/",
+"fav": false,
+"url": "http://edge4.peta.live365.net/b77280_128mp3"
+},
+{
+"id": "baco-libros-y-caf",
+"name": "Ábaco Libros y Café",
+"desc": "Jazz and bossa nova from a Cartagena bookstore.",
+"home": "https://abacolibrosycaferadio.blogspot.com/",
+"fav": true,
+"url": "http://radio30.virtualtronics.com:8638/,"
+},
+{
+"id": "ashiyaradio",
+"name": "AshiyaRadio",
+"desc": "Jazz and bossa nova from Kobe, Japan.",
+"home": "https://ashiya.radio/",
+"fav": false,
+"url": "https://s3.radio.co/sc8d895604/listen"
+},
+{
+"id": "concertzender-world-of-jazz",
+"name": "Concertzender - World of Jazz",
+"desc": "Jazz and world fusion from the Netherlands.",
+"home": "https://www.concertzender.nl/en",
+"fav": false,
+"url": "https://streams.greenhost.nl:8006/jazz"
+},
+{
+"id": "dr-p8-jazz",
+"name": "DR P8 Jazz",
+"desc": "Denmark's national public jazz channel, launched in 2011 on DAB+.",
+"home": "https://www.dr.dk/lyd/p8jazz",
+"fav": false,
+"url": "http://live-icy.gss.dr.dk/A/A22H.mp3"
+},
+{
+"id": "fine-music-radio",
+"name": "Fine Music Radio",
+"desc": "Classical and jazz from inside Cape Town's Artscape Theatre, since 1995.",
+"home": "https://www.fmr.co.za/",
+"fav": false,
+"url": "http://edge.iono.fm/xhls/fmr_live_medium.m3u8"
+},
+{
+"id": "fip-jazz",
+"name": "FIP Jazz",
+"desc": "Jazz classics and contemporary selections from Radio France's dedicated channel.",
+"home": "https://www.radiofrance.fr/musique/jazz",
+"fav": true,
+"url": "http://icecast.radiofrance.fr/fipjazz-hifi.aac"
+},
+{
+"id": "giants-of-jazz",
+"name": "Giants of Jazz",
+"desc": "Classic jazz from the 40s-70s, broadcast from the UK since 2012.",
+"home": "http://www.giantsofjazzradio.co.uk/",
+"fav": false,
+"url": "http://streaming.radio.co/s297e618a7/listen"
+},
+{
+"id": "head-wax-radio",
+"name": "Head Wax Radio",
+"desc": "Future jazz and funk from Dublin.",
+"home": "https://www.headwaxradio.ie/",
+"fav": false,
+"url": "https://headwaxradio.radioca.st/stream"
+},
+{
+"id": "ifusion-radio",
+"name": "iFusion Radio",
+"desc": "Jazz fusion, jazz, and progressive rock.",
+"home": "https://www.ifusionradio.com/",
+"fav": false,
+"url": "https://listen.radioking.com/radio/523747/stream/582004"
+},
+{
+"id": "jazz-fm91",
+"name": "JAZZ.FM91",
+"desc": "Toronto's only 24-hour jazz station, independent charity broadcasting since CJRT-FM's 1949 launch.",
+"home": "https://www.jazz.fm",
+"fav": false,
+"url": "https://jazzfm91.streamb.live/SB00009"
+},
+{
+"id": "j-club-bandstand-jazz-sakura",
+"name": "J-Club Bandstand - Jazz Sakura",
+"desc": "Japanese jazz artists across the Showa and Heisei eras.",
+"home": "https://jclubbandstand.torontocast.stream/stations/index.html",
+"fav": false,
+"url": "https://kathy.torontocast.com:3330/,"
+},
+{
+"id": "jazz-con-class",
+"name": "Jazz Con Class",
+"desc": "Traditional jazz from the late 1940s to early 1970s, with themed streams.",
+"home": "https://jazzconclass.com",
+"fav": false,
+"url": "http://streaming.live365.com/a73229"
+},
+{
+"id": "the-jazz-groove",
+"name": "The Jazz Groove",
+"desc": "Two channels of laid-back and vocal jazz.",
+"home": "https://jazzgroove.org",
+"fav": true,
+"url": "http://east-mp3-128.streamthejazzgroove.com/stream"
+},
+{
+"id": "the-jazz-groove-mix-1",
+"name": "The Jazz Groove - Mix 1",
+"desc": "Laid-back jazz spanning the 1950s to today, from a nonprofit funded entirely by listeners.",
+"home": "https://jazzgroove.org/?channel=mix1",
+"fav": false,
+"url": "http://west-mp3-128.streamthejazzgroove.com/stream"
+},
+{
+"id": "jazz-radio-afro-jazz",
+"name": "Jazz Radio - Afro Jazz",
+"desc": "African rhythms and jazz fusion, a sub-channel of France's Jazz Radio network.",
+"home": "https://www.jazzradio.fr/radio/webradio",
+"fav": false,
+"url": "https://jazz-radio-afro.ice.infomaniak.ch/jazz-radio-afro.mp3"
+},
+{
+"id": "jazz-radio-blue",
+"name": "Jazz Radio - Blue",
+"desc": "Mix of jazz and blues.",
+"home": "https://www.jazzradio.fr/radio/webradio",
+"fav": false,
+"url": "http://jazzblues.ice.infomaniak.ch/jazzblues-high.mp3"
+},
+{
+"id": "jazz24",
+"name": "Jazz24",
+"desc": "Jazz from Seattle and Tacoma with blues, funk, and Latin jazz.",
+"home": "https://www.jazz24.org/",
+"fav": true,
+"url": "https://knkx-live-a.edge.audiocdn.com/6285_256k"
+},
+{
+"id": "kcsm-jazz-91-1",
+"name": "KCSM Jazz 91.1",
+"desc": "Listener-supported jazz station from the College of San Mateo.",
+"home": "https://kcsm.org/",
+"fav": false,
+"url": "http://ice7.securenetsystems.net/KCSM2"
+},
+{
+"id": "kewu-89-5",
+"name": "KEWU 89.5",
+"desc": "Straight-ahead jazz from Washington state.",
+"home": "https://www.ewu.edu/kewu/",
+"fav": false,
+"url": "https://streamer.radio.co/s3ba633066/listen"
+},
+{
+"id": "kjazz-88-1",
+"name": "KJazz 88.1",
+"desc": "America's top full-time jazz station, broadcasting from Long Beach State since 1981.",
+"home": "https://kkjz.org/",
+"fav": false,
+"url": "https://streaming.live365.com/a49833"
+},
+{
+"id": "ksds-jazz-88-3",
+"name": "KSDS Jazz 88.3",
+"desc": "Classic and contemporary jazz from San Diego.",
+"home": "https://www.jazz88.org/",
+"fav": false,
+"url": "https://ksds-ice.streamguys1.com/ksds.mp3"
+},
+{
+"id": "linn-jazz",
+"name": "Linn Jazz",
+"desc": "Audiophile jazz streams from the Linn Records catalogue.",
+"home": "https://www.linn.co.uk/linn-radio",
+"fav": false,
+"url": "http://radio.linn.co.uk:8000/autodj"
+},
+{
+"id": "new-morning",
+"name": "New Morning",
+"desc": "Jazz, black music, Latin, and world music, the digital radio of a Paris jazz club.",
+"home": "http://www.newmorning.com/",
+"fav": false,
+"url": "https://listen.radioking.com/radio/605/stream/62902"
+},
+{
+"id": "nts-expansions",
+"name": "NTS - Expansions",
+"desc": "Spiritual and exploratory jazz, from Sun Ra to obscure Ethiopiques cuts.",
+"home": "https://www.nts.live/infinite-mixtapes/expansions",
+"fav": false,
+"url": "https://stream-mixtape-geo.ntslive.net/mixtape3"
+},
+{
+"id": "octave-radio",
+"name": "Octave Radio",
+"desc": "Audiophile DSD recordings from Paul McGowan's Octave Records studio in Colorado.",
+"home": "https://www.psaudio.com/blogs/pauls-posts/octave-radio",
+"fav": false,
+"url": "https://octaverecords.out.airtime.pro/octaverecords_a"
+},
+{
+"id": "the-penthouse",
+"name": "The Penthouse",
+"desc": "Crooner and vocal jazz including Sinatra and Ella alongside modern vocalists.",
+"home": "https://thepenthouse.fm/",
+"fav": false,
+"url": "http://sc1.mystreamserver.com:8052/,"
+},
+{
+"id": "radio-manouche",
+"name": "Radio Manouche",
+"desc": "Gypsy jazz and swing, with regular specials on Django Reinhardt and Stéphane Grappelli.",
+"home": "http://www.radiomanouche.com/",
+"fav": false,
+"url": "http://stream.radiomanouche.com:8118/listen"
+},
+{
+"id": "radio-suisse-jazz",
+"name": "Radio Suisse Jazz",
+"desc": "Jazz, soul, and blues from Swiss public radio.",
+"home": "https://www.radioswissjazz.ch/en",
+"fav": false,
+"url": "https://stream.srg-ssr.ch/m/rsj/aacp_96"
+},
+{
+"id": "shonan-beach-fm",
+"name": "Shonan Beach FM",
+"desc": "Jazz, R&B, and Big Band from Zushi, on air since 1993.",
+"home": "https://www.beachfm.co.jp/",
+"fav": false,
+"url": "http://shonanbeachfm.out.airtime.pro:8000/shonanbeachfm_a"
+},
+{
+"id": "somafm-sonic-universe",
+"name": "SomaFM - Sonic Universe",
+"desc": "Avant-garde jazz that bends tradition.",
+"home": "https://somafm.com/sonicuniverse/",
+"fav": false,
+"url": "https://somafm.com/sonicuniverse256.pls"
+},
+{
+"id": "swing-street",
+"name": "Swing Street",
+"desc": "Vintage 1920s-40s big band and swing recordings from a nonprofit preservation society's 15,000-record collection.",
+"home": "https://www.swingstreetradio.org/",
+"fav": false,
+"url": "https://s1.voscast.com:10413/stream"
+},
+{
+"id": "tsf-jazz",
+"name": "TSF Jazz",
+"desc": "Jazz and talk from Paris.",
+"home": "https://www.tsfjazz.com/",
+"fav": false,
+"url": "http://tsfjazz.ice.infomaniak.ch/tsfjazz-high.mp3"
+},
+{
+"id": "walm-adroit-jazz-underground",
+"name": "WALM - Adroit Jazz Underground",
+"desc": "Straight-ahead and post-bop jazz, from Miles Davis to lesser-known players, with listener requests.",
+"home": "https://walmradio.com/",
+"fav": false,
+"url": "https://icecast.walmradio.com:8443/jazz"
+},
+{
+"id": "wbgo-88-3",
+"name": "WBGO 88.3",
+"desc": "Public jazz station from Newark, NJ, NPR member station.",
+"home": "https://www.wbgo.org/",
+"fav": true,
+"url": "https://ais-sa8.cdnstream1.com/3629_128.mp3"
+},
+{
+"id": "wdna-88-9",
+"name": "WDNA 88.9",
+"desc": "Jazz and Latin jazz from Miami.",
+"home": "https://wdnaradio.org",
+"fav": false,
+"url": "http://us9.streamingpulse.com:7033/stream"
+},
+{
+"id": "wkcr-89-9",
+"name": "WKCR 89.9",
+"desc": "Columbia's deep jazz since 1941, including the Charlie Parker show Bird Flight.",
+"home": "https://www.cc-seas.columbia.edu/wkcr/",
+"fav": false,
+"url": "https://wkcr.streamguys1.com:80/live"
+},
+{
+"id": "wucf-89-9",
+"name": "WUCF 89.9",
+"desc": "Jazz from the University of Central Florida in Orlando, since 1991.",
+"home": "https://www.wucf.org",
+"fav": false,
+"url": "http://peridot.streamguys.com:7830/WUCF"
+},
+{
+"id": "wvpe-blues3",
+"name": "WVPE - Blues3",
+"desc": "Dedicated blues output from WVPE in Elkhart, Indiana.",
+"home": "https://www.wvpe.org/show/blues-revue",
+"fav": false,
+"url": "https://wvpe-live.streamguys1.com/live"
+}
+]
+},
+{
+"id": "metal-heavy",
+"name": "Metal & Heavy",
+"stations": [
+{
+"id": "chronix-radio-aggression",
+"name": "ChroniX Radio - Aggression",
+"desc": "Aggressive modern metal and underground bands, from late-90s Denver, back since 2016 in Québec.",
+"home": "https://www.chronixradio.net/",
+"fav": false,
+"url": "http://usa19.fastcast4u.com:5720/"
+},
+{
+"id": "core-radio",
+"name": "Core Radio",
+"desc": "Deathcore, metalcore, post-hardcore, and hardcore.",
+"home": "https://coreradio.online/",
+"fav": false,
+"url": "http://serv.coreradio.online:8000/coreradio"
+},
+{
+"id": "death-fm",
+"name": "Death.FM",
+"desc": "Black, death, and brutal metal, launched on Halloween 2004.",
+"home": "https://death.fm/",
+"fav": false,
+"url": "http://hi5.death.fm/"
+},
+{
+"id": "doomnation-radio",
+"name": "Doomnation Radio",
+"desc": "Doom, sludge, stoner, and funeral doom from a metal webzine running since 2013.",
+"home": "https://www.doomnationradio.com/",
+"fav": false,
+"url": "https://s2.voscast.com:11123/stream"
+},
+{
+"id": "hard-rock-heaven",
+"name": "Hard Rock Heaven",
+"desc": "80s hard rock and hair metal, the big hits plus songs from smaller bands.",
+"home": "https://www.hrhradio.com/",
+"fav": false,
+"url": "http://hydra.cdnstream.com/1521_128"
+},
+{
+"id": "hard-rock-hell-radio",
+"name": "Hard Rock Hell Radio",
+"desc": "Rock and metal from the UK-based HRH Magazine, with named DJs and weekly shows.",
+"home": "https://hardrockhellradio.com/",
+"fav": false,
+"url": "https://tbfmonli.radioca.st/stream"
+},
+{
+"id": "iskc-extreme-metal",
+"name": "ISKC - Extreme Metal",
+"desc": "Extreme metal sub-channel from the Netherlands-based ISKC Radio Group.",
+"home": "https://iskcrocks.com/",
+"fav": false,
+"url": "http://mediaserv68.live-streams.nl:8012/ExtremeMetal"
+},
+{
+"id": "metal-devastation",
+"name": "Metal Devastation",
+"desc": "All-genre extreme metal with live DJs and chat, from Jackson, Tennessee, since 2013.",
+"home": "https://metaldevastationradio.com/",
+"fav": false,
+"url": "https://c13.radioboss.fm:18099/stream"
+},
+{
+"id": "nts-the-pit",
+"name": "NTS - The Pit",
+"desc": "Sludge, black metal, and thrash in rotation.",
+"home": "https://www.nts.live/infinite-mixtapes/the-pit",
+"fav": false,
+"url": "https://stream-mixtape-geo.ntslive.net/mixtape34"
+},
+{
+"id": "prog-palace-radio",
+"name": "Prog Palace Radio",
+"desc": "Progressive and power metal since 1999, for fans of Dream Theater and Kamelot.",
+"home": "https://www.progpalaceradio.com/",
+"fav": false,
+"url": "https://cheetah.streemlion.com/progpalace64"
+},
+{
+"id": "somafm-metal-detector",
+"name": "SomaFM - Metal Detector",
+"desc": "Black, doom, thrash, sludge, and industrial metal.",
+"home": "https://somafm.com/metal/",
+"fav": false,
+"url": "https://ice1.somafm.com/metal-128-aac"
+},
+{
+"id": "terra-relicta-radio",
+"name": "Terra Relicta Radio",
+"desc": "Dark metal, doom, gothic, and black metal from a Slovenian dark-music webzine, since 2020.",
+"home": "https://www.terrarelicta.com/",
+"fav": false,
+"url": "https://a3.asurahosting.com/listen/terra/radio.mp3"
+},
+{
+"id": "totalrock",
+"name": "TotalRock",
+"desc": "Classic and modern rock and metal, founded 1997 by BBC's \"Voice of Metal\" Tommy Vance.",
+"home": "https://www.totalrock.com/",
+"fav": true,
+"url": "https://s3.citrus3.com:8056/stream"
+},
+{
+"id": "violent-forces-radio-general-thrash",
+"name": "Violent Forces Radio - General Thrash",
+"desc": "Thrash metal from the 1980s to today, dedicated to underground and established bands.",
+"home": "https://www.violentforcesradio.com",
+"fav": false,
+"url": "https://www.tuneintoradio1.com/listen/violent_forces_radio/radio.mp3"
+}
+]
+},
+{
+"id": "news-spoken-word",
+"name": "News & Spoken Word",
+"stations": [
+{
+"id": "audiobookradio",
+"name": "AudioBookRadio",
+"desc": "Spoken word with Laurence Olivier in classic plays, audiobooks, and poetry readings.",
+"home": "http://www.audiobookradio.net/",
+"fav": false,
+"url": "https://audiobookradio.out.airtime.pro/audiobookradio_a"
+},
+{
+"id": "bbc-radio-4",
+"name": "BBC Radio 4",
+"desc": "News, drama, comedy, and spoken word from the UK public service broadcaster.",
+"home": "https://www.bbc.co.uk/sounds/play/live/bbc_radio_fourfm",
+"fav": true,
+"url": "http://as-hls-ww-live.akamaized.net/pool_55057080/live/ww/bbc_radio_fourfm/bbc_radio_fourfm.isml/bbc_radio_fourfm-audio%3d128000.norewind.m3u8"
+},
+{
+"id": "bbc-world-service",
+"name": "BBC World Service",
+"desc": "International news and culture.",
+"home": "https://www.bbc.co.uk/sounds/play/live/bbc_world_service",
+"fav": false,
+"url": "http://stream.live.vc.bbcmedia.co.uk/bbc_world_service"
+},
+{
+"id": "historyradio-org",
+"name": "Historyradio.org",
+"desc": "Literature, speeches, and audiobooks.",
+"home": "https://historyradio.org",
+"fav": false,
+"url": "http://stream.radiojar.com/6bmecgg3wd5tv"
+},
+{
+"id": "horror-radio",
+"name": "Horror Radio",
+"desc": "Vintage horror radio plays and eerie soundscapes.",
+"home": "https://darkentertainments.com/",
+"fav": false,
+"url": "https://eu1.fastcast4u.com/proxy/stevende1?mp=/,"
+},
+{
+"id": "radio-reloj",
+"name": "Radio Reloj",
+"desc": "Havana news since 1947 over a ticking clock, with the time read out every minute.",
+"home": "https://www.radioreloj.cu/",
+"fav": false,
+"url": "https://icecast.teveo.cu/b3jbfThq"
+},
+{
+"id": "the-ultimate-art-bell",
+"name": "The Ultimate Art Bell",
+"desc": "Archive of classic Art Bell paranormal talk episodes.",
+"home": "https://www.willstare.com/art-bell-repository/",
+"fav": false,
+"url": "http://stream.willstare.com:8450/,"
+},
+{
+"id": "vintage-rokit-radio-crime-and-suspense",
+"name": "Vintage ROKiT Radio - Crime and Suspense",
+"desc": "Restored crime and mystery dramas from vintage radio broadcasts.",
+"home": "https://rokitradio.com/",
+"fav": false,
+"url": "http://streaming04.liveboxstream.uk:8168/stream"
+}
+]
+},
+{
+"id": "reggae-dub",
+"name": "Reggae & Dub",
+"stations": [
+{
+"id": "alpha-boys-school-radio",
+"name": "Alpha Boys School Radio",
+"desc": "Ska and rocksteady from the Kingston school that produced the Skatalites.",
+"home": "https://alphaboysschoolradio.com/",
+"fav": true,
+"url": "http://alphaboys-live.streamguys1.com/alphaboys.mp3"
+},
+{
+"id": "badam-radio",
+"name": "Badam Radio",
+"desc": "Dub and reggae with African-influenced roots, based in France since 2017.",
+"home": "https://badam-radio.radioweb.co/",
+"fav": false,
+"url": "https://listen.radioking.com/radio/105610/stream/144949"
+},
+{
+"id": "bob-s-ska-radio",
+"name": "Bob's Ska Radio",
+"desc": "One Seattle fan's ska, from 1960s Jamaica through 2Tone to ska-punk, since 2008.",
+"home": "https://www.bobskaradio.com/",
+"fav": false,
+"url": "http://51.255.235.165:5528/stream"
+},
+{
+"id": "dr-dick-s-dub-shack",
+"name": "Dr. Dick's Dub Shack",
+"desc": "Dub, reggae, and bass-heavy electronic from Bermuda.",
+"home": "https://drdicksdubshack.com/",
+"fav": true,
+"url": "https://streamer.radio.co/s0635c8b0d/listen"
+},
+{
+"id": "fip-reggae",
+"name": "FIP Reggae",
+"desc": "Roots, dub, and rocksteady from the French public broadcaster in Paris.",
+"home": "https://www.radiofrance.fr/fip/radio-reggae",
+"fav": false,
+"url": "http://icecast.radiofrance.fr/fipreggae-hifi.aac"
+},
+{
+"id": "irie-fm",
+"name": "Irie FM",
+"desc": "Jamaica's first all-reggae broadcaster, from Ocho Rios since 1990.",
+"home": "https://iriefm.net/",
+"fav": false,
+"url": "https://usa19.fastcast4u.com:7430/,"
+},
+{
+"id": "king-dub-radio",
+"name": "King Dub Radio",
+"desc": "Roots and digital dub from France's King Dub Records label.",
+"home": "http://www.kingdubfamily.com/",
+"fav": false,
+"url": "http://london-dedicated.myautodj.com:8862/stream"
+},
+{
+"id": "nts-island-time",
+"name": "NTS - Island Time",
+"desc": "Reggae, dub, and rocksteady rhythms out of the Caribbean.",
+"home": "https://www.nts.live/infinite-mixtapes/island-time",
+"fav": false,
+"url": "https://stream-mixtape-geo.ntslive.net/mixtape21"
+},
+{
+"id": "real-roots-radio",
+"name": "Real Roots Radio",
+"desc": "London roots and dub collective since 2009, worldwide selectors and a hand-built sound system.",
+"home": "https://realrootsradio.net/",
+"fav": false,
+"url": "https://streams.radio.co/s1df61e0af/listen"
+},
+{
+"id": "somafm-heavyweight-reggae",
+"name": "SomaFM - Heavyweight Reggae",
+"desc": "Reggae, ska, and rocksteady classics and deep cuts from the San Francisco listener-supported broadcaster.",
+"home": "https://somafm.com/reggae/",
+"fav": false,
+"url": "https://ice5.somafm.com/reggae-256-mp3"
+},
+{
+"id": "uk-roots-fm",
+"name": "UK Roots FM",
+"desc": "London's self-styled 'foundation station', roots and revival since 1999.",
+"home": "https://ukrootsfm.com/",
+"fav": false,
+"url": "http://138.201.198.218:8043/,"
+}
+]
+},
+{
+"id": "rock-indie-alternative-country-folk",
+"name": "Rock, Indie, Alternative, Country & Folk",
+"stations": [
+{
+"id": "bagel-radio",
+"name": "BAGeL Radio",
+"desc": "Post-punk, psych rock, and indie from DJ Ted Leibowitz, live-hosted every Friday since 2003.",
+"home": "https://www.bagelradio.com/",
+"fav": false,
+"url": "http://ais-sa3.cdnstream1.com/2606_128.aac"
+},
+{
+"id": "bbc-radio-6-music",
+"name": "BBC Radio 6 Music",
+"desc": "Alternative music, new releases, and deep cuts. (More BBC streams)",
+"home": "https://www.bbc.co.uk/sounds/play/live/bbc_6music",
+"fav": false,
+"url": "http://as-hls-ww-live.akamaized.net/pool_81827798/live/ww/bbc_6music/bbc_6music.isml/bbc_6music-audio%3d320000.norewind.m3u8"
+},
+{
+"id": "birch-street-radio",
+"name": "Birch Street Radio",
+"desc": "Non-commercial mix of new music, classic rock, and indie, 60s to today.",
+"home": "https://birchstreetradio.com/",
+"fav": false,
+"url": "https://streaming.live365.com/a97155"
+},
+{
+"id": "boogaloo-radio",
+"name": "Boogaloo Radio",
+"desc": "Live from The Boogaloo pub in Highgate, London, rock, soul, and chat.",
+"home": "https://www.boogalooradio.com/",
+"fav": false,
+"url": "https://streams.radio.co/sb88c742f0/listen"
+},
+{
+"id": "cathedral-13",
+"name": "Cathedral 13",
+"desc": "Goth, deathrock, postpunk, and darkwave, with over 4,500 songs in rotation.",
+"home": "https://cathedral13.com/",
+"fav": false,
+"url": "https://usa15.fastcast4u.com/proxy/tstamate?mp=/1"
+},
+{
+"id": "cosmic-fuzz",
+"name": "Cosmic Fuzz",
+"desc": "Stoner and desert rock, with a nightly psych show called Hazed and Dazed.",
+"home": "https://cosmicfuzzfm.com/",
+"fav": false,
+"url": "https://15113.live.streamtheworld.com/SAM04AAC335_SC"
+},
+{
+"id": "the-current",
+"name": "The Current",
+"desc": "Indie rock and pop from Minnesota Public Radio.",
+"home": "https://thecurrent.org",
+"fav": true,
+"url": "https://current.stream.publicradio.org/current.mp3"
+},
+{
+"id": "dare-fm",
+"name": "DARE FM",
+"desc": "New York's first alternative rock outlet, formerly WLIR, broadcasting since 1980.",
+"home": "https://wdarefm.com/",
+"fav": false,
+"url": "http://hydra.cdnstream.com/1552_128"
+},
+{
+"id": "delicious-agony",
+"name": "Delicious Agony",
+"desc": "Rarities and full albums from progressive rock.",
+"home": "http://www.deliciousagony.com/",
+"fav": false,
+"url": "http://deliciousagony.streamguys1.com/"
+},
+{
+"id": "folk-alley",
+"name": "Folk Alley",
+"desc": "Folk, roots, and Americana since 2003, now run by the FreshGrass Foundation.",
+"home": "https://folkalley.com/",
+"fav": false,
+"url": "https://freshgrass.streamguys1.com/folkalley-128mp3"
+},
+{
+"id": "grateful-dead-radio",
+"name": "Grateful Dead Radio",
+"desc": "Grateful Dead, Jerry Garcia Band, Ratdog, and other Dead-family projects.",
+"home": "https://www.gdradio.net/",
+"fav": false,
+"url": "http://108.163.245.230:8100/stream"
+},
+{
+"id": "ignore-radio-shoegaze",
+"name": "Ignore Radio Shoegaze",
+"desc": "Shoegaze and dream pop.",
+"home": "https://ignoreradio.com/",
+"fav": false,
+"url": "https://sp1.autopo.st/8026/stream"
+},
+{
+"id": "jemp-radio",
+"name": "JEMP Radio",
+"desc": "Phish and jam bands from coastal Maine since 2014, hand-picked by volunteer hosts, no shuffle.",
+"home": "https://www.jempradio.com/",
+"fav": false,
+"url": "https://streaming.radio.co/sd71de59b3/listen"
+},
+{
+"id": "kexp-90-3",
+"name": "KEXP 90.3",
+"desc": "Indie rock from Seattle, famous for live in-studio sessions.",
+"home": "https://www.kexp.org/listen/",
+"fav": false,
+"url": "https://edg1-iad-kexp.streamguys1.com/kexp64.aac"
+},
+{
+"id": "krautrock-world",
+"name": "Krautrock-World",
+"desc": "Dedicated krautrock, psychedelic, space rock, and progressive rock, run for an active listener community.",
+"home": "https://krautrock-world.com/",
+"fav": false,
+"url": "https://krautrockworld.stream.laut.fm/krautrockworld"
+},
+{
+"id": "live-jam-radio",
+"name": "Live Jam Radio",
+"desc": "Exclusively live versions, every track, every artist, no studio recordings.",
+"home": "https://livejamradio.com/",
+"fav": false,
+"url": "https://stations.radio-host.com/proxy/livejam/stream"
+},
+{
+"id": "morow",
+"name": "Morow",
+"desc": "Progressive rock from Paris.",
+"home": "https://www.morow.com/",
+"fav": false,
+"url": "https://www.morow.com/morow.pls"
+},
+{
+"id": "nts-memory-lane",
+"name": "NTS - Memory Lane",
+"desc": "Psychedelic folk and garage rock from the counterculture era.",
+"home": "https://www.nts.live/infinite-mixtapes/memory-lane",
+"fav": false,
+"url": "https://stream-mixtape-geo.ntslive.net/mixtape6"
+},
+{
+"id": "nts-the-tube",
+"name": "NTS - The Tube",
+"desc": "Post-punk, industrial, and minimal wave from music's underground fringe.",
+"home": "https://www.nts.live/infinite-mixtapes/the-tube",
+"fav": false,
+"url": "https://stream-mixtape-geo.ntslive.net/mixtape26"
+},
+{
+"id": "nugs-radio",
+"name": "Nugs Radio",
+"desc": "Live rock and jam band recordings.",
+"home": "https://www.nugs.net/",
+"fav": false,
+"url": "https://radio.nugs.net/nugsnet"
+},
+{
+"id": "radio-bob-rockabilly",
+"name": "Radio BOB! - Rockabilly",
+"desc": "Rockabilly from Gene Vincent and Carl Perkins to the Stray Cats and Berlin's Baseballs.",
+"home": "https://www.radiobob.de/rockabilly-stream",
+"fav": false,
+"url": "http://streams.radiobob.de/bob-rockabilly/mp3-192/mediaplayer"
+},
+{
+"id": "radio-paradise",
+"name": "Radio Paradise",
+"desc": "Mixed by a couple in Paradise, California, rock, world, and electronic.",
+"home": "https://radioparadise.com/",
+"fav": false,
+"url": "http://stream-dc1.radioparadise.com/rp_192m.ogg"
+},
+{
+"id": "radio-woodstock",
+"name": "Radio Woodstock",
+"desc": "AAA rock, indie, folk, and live Hudson Valley music.",
+"home": "https://radiowoodstock.com/",
+"fav": false,
+"url": "https://stream.revma.ihrhls.com/zc7332"
+},
+{
+"id": "real-punk-radio",
+"name": "Real Punk Radio",
+"desc": "100% DIY station spanning punk, ska, rockabilly, psychobilly, and old-school country under one punk ethos.",
+"home": "https://realpunkradio.com/",
+"fav": false,
+"url": "http://149.56.155.73:8080/stream"
+},
+{
+"id": "the-socal-sound",
+"name": "The SoCal Sound",
+"desc": "Album-alternative and Americana from Cal State Northridge public radio.",
+"home": "https://thesocalsound.org/",
+"fav": false,
+"url": "http://playerservices.streamtheworld.com/api/livestream-redirect/KCSNFMAAC.aac"
+},
+{
+"id": "yacht-rock-miami",
+"name": "Yacht Rock Miami",
+"desc": "Yacht rock from Miami.",
+"home": "https://yachtrockmiami.com/",
+"fav": false,
+"url": "https://usa20.fastcast4u.com:4100/1753014835"
+}
+]
+},
+{
+"id": "video-game-chiptune-soundtracks",
+"name": "Video Game, Chiptune & Soundtracks",
+"stations": [
+{
+"id": "arcade-radio",
+"name": "Arcade Radio",
+"desc": "CD-era console soundtracks, PC Engine, Sega CD, Neo Geo - plus anime.",
+"home": "https://arcaderadio.com/index.html",
+"fav": false,
+"url": "https://server10.reliastream.com/proxy/arcaderadio?mp=/stream2"
+},
+{
+"id": "cinemix",
+"name": "Cinemix",
+"desc": "Orchestral movie soundtracks, regularly updated, broadcasting from France since 2003.",
+"home": "https://www.cinemix.us/",
+"fav": false,
+"url": "https://kathy.torontocast.com:1825/stream"
+},
+{
+"id": "classic-fm-video-game-music",
+"name": "Classic FM - Video Game Music",
+"desc": "Orchestral video game soundtracks, a dedicated Classic FM stream since 2018.",
+"home": "https://www.classicfm.com/discover-music/periods-genres/video-game/",
+"fav": false,
+"url": "https://icecast.thisisdax.com/ClassicFM-M-Gaming"
+},
+{
+"id": "classic-videogames",
+"name": "Classic Videogames",
+"desc": "Original game music and remixes from classic computers, consoles, and the demoscene.",
+"home": "https://www.classic-videogames.de/radio/",
+"fav": false,
+"url": "http://195.201.9.210:1541/stream/2/"
+},
+{
+"id": "commodexplorer",
+"name": "COMMODEXPLORER",
+"desc": "Demo and retro game music from Amiga, Commodore, and Amstrad, run since 2013 by Stef.",
+"home": "https://commodexplorer.c-prod.net/",
+"fav": false,
+"url": "https://manager8.streamradio.fr:2295/stream"
+},
+{
+"id": "cvgm",
+"name": "CVGM",
+"desc": "Video game, demoscene, and computer music from thousands of original composers.",
+"home": "https://www.cvgm.net/",
+"fav": false,
+"url": "https://slacker.cvgm.net/cvgm192"
+},
+{
+"id": "ericade-radio",
+"name": "Ericade Radio",
+"desc": "Tracked music and chiptunes from Stockholm's DJ Daemon, relaunched in 2020 after a decade off.",
+"home": "https://radio.ericade.net/",
+"fav": false,
+"url": "https://radio.ericade.net/sc/stream/1/"
+},
+{
+"id": "funkyunclefm",
+"name": "FunkyUncleFM",
+"desc": "Fan-made community radio for the Bomb Rush Cyberfunk game.",
+"home": "https://funkyunclefm.net",
+"fav": false,
+"url": "https://funkyunclefm.net/stream_vorbis192"
+},
+{
+"id": "gensokyo-radio",
+"name": "Gensokyo Radio",
+"desc": "Fan-made Touhou Project music supporting independent artists and original album releases since 2011.",
+"home": "https://gensokyoradio.net",
+"fav": false,
+"url": "https://stream.gensokyoradio.net/GensokyoRadio-enhanced.m3u"
+},
+{
+"id": "gta-radio",
+"name": "GTA Radio",
+"desc": "Soundtracks from the Grand Theft Auto series.",
+"home": "https://laut.fm/gta-classics",
+"fav": false,
+"url": "https://stream.laut.fm/gta-classics"
+},
+{
+"id": "gyusyabu",
+"name": "Gyusyabu",
+"desc": "Retro Japanese PC game music from the 1980s-90s, PSG and FM synthesis only.",
+"home": "http://gyusyabu.ddo.jp/",
+"fav": false,
+"url": "http://gyusyabu.ddo.jp:8000/;stream.mp3"
+},
+{
+"id": "intergalactic-fm-the-dream-machine",
+"name": "Intergalactic FM - The Dream Machine",
+"desc": "Soundtracks and exotica from the pirate-born cult station in The Hague.",
+"home": "https://intergalactic.fm/",
+"fav": false,
+"url": "https://radio.intergalactic.fm/3A"
+},
+{
+"id": "kaaosradio",
+"name": "Kaaosradio",
+"desc": "Finnish chiptunes, bitpop, and tracker music from the Chipstream channel.",
+"home": "https://kaaosradio.fi/",
+"fav": false,
+"url": "https://kaaosradio.fi:8001/chip"
+},
+{
+"id": "kohina",
+"name": "Kohina",
+"desc": "8-bit and 16-bit computer music (C64, Amiga).",
+"home": "https://kohina.com",
+"fav": false,
+"url": "https://kohina.duckdns.org/icecast/stream.ogg"
+},
+{
+"id": "lapfox-radio",
+"name": "LapFox Radio",
+"desc": "Entire Halley Labs catalog spanning breakcore, chiptune, gabber, ambient, and more.",
+"home": "https://lapfoxradio.com",
+"fav": false,
+"url": "https://radio.lapfoxradio.com/radio/8000/stream-ogg-320.ogg"
+},
+{
+"id": "liquid-doom-radio",
+"name": "Liquid DooM Radio",
+"desc": "Soundtracks from the DOOM franchise.",
+"home": "https://liquiddoom.net/",
+"fav": false,
+"url": "http://83.240.65.106:8000/doom"
+},
+{
+"id": "nectarine",
+"name": "Nectarine",
+"desc": "Demoscene music, tracker modules, and scene productions, broadcasting since 2001.",
+"home": "https://www.scenestream.net/",
+"fav": false,
+"url": "http://necta.burn.net:8000/nectarine"
+},
+{
+"id": "no-life-radio",
+"name": "No Life Radio",
+"desc": "Fan-made and independent game music alongside official soundtracks, from 8-bit to modern.",
+"home": "https://nolife-radio.com/",
+"fav": false,
+"url": "https://listen.nolife-radio.com/stream"
+},
+{
+"id": "nts-otaku",
+"name": "NTS - Otaku",
+"desc": "Anime and video game soundtracks across console eras.",
+"home": "https://www.nts.live/infinite-mixtapes/otaku",
+"fav": false,
+"url": "https://stream-mixtape-geo.ntslive.net/mixtape36"
+},
+{
+"id": "radio-rivendell",
+"name": "Radio Rivendell",
+"desc": "Fantasy soundtracks and Celtic folk for roleplaying and writing, non-commercial and online since 2001.",
+"home": "https://radiorivendell.com/",
+"fav": false,
+"url": "https://play.radiorivendell.com/radio/8000/radio.mp3"
+},
+{
+"id": "radiosega",
+"name": "RadioSEGA",
+"desc": "SEGA game music and remixes, broadcasting fan shows since 2006.",
+"home": "https://www.radiosega.net/",
+"fav": false,
+"url": "http://content.radiosega.net:8006/live"
+},
+{
+"id": "rainwave-game",
+"name": "Rainwave - Game",
+"desc": "Interactive game music with listener voting.",
+"home": "https://rainwave.cc/",
+"fav": true,
+"url": "http://allrelays.rainwave.cc/game.mp3"
+},
+{
+"id": "rpgamers-radio",
+"name": "RPGamers Radio",
+"desc": "Listener-driven game music from 8-bit NES to modern releases, with a request system.",
+"home": "https://www.rpgamers.net/radio/",
+"fav": false,
+"url": "https://listen.rpgamers.net/rpgn"
+},
+{
+"id": "scenesat",
+"name": "SceneSat",
+"desc": "Demoscene and tracker module music.",
+"home": "https://scenesat.com/",
+"fav": false,
+"url": "https://streams.scenesat.com/main/hq.mp3"
+},
+{
+"id": "shmup-radio",
+"name": "Shmup Radio",
+"desc": "Shoot-'em-up game soundtracks spanning 8-bit chiptune to orchestral arrangements, collecting scores since 2019.",
+"home": "https://shmupradio.com/",
+"fav": false,
+"url": "https://stream.shmupradio.com/320"
+},
+{
+"id": "slay-radio",
+"name": "Slay Radio",
+"desc": "Swedish station since 1999, Commodore 64 remixes with live community shows.",
+"home": "https://slayradio.org/",
+"fav": false,
+"url": "http://relay4.slayradio.org:8300/"
+},
+{
+"id": "spritelayer",
+"name": "SpriteLayer",
+"desc": "Classic chiptunes and modern video game soundtracks.",
+"home": "https://www.spritelayerradio.com/",
+"fav": false,
+"url": "http://www.spritelayerradio.com:8010/all"
+},
+{
+"id": "streaming-soundtracks",
+"name": "Streaming Soundtracks",
+"desc": "Scores from movies, TV, and anime.",
+"home": "http://www.streamingsoundtracks.com/",
+"fav": false,
+"url": "http://hi5.streamingsoundtracks.com/"
+}
+]
+},
+{
+"id": "world-regional",
+"name": "World & Regional",
+"stations": [
+{
+"id": "3j-radio",
+"name": "3j Radio",
+"desc": "Oldies played in English, French, and Arabic, from Beirut, Lebanon.",
+"home": "https://3jradio.com/",
+"fav": false,
+"url": "https://de1.streamingpulse.com/ssl/9085"
+},
+{
+"id": "alefa-music",
+"name": "Alefa Music",
+"desc": "Malagasy salegy and tsapiky from a Paris-based diaspora project.",
+"home": "https://alefamusic.net/",
+"fav": false,
+"url": "http://www.radioking.com/play/alefamusic"
+},
+{
+"id": "celtcast",
+"name": "CeltCast",
+"desc": "Volunteer-run Viking, Pagan and Celtic folk station since 2014, with its own Fantasy Awards.",
+"home": "https://celtcast.com/",
+"fav": false,
+"url": "http://caster04.streampakket.com:8982/1_mp3_192"
+},
+{
+"id": "celtic-music-radio",
+"name": "Celtic Music Radio",
+"desc": "Glasgow's volunteer community broadcaster for Celtic, folk, and traditional music, with ties to Celtic Connections.",
+"home": "https://www.celticmusicradio.net/",
+"fav": false,
+"url": "https://streaming.broadcastradio.com:11135/celtic"
+},
+{
+"id": "ceolfm",
+"name": "CeolFM",
+"desc": "Musician-led Irish traditional music with dedicated fiddle, pipes, songs, and reel streams.",
+"home": "https://ceol.fm/",
+"fav": false,
+"url": "https://listen.ceol.fm/auto"
+},
+{
+"id": "daybreak-star-radio",
+"name": "Daybreak Star Radio",
+"desc": "Indigenous music network from Seattle's Daybreak Star Cultural Center, since 2021.",
+"home": "https://daybreakstarradio.com",
+"fav": false,
+"url": "http://ice9.securenetsystems.net/DSR"
+},
+{
+"id": "gladys-palmera-colecci-n",
+"name": "Gladys Palmera Colección",
+"desc": "Archive of vintage Latin and Afro-Caribbean music.",
+"home": "https://gladyspalmera.com/coleccion",
+"fav": true,
+"url": "http://streams.radio.co/s496c4d2e8/listen"
+},
+{
+"id": "hawaiian-rainbow",
+"name": "Hawaiian Rainbow",
+"desc": "Mostly traditional Hawaiian music sung in Hawaiian, hosted by Rich Shipley since 1999.",
+"home": "https://hawaiianrainbow.com/",
+"fav": false,
+"url": "https://s1.autopo.st/proxy/nqjchago?mp=/stream"
+},
+{
+"id": "j1-radio-gold",
+"name": "J1 Radio - Gold",
+"desc": "Japanese pop and enka, 1950s to 1989.",
+"home": "https://www.j1fm.tokyo",
+"fav": false,
+"url": "http://gold.j1fm.tokyo/"
+},
+{
+"id": "kbon-101-1",
+"name": "KBON 101.1",
+"desc": "South Louisiana station since 1997, Cajun, zydeco, and swamp pop.",
+"home": "https://www.kbon.com/",
+"fav": false,
+"url": "http://ice64.securenetsystems.net/KBON"
+},
+{
+"id": "listen-moe",
+"name": "listen.moe",
+"desc": "Anime and J-Pop, run by a small team of volunteers.",
+"home": "https://listen.moe/",
+"fav": false,
+"url": "https://listen.moe/stream"
+},
+{
+"id": "oroko-radio",
+"name": "Oroko Radio",
+"desc": "Afro indie, folk, and soul from Accra, Ghana.",
+"home": "https://oroko.live/",
+"fav": false,
+"url": "https://oroko-radio.radiocult.fm/stream"
+},
+{
+"id": "pan-african-space-station",
+"name": "Pan African Space Station",
+"desc": "Live music, performance, and experimental pan-African sounds from Cape Town.",
+"home": "https://panafricanspacestation.org.za/",
+"fav": true,
+"url": "https://pass.out.airtime.pro/pass_a"
+},
+{
+"id": "pyongyang-radio-fm",
+"name": "Pyongyang Radio FM",
+"desc": "North Korean state radio via online relays.",
+"home": "https://kfaspain.es/emisora-central-de-corea-pyongyang-fm/",
+"fav": false,
+"url": "https://listen7.myradio24.com/69366"
+},
+{
+"id": "radio-al-hara",
+"name": "Radio Al-Hara",
+"desc": "Experimental beats, talk, and underground Palestinian culture, broadcasting since 2020.",
+"home": "https://www.radioalhara.net/",
+"fav": false,
+"url": "https://stream.radioalhara.net/ra"
+},
+{
+"id": "seribatu",
+"name": "Seribatu",
+"desc": "Javanese and Balinese gamelan recordings.",
+"home": "https://www.radioseribatu.com/radioseribatu",
+"fav": true,
+"url": "http://radioseribatu.out.airtime.pro:8000/radioseribatu_a"
+},
+{
+"id": "svensk-folkmusik-akka",
+"name": "Svensk Folkmusik AkkA",
+"desc": "33,000+ tracks of Swedish folk music, run by two enthusiasts in the Netherlands.",
+"home": "https://www.svenskfolkmusik.nu/",
+"fav": false,
+"url": "http://mediaserv38.live-streams.nl:8107/stream"
+}
+]
+},
+{
+"id": "christmas-holiday",
+"name": "Christmas & Holiday",
+"stations": [
+{
+"id": "christmas-fm-ireland",
+"name": "Christmas FM Ireland",
+"desc": "Irish seasonal broadcasts supporting children's charities nationwide.",
+"home": "https://christmasfm.com/",
+"fav": false,
+"url": "https://christmasfm.cdnstream1.com/2547_128.mp3"
+},
+{
+"id": "the-christmas-station",
+"name": "The Christmas Station",
+"desc": "Year-round Christmas hits and older favorites, plus listener requests that everyone hears.",
+"home": "https://thechristmasstation.org/",
+"fav": false,
+"url": "http://stream.radio.co/s63541ce9b/listen"
+},
+{
+"id": "dead-air",
+"name": "Dead Air",
+"desc": "Spooky songs, novelty records and horror movie clips, run by a radio veteran since 2012.",
+"home": "https://deadair.co/",
+"fav": false,
+"url": "https://screamcheese.radioca.st/stream"
+},
+{
+"id": "holidaze-halloween-radio",
+"name": "Holidaze Halloween Radio",
+"desc": "Horror punk, horror surf, murder ballads and psychobilly, hosted by Queen Halloween since 2009.",
+"home": "https://holidazehalloweenradio.com/",
+"fav": false,
+"url": "https://ec3.yesstreaming.net:4355/stream"
+},
+{
+"id": "klassik-radio-christmas",
+"name": "Klassik Radio - Christmas",
+"desc": "Classical Christmas and choral music, from Schubert's Ave Maria to Bach's Christmas Oratorio.",
+"home": "https://www.klassikradio.de/klassik-radio-select/weihnachtsmusik/",
+"fav": false,
+"url": "http://stream.klassikradio.de/christmas/mp3-192"
+},
+{
+"id": "walm-christmas-vinyl",
+"name": "WALM - Christmas Vinyl",
+"desc": "Golden-age Christmas standards played for the warm crackle of vinyl.",
+"home": "https://walmradio.com/station.php?station=christmas",
+"fav": false,
+"url": "https://icecast.walmradio.com:8443/christmas"
+}
+]
+},
+{
+"id": "experimental-nerdy-scanners",
+"name": "Experimental, Nerdy & Scanners",
+"stations": [
+{
+"id": "crystal-radio-receiver-broadcast",
+"name": "Crystal Radio Receiver Broadcast",
+"desc": "Early world recordings from a wax cylinder archive, played through a 1923 BBC crystal set.",
+"home": "https://ambientscape.com/crystal-radio-broadcast",
+"fav": false,
+"url": "https://listen.radioking.com/radio/504205/stream/561655"
+},
+{
+"id": "driftconditions",
+"name": "DriftConditions",
+"desc": "Procedurally mixed found sound, spoken word, and shortwave crosstalk, assembled live by code and never repeated.",
+"home": "https://driftconditions.org/",
+"fav": false,
+"url": "https://usa14.fastcast4u.com/proxy/wmodes?mp=/1"
+},
+{
+"id": "mechanical-music-radio",
+"name": "Mechanical Music Radio",
+"desc": "The world's only station for fairground organs, music boxes, pianolas, and orchestrions.",
+"home": "https://mechanicalmusicradio.com",
+"fav": false,
+"url": "https://global.citrus3.com:2020/stream/mechanicalmusicradio"
+},
+{
+"id": "p-node",
+"name": "P-Node",
+"desc": "Artist collective broadcasting experimental and transmission art on web and DAB+ from Paris, since 2018.",
+"home": "https://p-node.org",
+"fav": false,
+"url": "http://stream.p-node.org/dab.mp3"
+},
+{
+"id": "payphone-radio",
+"name": "Payphone Radio",
+"desc": "Archive of over 1,600 recorded New York City payphone calls from 2010-2020.",
+"home": "https://www.payphone-project.com/payphone-radio-network",
+"fav": false,
+"url": "https://centova11.instainternet.com/proxy/marktho1?mp=/stream"
+},
+{
+"id": "radio-brennpunkt",
+"name": "Radio Brennpunkt",
+"desc": "Unusual music, live shows, and fringe audio from Seattle, all Creative Commons or public domain.",
+"home": "https://radiobrennpunkt.org/",
+"fav": false,
+"url": "https://radio-brennpunkt.radiocult.fm/stream"
+},
+{
+"id": "radio-is-a-foreign-country",
+"name": "Radio is a Foreign Country",
+"desc": "Shortwave archives and obscure global recordings.",
+"home": "https://www.radioisaforeigncountry.org/",
+"fav": false,
+"url": "https://s5.radio.co/s20251311a/listen"
+},
+{
+"id": "radio-paisajes",
+"name": "Radio Paisajes",
+"desc": "Field recordings and experimental music from Chile and the Americas.",
+"home": "https://radiopaisajes.cl/",
+"fav": false,
+"url": "https://stream.zeno.fm/nftv61u086etv"
+},
+{
+"id": "the-radius",
+"name": "The Radius",
+"desc": "Chicago transmission art since 2010, a new artist each month on a 4-watt FM unit.",
+"home": "https://theradius.us/",
+"fav": false,
+"url": "https://partneraudio.wavefarm.org/radius.mp3"
+},
+{
+"id": "resonance-extra",
+"name": "Resonance Extra",
+"desc": "Resonance FM's sister in London for sound art, radio art and experimental music.",
+"home": "https://extra.resonance.fm/",
+"fav": false,
+"url": "https://stream.resonance.fm/resonance-extra"
+},
+{
+"id": "shirley-spinoza",
+"name": "Shirley & Spinoza",
+"desc": "Sound collages and field recordings.",
+"home": "https://compound-eye.org",
+"fav": false,
+"url": "https://s2.radio.co/sec5fa6199/listen"
+},
+{
+"id": "spinning-seal-fm",
+"name": "Spinning Seal FM",
+"desc": "Seal spinning to eurobeat on a loop.",
+"home": "https://zeno.fm/radio/SpinningSeal/",
+"fav": false,
+"url": "https://stream.zeno.fm/9q3ez3k3fchvv"
+},
+{
+"id": "tilderadio",
+"name": "TildeRadio",
+"desc": "Community radio from the Tildeverse.",
+"home": "https://tilderadio.org/",
+"fav": false,
+"url": "https://azuracast.tilderadio.org/radio/8000/radio.mp3"
+},
+{
+"id": "wave-farm",
+"name": "Wave Farm",
+"desc": "Experimental transmission art from Wave Farm's 29-acre property in New York's Hudson Valley.",
+"home": "https://wavefarm.org/",
+"fav": false,
+"url": "https://audio.wavefarm.org/pondstation.mp3"
+}
+]
+}
+],
+"updated": 1796556449
+}

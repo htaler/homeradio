@@ -3,7 +3,9 @@
 A small self-hosted web app that puts internet radio, your **Plex music library** and YouTube audio on the speakers in your house: **Google Cast** devices, **AirPlay** receivers, or the browser you're holding. One Docker container on a NAS or home server, one web page, no accounts, no cloud. Playback keeps going when your phone is off: the server is the player.
 
 - **Speakers found automatically** over mDNS: Google Cast (Nest/Google speakers, smart displays, TVs) and AirPlay (RAOP) receivers.
-- **AudioAddict premium**: one listen key unlocks all five networks (DI.FM, RadioTunes, Rock Radio, Classical Radio, Zen Radio) as a filterable channel dropdown, with your DI.FM favorites pinned on top (optional).
+- **My stations, one search, browse**: the stations you actually play are pinned at the top (shared by every device in the house). Everything else is one diacritics-insensitive search away, or browsed by source and genre with one-line descriptions. No 100-item dropdowns.
+- **AudioAddict premium**: one listen key unlocks all five networks (DI.FM, RadioTunes, Rock Radio, Classical Radio, Zen Radio), with your DI.FM favorites marked (optional).
+- **466 curated stations in 16 genres** from [recommended-radio-streams](https://github.com/deroverda/recommended-radio-streams) (underground electronic, freeform, jazz, ambient and more), with descriptions, homepages and the curator's picks. A snapshot ships with the app; **Update lists** fetches the current list and AudioAddict's channels and shows what's new and what's gone.
 - **Built-in stations**: Radio Paradise (Main, Mellow, Rock, Global, Serenity), Radio 357, Radio Nowy Świat.
 - **Plex albums** (optional): a separate Albums view (`/plex`) with your whole music library as a cover wall: search (diacritics-insensitive), sort, Play / Shuffle / play from a track, ⏮ ⏯ ⏭ on every speaker type. Built for libraries with thousands of albums.
 - **Plex play history**: every player reports to Plex like a Plexamp client would. Tracks show under "Now Playing" in Plex, and play counts and history stay correct.
@@ -86,7 +88,7 @@ docker compose up -d --no-build
 
 Optional: put a DI.FM playlist export as `data/favorites.pls` to pin those channels at the top of the DI.FM list.
 
-`data/` also holds `stations.json` (your pasted links), `state.json` (per-speaker volume and last station) and a weekly channel-list cache.
+`data/` also holds `stations.json` (your pasted links), `pins.json` (My stations; filled on first start from the built-ins, your links and DI.FM favorites), `state.json` (per-speaker volume and last station) and a weekly channel-list cache.
 
 ### Local development (macOS/Linux)
 
@@ -112,13 +114,14 @@ One Python process ([aiohttp](https://docs.aiohttp.org/)), no workers or queues:
 
 - `app/app.py`: HTTP API, the MP3 transcoding endpoints, browser playback endpoints, the Plex play reporter.
 - `app/catalog.py`: AudioAddict channel lists, built-in and saved stations, URL resolution (`.pls`/`.m3u`/HLS/yt-dlp, YouTube playlists), now-playing lookups.
+- `app/directory.py`: the curated station list: parses the recommended-radio-streams README (same rules as that repo's own playlist generator), bundled snapshot `app/curated.json`, updates with a diff. `python3 app/directory.py` refreshes the snapshot.
 - `app/plex.py`: Plex library (album list, tracks), the token-holding proxy, play reporting.
 - `app/players.py`: mDNS discovery (zeroconf), Cast speakers ([pychromecast](https://github.com/home-assistant-libs/pychromecast), one persistent connection each, native queue for albums), AirPlay speakers (ffmpeg → volume → cliraop, gapless album queue, with a watchdog that restarts on stalls and backs off).
 - `app/static/index.html`: the whole UI (Radio and Albums views in one document, so browser playback survives switching), vanilla JS, no build step.
 
 ## Credits
 
-[libraop/cliraop](https://github.com/philippe44/libraop) by philippe44 (MIT) · [pychromecast](https://github.com/home-assistant-libs/pychromecast) · [python-zeroconf](https://github.com/python-zeroconf/python-zeroconf) · [yt-dlp](https://github.com/yt-dlp/yt-dlp) · [FFmpeg](https://ffmpeg.org/) · [aiohttp](https://github.com/aio-libs/aiohttp)
+[libraop/cliraop](https://github.com/philippe44/libraop) by philippe44 (MIT) · [pychromecast](https://github.com/home-assistant-libs/pychromecast) · [python-zeroconf](https://github.com/python-zeroconf/python-zeroconf) · [yt-dlp](https://github.com/yt-dlp/yt-dlp) · [FFmpeg](https://ffmpeg.org/) · [aiohttp](https://github.com/aio-libs/aiohttp) · curated stations from [recommended-radio-streams](https://github.com/deroverda/recommended-radio-streams) by deroverda (CC0)
 
 Not affiliated with AudioAddict, Plex, Radio Paradise or any station. You need your own premium subscription for the AudioAddict networks.
 
