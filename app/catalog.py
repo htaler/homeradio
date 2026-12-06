@@ -374,7 +374,7 @@ class Catalog:
             return None
         ck = (p.meta, p.urls[0] if p.urls else "")
         hit = self._track_cache.get(ck)
-        if hit and time.time() - hit[0] < 15:
+        if hit and time.time() - hit[0] < 5:     # short: titles should follow the song closely
             return hit[1]
         text = None
         try:
