@@ -349,7 +349,11 @@ function stopLocal() {
 
 async function localTrack() {
   if (LOCAL.status !== "playing" || !local.key || local.q) return;
-  try { const r = await api(`/api/browser/${local.key}/track`); setLocal({ track: r.track }); } catch {}
+  const gen = local.gen;   // the lookup can take seconds (ICY): drop the answer if playback changed meanwhile
+  try {
+    const r = await api(`/api/browser/${local.key}/track`);
+    if (gen === local.gen && !local.q) setLocal({ track: r.track });
+  } catch {}
 }
 
 audio.addEventListener("ended", () => { if (local.q && LOCAL.status === "playing") playQueueAt(local.qi + 1); });
