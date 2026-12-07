@@ -70,7 +70,7 @@ class Ctx:
 
     def apply_config(self, cfg):
         """Use new settings at once (Settings page or start-up). -> the old Plex client, to be closed."""
-        # Without an AudioAddict premium key the five networks are hidden; everything else works.
+        # Without an AudioAddict premium key the AudioAddict networks are hidden; everything else works.
         self.catalog.key = cfg.get("listen_key", "")
         self.hw_volume = int(cfg.get("airplay_max_volume", 80))   # cliraop -v, 0-100 -> -30..0 dB
         plex = cfg.get("plex") or {}
@@ -507,7 +507,7 @@ async def _test_aa(key):
             if r.status == 403:
                 raise ValueError("AudioAddict says the listen key is invalid (it needs a premium account)")
             r.raise_for_status()
-    return "The listen key works: all five networks will show up"
+    return "The listen key works: all six networks will show up"
 
 
 @routes.post("/api/settings/test")

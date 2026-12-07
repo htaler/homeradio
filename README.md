@@ -4,7 +4,7 @@ A small self-hosted web app that puts internet radio, your **Plex music library*
 
 - **Speakers found automatically** over mDNS: Google Cast (Nest/Google speakers, smart displays, TVs) and AirPlay (RAOP) receivers.
 - **My stations, one search, browse**: the stations you actually play are pinned at the top (shared by every device in the house). Everything else is one diacritics-insensitive search away, or browsed by source and genre with one-line descriptions. No 100-item dropdowns. While a station plays, **☆ Add to My stations** on the speaker card pins it in one tap.
-- **AudioAddict premium**: one listen key unlocks all five networks (DI.FM, RadioTunes, Rock Radio, Classical Radio, Zen Radio), with your DI.FM favorites marked (optional).
+- **AudioAddict premium**: one listen key unlocks all six networks (DI.FM, RadioTunes, Rock Radio, JazzRadio, Classical Radio, Zen Radio), with your DI.FM favorites marked (optional).
 - **466 curated stations in 16 genres** from [recommended-radio-streams](https://github.com/deroverda/recommended-radio-streams) (underground electronic, freeform, jazz, ambient and more), with descriptions, homepages and the curator's picks. A snapshot ships with the app; **Update lists** fetches the current list and AudioAddict's channels and shows what's new and what's gone.
 - **Built-in stations**: Radio Paradise (Main, Mellow, Rock, Global, Serenity), Radio 357, Radio Nowy Świat.
 - **Plex albums** (optional): a separate Albums view (`/plex`) with your whole music library as a cover wall: search (diacritics-insensitive), sort, Play / Shuffle / play from a track, ⏮ ⏯ ⏭ on every speaker type. Built for libraries with thousands of albums.
@@ -115,7 +115,7 @@ Anyone on your network who can open the page can change these settings, the same
 
 | key | meaning |
 |---|---|
-| `listen_key` | AudioAddict **premium** listen key (find it in your account settings on di.fm). Leave it out to hide the five networks; everything else works. |
+| `listen_key` | AudioAddict **premium** listen key (find it in your account settings on di.fm). Leave it out to hide the six networks; everything else works. |
 | `airplay_max_volume` | cliraop volume, 0–100 (maps to −30…0 dB on the receiver). The page's slider scales below this. Default 80. |
 | `plex.url` | Plex Media Server address as seen from the container. With host networking on the same machine: `http://127.0.0.1:32400`. |
 | `plex.token` | Your Plex token. Leave the `plex` block out to hide the Albums view. |

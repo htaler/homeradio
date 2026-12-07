@@ -209,14 +209,14 @@ dialog::backdrop { background: rgba(0,0,0,.45); }
 
     <div class="set-card">
       <h3>AudioAddict <span class="set-state" id="aa-state"></span></h3>
-      <div class="lede">DI.FM, RadioTunes, RockRadio, JazzRadio and ClassicalRadio. Needs a premium account.</div>
+      <div class="lede">DI.FM, RadioTunes, Rock Radio, JazzRadio, Classical Radio and Zen Radio. Needs a premium account.</div>
       <label for="aa-key">Listen key</label>
       <div class="row">
         <input type="password" id="aa-key" class="grow" autocomplete="off" spellcheck="false">
         <button data-test="aa">Test</button>
         <button id="aa-remove" hidden>Remove</button>
       </div>
-      <div class="hint">Find it on <a href="https://www.di.fm/settings" target="_blank" rel="noopener">di.fm → Settings</a>, under “Listen Key”. One key works for all five networks.</div>
+      <div class="hint">Find it on <a href="https://www.di.fm/settings" target="_blank" rel="noopener">di.fm → Settings</a>, under “Listen Key”. One key works for all six networks.</div>
       <div class="set-res" id="aa-res"></div>
     </div>
 
@@ -706,7 +706,7 @@ function renderFoot() {
   const cur = catalog.curated.genres.reduce((a, g) => a + g.stations.length, 0);
   $("cat-foot").innerHTML =
     (aa ? `<span>AudioAddict: ${aa} channels, updated ${ago(catalog.aa_updated)}</span>`
-        : `<span>Have a DI.FM premium account? <a href="/settings" data-view="settings">Add your listen key</a> for DI.FM and four sister networks.</span>`) +
+        : `<span>Have a DI.FM premium account? <a href="/settings" data-view="settings">Add your listen key</a> for DI.FM and five sister networks.</span>`) +
     `<span>Curated: ${cur} stations from <a href="${esc(safeUrl(catalog.curated.source) || "#")}" target="_blank" rel="noopener">recommended-radio-streams</a>, updated ${ago(catalog.curated.updated)}</span>` +
     `<button id="update-lists" title="Fetch the current channel list from AudioAddict and the curated list from GitHub">↻ Update lists</button>`;
 }

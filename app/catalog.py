@@ -25,6 +25,7 @@ NETWORKS = {
     "di": ("DI.FM", "di.fm"),
     "radiotunes": ("RadioTunes", "radiotunes.com"),
     "rockradio": ("Rock Radio", "rockradio.com"),
+    "jazzradio": ("JazzRadio", "jazzradio.com"),
     "classicalradio": ("Classical Radio", "classicalradio.com"),
     "zenradio": ("Zen Radio", "zenradio.com"),
 }
