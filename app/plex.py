@@ -32,6 +32,10 @@ class Plex:
                 timeout=aiohttp.ClientTimeout(total=None, sock_connect=10, sock_read=60))
         return self._session
 
+    async def close(self):
+        if self._session and not self._session.closed:
+            await self._session.close()
+
     async def get(self, path):
         s = await self.session()
         async with s.get(self.url + path) as r:

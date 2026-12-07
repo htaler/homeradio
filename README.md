@@ -55,12 +55,12 @@ Home Radio runs as one Docker container from a ready image, `ghcr.io/htaler/home
 
 Requirements: a Linux **x86_64** machine with Docker, on the same LAN as the speakers. The container needs **host networking**: without it the page still works, but no speakers are found (mDNS discovery doesn't cross Docker's bridge network). Docker Desktop on Windows and macOS runs containers in a VM, so there the speakers usually aren't found either; playback in the browser ("This device") still works.
 
-Your settings live outside the container, in a folder on the server mapped to `/data` (see [Configuration](#configuration-dataconfigjson)). Deleting or updating the container never touches them.
+Your settings live outside the container, in a folder on the server mapped to `/data` (see [Configuration](#configuration-settings-page-or-dataconfigjson)). Deleting or updating the container never touches them.
 
 ### Option A: a NAS app (QNAP Container Station, Synology Container Manager, Portainer)
 
 1. Create a folder for the settings, e.g. `/share/Container/home-radio/data` on QNAP or `/volume1/docker/home-radio/data` on Synology.
-2. Optionally put a `config.json` in it (copy [`config.example.json`](config.example.json) and fill in your keys). Without it the app starts with the built-in stations only.
+2. Leave it empty: you'll enter your keys on the app's **Settings** page.
 3. Create a new application (QNAP: *Applications → Create*; Synology: *Project → Create*; Portainer: *Stacks → Add stack*) and paste:
 
 ```yaml
@@ -92,7 +92,7 @@ Change the left side of the `volumes` line to the full path of your folder. A re
 git clone https://github.com/htaler/homeradio.git
 cd homeradio
 mkdir data
-cp config.example.json data/config.json   # optional, see below
+cp config.example.json data/config.json   # optional: or use the Settings page
 chmod 600 data/config.json
 docker compose up -d
 ```
@@ -107,7 +107,11 @@ To build the image yourself instead (for example after changing the code), run `
 
 Either way, open `http://<server-ip>:8780`; the albums are at `/plex`.
 
-### Configuration: `data/config.json`
+### Configuration: Settings page or `data/config.json`
+
+The easiest way is the **Settings** page (top right): paste your AudioAddict listen key and your Plex address and token, use **Test** to check them, then **Save**. Changes apply at once, without a restart. The page never shows a saved key again, only its last four characters, and saves it to `data/config.json`.
+
+Anyone on your network who can open the page can change these settings, the same as everything else in the app. If the data folder is read-only for the container, the page says so and you edit `config.json` by hand instead (then restart the container). The keys:
 
 | key | meaning |
 |---|---|

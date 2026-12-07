@@ -10,6 +10,7 @@ import threading
 import time
 from pathlib import Path
 
+import aiohttp
 from aiohttp import web
 
 from catalog import BUILTIN, Catalog, Playable, resolve_url, ytdl_info
@@ -20,31 +21,62 @@ HERE = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("DATA", HERE.parent / "data"))
 PORT = int(os.environ.get("PORT", "8780"))
 log = logging.getLogger("radio")
+CONFIG = DATA / "config.json"
+DEFAULT_PLEX = "http://127.0.0.1:32400"
+
+
+def read_config():
+    try:
+        return json.loads(CONFIG.read_text())
+    except FileNotFoundError:
+        return {}
+
+
+def write_config(cfg):
+    """Atomic write that keeps the file's owner and mode: the container runs as root, but the
+    user edits config.json from the NAS as themselves. A new file is private (600): it holds tokens."""
+    tmp = CONFIG.with_name(".config.json.tmp")
+    try:
+        st = CONFIG.stat()
+    except FileNotFoundError:
+        st = None
+    tmp.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n")
+    os.chmod(tmp, st.st_mode & 0o777 if st else 0o600)
+    if st:
+        try:
+            os.chown(tmp, st.st_uid, st.st_gid)
+        except OSError:
+            pass                      # not root (local run): the file is ours anyway
+    os.replace(tmp, CONFIG)
 
 
 class Ctx:
     """Shared services handed to the speakers."""
 
     def __init__(self):
-        try:
-            cfg = json.loads((DATA / "config.json").read_text())
-        except FileNotFoundError:
-            cfg = {}
-        # Without an AudioAddict premium key the five networks are hidden; everything else works.
-        self.catalog = Catalog(DATA, cfg.get("listen_key", ""))
+        self.catalog = Catalog(DATA, "")
         self.cliraop = os.environ.get("CLIRAOP", "cliraop")
-        self.hw_volume = int(cfg.get("airplay_max_volume", 80))   # cliraop -v, 0-100 -> -30..0 dB
         self.state_file = DATA / "state.json"
         self._state_lock = threading.Lock()
         try:
             self.state = json.loads(self.state_file.read_text())
         except Exception:
             self.state = {}
-        plex = cfg.get("plex") or {}
-        self.plex = Plex(plex.get("url", "http://127.0.0.1:32400"), plex["token"]) if plex.get("token") else None
+        self.plex = None
+        self.apply_config(read_config())
         self.proxies = {}   # token -> (input_url, user_agent, created)
         self._yt_cache = {} # video id -> (googlevideo url, user agent, resolved_at)
         self.browser = {}   # key -> Playable, for "This device" playback
+
+    def apply_config(self, cfg):
+        """Use new settings at once (Settings page or start-up). -> the old Plex client, to be closed."""
+        # Without an AudioAddict premium key the five networks are hidden; everything else works.
+        self.catalog.key = cfg.get("listen_key", "")
+        self.hw_volume = int(cfg.get("airplay_max_volume", 80))   # cliraop -v, 0-100 -> -30..0 dB
+        plex = cfg.get("plex") or {}
+        old = self.plex
+        self.plex = Plex(plex.get("url") or DEFAULT_PLEX, plex["token"]) if plex.get("token") else None
+        return old
 
     # --- persisted per-speaker state ---
     def saved_volume(self, sid, default):
@@ -155,6 +187,7 @@ def bad(msg):
 
 @routes.get("/")
 @routes.get("/plex")
+@routes.get("/settings")
 async def index(_):
     # One document for both views, so "This device" keeps playing while you switch.
     return web.FileResponse(HERE / "static" / "index.html", headers={"Cache-Control": "no-cache"})
@@ -375,6 +408,135 @@ async def yt_track(req):
         raise web.HTTPBadGateway(text=str(e))
     return await mp3_response(req, url, ua)
 
+
+
+# ---------- settings: keys can be set from the page; secrets are write-only ----------
+
+def _hint(secret):
+    return f"…{secret[-4:]}" if len(secret) > 8 else "set"
+
+
+@routes.get("/api/settings")
+async def api_settings(_):
+    cfg = read_config()
+    plex = cfg.get("plex") or {}
+    key, token = cfg.get("listen_key") or "", plex.get("token") or ""
+    # saving replaces the file (needs the folder); a read-only mount of the file itself fails too
+    writable = os.access(DATA, os.W_OK) and (not CONFIG.exists() or os.access(CONFIG, os.W_OK))
+    return web.json_response({
+        "listen_key": {"set": bool(key), "hint": _hint(key) if key else ""},
+        "plex": {"url": plex.get("url") or DEFAULT_PLEX, "token_set": bool(token),
+                 "hint": _hint(token) if token else ""},
+        "airplay_max_volume": int(cfg.get("airplay_max_volume", 80)),
+        "writable": writable})
+
+
+def _clean_url(u):
+    u = (u or "").strip().rstrip("/")
+    if not re.match(r"^https?://[^\s/]+", u):
+        raise ValueError("The Plex address must start with http:// or https://")
+    return u
+
+
+@routes.put("/api/settings")
+async def api_settings_save(req):
+    """Body fields: absent or "" = keep; null = remove. Secrets are never sent back."""
+    body = await req.json()
+    cfg = read_config()
+    try:
+        if "listen_key" in body:
+            k = body["listen_key"]
+            if k is None:
+                cfg.pop("listen_key", None)
+            elif k.strip():
+                if not re.fullmatch(r"[A-Za-z0-9]{8,64}", k.strip()):
+                    return bad("That doesn't look like a listen key (letters and digits only)")
+                cfg["listen_key"] = k.strip()
+        if body.get("plex_remove"):
+            cfg.pop("plex", None)
+        else:
+            plex = dict(cfg.get("plex") or {})
+            if (body.get("plex_url") or "").strip():
+                plex["url"] = _clean_url(body["plex_url"])
+            if (body.get("plex_token") or "").strip():
+                plex["token"] = body["plex_token"].strip()
+            if plex:
+                cfg["plex"] = plex
+        if body.get("airplay_max_volume") is not None:
+            v = int(body["airplay_max_volume"])
+            if not 0 <= v <= 100:
+                return bad("AirPlay volume must be 0 to 100")
+            cfg["airplay_max_volume"] = v
+    except (ValueError, TypeError) as e:
+        return bad(str(e))
+    try:
+        await asyncio.to_thread(write_config, cfg)
+    except OSError as e:
+        return bad(f"Couldn't save {CONFIG.name} ({e.strerror}). Is the data folder read-only?")
+    old = ctx.apply_config(cfg)
+    if old:
+        await old.close()
+    log.info("settings saved from the page")
+    return await api_settings(req)
+
+
+async def _test_plex(url, token):
+    """-> "Music library found: N albums" or raise with a readable reason."""
+    t = aiohttp.ClientTimeout(total=10)
+    h = {"Accept": "application/json", "X-Plex-Token": token, "X-Plex-Client-Identifier": "home-radio"}
+    async with aiohttp.ClientSession(timeout=t, headers=h) as s:
+        async with s.get(f"{url}/library/sections") as r:
+            if r.status == 401:
+                raise ValueError("Plex refused the token (401)")
+            r.raise_for_status()
+            secs = (await r.json())["MediaContainer"].get("Directory", [])
+        music = [d for d in secs if d.get("type") == "artist"]
+        if not music:
+            raise ValueError("Connected, but this Plex server has no music library")
+        async with s.get(f"{url}/library/sections/{music[0]['key']}/all?type=9",
+                         headers={"X-Plex-Container-Start": "0", "X-Plex-Container-Size": "0"}) as r:
+            r.raise_for_status()
+            n = (await r.json())["MediaContainer"].get("totalSize", "?")
+    return f"Connected to Plex: “{music[0].get('title', 'Music')}”, {n} albums"
+
+
+async def _test_aa(key):
+    t = aiohttp.ClientTimeout(total=10)
+    async with aiohttp.ClientSession(timeout=t) as s:
+        async with s.get(f"http://listen.di.fm/premium_high/trance.pls?listen_key={key}") as r:
+            if r.status == 403:
+                raise ValueError("AudioAddict says the listen key is invalid (it needs a premium account)")
+            r.raise_for_status()
+    return "The listen key works: all five networks will show up"
+
+
+@routes.post("/api/settings/test")
+async def api_settings_test(req):
+    """Try values without saving them. Empty fields fall back to the saved ones."""
+    body = await req.json()
+    cfg = read_config()
+    try:
+        if body.get("what") == "aa":
+            key = (body.get("listen_key") or "").strip() or cfg.get("listen_key", "")
+            if not key:
+                return bad("Type a listen key first")
+            msg = await _test_aa(key)
+        else:
+            plex = cfg.get("plex") or {}
+            url = _clean_url(body.get("plex_url") or plex.get("url") or DEFAULT_PLEX)
+            token = (body.get("plex_token") or "").strip() or plex.get("token", "")
+            if not token:
+                return bad("Type a Plex token first")
+            msg = await _test_plex(url, token)
+    except ValueError as e:
+        return bad(str(e))
+    except asyncio.TimeoutError:
+        return bad("No answer within 10 s: check the address and that it's reachable from the server")
+    except aiohttp.ClientResponseError as e:
+        return bad(f"The server answered {e.status} {e.message}")
+    except aiohttp.ClientError as e:
+        return bad(f"Couldn't connect: {e}")
+    return web.json_response({"ok": msg})
 
 # ---------- Plex: this app is the middle man; the token never leaves the server ----------
 

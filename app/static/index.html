@@ -62,7 +62,7 @@ button:disabled { opacity: .5; cursor: default; }
 .target-label b { color: var(--ink); }
 .row { display: flex; gap: 8px; flex-wrap: wrap; }
 .row > * { min-width: 0; }
-select, input[type=text], input[type=url], input[type=search] { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line);
+select, input[type=text], input[type=url], input[type=search], input[type=password], input[type=number] { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line);
   border-radius: 10px; padding: 9px 10px; }
 .grow { flex: 1 1 200px; }
 .stations { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -109,6 +109,17 @@ select, input[type=text], input[type=url], input[type=search] { font: inherit; c
 .inst .t { color: var(--muted); font-size: 13.5px; }
 .st .kind { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin-right: 6px; }
 .hint { font-size: 12px; color: var(--muted); margin-top: 8px; }
+.set-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+.set-card h3 { margin: 0 0 4px; font-size: 16px; }
+.set-card .lede { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+.set-card label { display: block; font-size: 12.5px; color: var(--muted); margin: 10px 0 4px; }
+.set-card .hint a { color: inherit; }
+.set-res { font-size: 13px; margin-top: 8px; min-height: 1em; }
+.set-res.ok { color: var(--ok); } .set-res.err { color: var(--err); }
+.set-state { font-size: 12px; padding: 2px 8px; border-radius: 99px; background: var(--chip); color: var(--muted); margin-left: 6px; font-weight: 500; }
+.set-state.on { color: var(--ok); }
+.set-foot { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.set-foot .warn { font-size: 12.5px; color: var(--muted); flex: 1 1 260px; }
 .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); max-width: calc(100% - 32px);
   background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: 14px; display: none; z-index: 10; }
 .empty { color: var(--muted); font-size: 14px; }
@@ -158,7 +169,7 @@ dialog::backdrop { background: rgba(0,0,0,.45); }
 <main id="main">
   <div class="top">
     <h1>📻 Home Radio</h1>
-    <nav id="nav" hidden><a href="/" data-view="radio">Radio</a><a href="/plex" data-view="plex">Albums</a></nav>
+    <nav id="nav"><a href="/" data-view="radio">Radio</a><a href="/plex" data-view="plex" id="nav-plex" hidden>Albums</a><a href="/settings" data-view="settings">Settings</a></nav>
     <button id="install-btn" hidden title="Add Home Radio to your Dock or home screen">⬇ Install app</button>
   </div>
 
@@ -189,6 +200,51 @@ dialog::backdrop { background: rgba(0,0,0,.45); }
         <div class="hint">Goes to My stations and Your links. YouTube plays as audio only.</div>
       </details>
       <div class="cat-foot" id="cat-foot"></div>
+    </div>
+  </section>
+
+  <!-- ===== Settings view ===== -->
+  <section id="view-settings" hidden>
+    <div class="set-card" id="set-ro" hidden><b>Settings can't be saved:</b> the data folder or <code>config.json</code> is read-only for the app. Edit <code>config.json</code> on the server instead.</div>
+
+    <div class="set-card">
+      <h3>AudioAddict <span class="set-state" id="aa-state"></span></h3>
+      <div class="lede">DI.FM, RadioTunes, RockRadio, JazzRadio and ClassicalRadio. Needs a premium account.</div>
+      <label for="aa-key">Listen key</label>
+      <div class="row">
+        <input type="password" id="aa-key" class="grow" autocomplete="off" spellcheck="false">
+        <button data-test="aa">Test</button>
+        <button id="aa-remove" hidden>Remove</button>
+      </div>
+      <div class="hint">Find it on <a href="https://www.di.fm/settings" target="_blank" rel="noopener">di.fm → Settings</a>, under “Listen Key”. One key works for all five networks.</div>
+      <div class="set-res" id="aa-res"></div>
+    </div>
+
+    <div class="set-card">
+      <h3>Plex <span class="set-state" id="plex-state"></span></h3>
+      <div class="lede">Your music library, in the Albums view. Plex keeps counting plays as usual.</div>
+      <label for="plex-url">Server address</label>
+      <input type="url" id="plex-url" style="width:100%" placeholder="http://192.168.1.10:32400" autocomplete="off" spellcheck="false">
+      <label for="plex-token">Token</label>
+      <div class="row">
+        <input type="password" id="plex-token" class="grow" autocomplete="off" spellcheck="false">
+        <button data-test="plex">Test</button>
+        <button id="plex-remove" hidden>Remove</button>
+      </div>
+      <div class="hint">In Plex Web open any album → <b>⋯</b> → <b>Get Info</b> → <b>View XML</b>; the token is the <code>X-Plex-Token=</code> part of the address. It gives full access to your Plex server, so it stays on this server and is never shown again.</div>
+      <div class="set-res" id="plex-res"></div>
+    </div>
+
+    <div class="set-card">
+      <h3>AirPlay speakers</h3>
+      <label for="air-vol">Maximum volume (0–100)</label>
+      <input type="number" id="air-vol" min="0" max="100" step="1" style="width:110px">
+      <div class="hint">The loudest a volume slider goes on AirPlay speakers. Default 80. Applies from the next station or album.</div>
+    </div>
+
+    <div class="set-foot">
+      <button class="primary" id="set-save">Save</button>
+      <span class="warn">Saved in <code>config.json</code> on the server. Anyone on your network who can open this page can change these settings.</span>
     </div>
   </section>
 
@@ -649,7 +705,8 @@ function renderFoot() {
   const aa = catalog.networks.reduce((a, n) => a + n.channels.length, 0);
   const cur = catalog.curated.genres.reduce((a, g) => a + g.stations.length, 0);
   $("cat-foot").innerHTML =
-    (aa ? `<span>AudioAddict: ${aa} channels, updated ${ago(catalog.aa_updated)}</span>` : "") +
+    (aa ? `<span>AudioAddict: ${aa} channels, updated ${ago(catalog.aa_updated)}</span>`
+        : `<span>Have a DI.FM premium account? <a href="/settings" data-view="settings">Add your listen key</a> for DI.FM and four sister networks.</span>`) +
     `<span>Curated: ${cur} stations from <a href="${esc(safeUrl(catalog.curated.source) || "#")}" target="_blank" rel="noopener">recommended-radio-streams</a>, updated ${ago(catalog.curated.updated)}</span>` +
     `<button id="update-lists" title="Fetch the current channel list from AudioAddict and the curated list from GitHub">↻ Update lists</button>`;
 }
@@ -789,21 +846,85 @@ $("album").addEventListener("click", (e) => {
 // =====================================================================
 // Views: one document, so "This device" keeps playing while you switch
 // =====================================================================
+const VIEWS = { radio: ["/", "Home Radio"], plex: ["/plex", "Albums · Home Radio"], settings: ["/settings", "Settings · Home Radio"] };
+const viewFromPath = () => location.pathname.startsWith("/plex") ? "plex" : location.pathname.startsWith("/settings") ? "settings" : "radio";
 function showView(v, push) {
   if (v === "plex" && !catalog?.plex) v = "radio";
-  $("view-radio").hidden = v !== "radio";
-  $("view-plex").hidden = v !== "plex";
+  for (const k in VIEWS) $(`view-${k}`).hidden = k !== v;
   $("main").classList.toggle("wide", v === "plex");
   document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.view === v));
-  document.title = v === "plex" ? "Albums · Home Radio" : "Home Radio";
-  if (push) history.pushState({}, "", v === "plex" ? "/plex" : "/");
+  document.title = VIEWS[v][1];
+  if (push) history.pushState({}, "", VIEWS[v][0]);
   if (v === "plex") { loadAlbums(); renderMini(); }
+  if (v === "settings") loadSettings();
 }
-$("nav").addEventListener("click", (e) => {
+document.addEventListener("click", (e) => {   // nav, and links such as "add a key" in the Radio footer
   const a = e.target.closest("a[data-view]"); if (!a) return;
   e.preventDefault(); showView(a.dataset.view, true);
 });
-window.addEventListener("popstate", () => showView(location.pathname.startsWith("/plex") ? "plex" : "radio"));
+window.addEventListener("popstate", () => showView(viewFromPath()));
+
+// =====================================================================
+// Settings: keys are write-only. The server only says whether one is set (and its last 4
+// characters); an empty field means "keep the saved one".
+// =====================================================================
+let settings = null;
+async function loadSettings() {
+  try { settings = await api("/api/settings"); } catch (e) { return toast(e.message); }
+  renderSettings();
+}
+function renderSettings() {
+  const st = settings;
+  $("set-ro").hidden = st.writable;
+  $("set-save").disabled = !st.writable;
+  const state = (el, on, hint) => { el.textContent = on ? `Set ${hint}` : "Not set"; el.classList.toggle("on", on); };
+  state($("aa-state"), st.listen_key.set, st.listen_key.hint);
+  state($("plex-state"), st.plex.token_set, st.plex.hint);
+  $("aa-key").value = ""; $("plex-token").value = "";
+  $("aa-key").placeholder = st.listen_key.set ? "Saved. Type a new key to replace it" : "Paste your listen key";
+  $("plex-token").placeholder = st.plex.token_set ? "Saved. Type a new token to replace it" : "Paste your Plex token";
+  $("plex-url").value = st.plex.url;
+  $("air-vol").value = st.airplay_max_volume;
+  $("aa-remove").hidden = !st.listen_key.set;
+  $("plex-remove").hidden = !st.plex.token_set;
+}
+function setRes(id, msg, ok) { const r = $(id); r.textContent = msg; r.className = `set-res ${ok ? "ok" : "err"}`; }
+
+async function saveSettings(body) {
+  const b = $("set-save"); b.disabled = true;
+  try {
+    settings = await api("/api/settings", { method: "PUT", body });
+    renderSettings();
+    toast("Settings saved");
+    catalog = await api("/api/catalog");   // networks / Albums appear or go without a reload
+    lib.albums = null;
+    $("nav-plex").hidden = !catalog.plex;
+    buildIndex(); renderRadio();
+    return true;
+  } catch (e) { toast(e.message); return false; }
+  finally { b.disabled = !settings?.writable; }
+}
+$("set-save").addEventListener("click", () => {
+  $("aa-res").textContent = $("plex-res").textContent = "";
+  saveSettings({ listen_key: $("aa-key").value, plex_url: $("plex-url").value, plex_token: $("plex-token").value,
+                 airplay_max_volume: $("air-vol").value === "" ? null : +$("air-vol").value });
+});
+$("aa-remove").addEventListener("click", () => saveSettings({ listen_key: null }));
+$("plex-remove").addEventListener("click", () => saveSettings({ plex_remove: true }));
+$("view-settings").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-test]"); if (!b) return;
+  const what = b.dataset.test, res = what === "aa" ? "aa-res" : "plex-res";
+  b.disabled = true; setRes(res, "Testing…", true); $(res).className = "set-res";
+  try {
+    const r = await api("/api/settings/test", { method: "POST", body: what === "aa"
+      ? { what, listen_key: $("aa-key").value }
+      : { what, plex_url: $("plex-url").value, plex_token: $("plex-token").value } });
+    const typed = what === "aa" ? $("aa-key").value.trim()
+      : $("plex-token").value.trim() || $("plex-url").value.trim().replace(/\/+$/, "") !== settings.plex.url;
+    setRes(res, `✓ ${r.ok}${typed ? ". Click Save to use it." : ""}`, true);
+  } catch (err) { setRes(res, `✗ ${err.message}`, false); }
+  b.disabled = false;
+});
 
 // =====================================================================
 // Install as an app (Dock / home screen). Chrome & Edge give a real install prompt only on
@@ -864,10 +985,10 @@ $("install").addEventListener("click", (e) => {
 (async function init() {
   refresh(); setInterval(refresh, 3000);
   catalog = await api("/api/catalog");
-  $("nav").hidden = !catalog.plex;
+  $("nav-plex").hidden = !catalog.plex;
   buildIndex(); renderRadio();
   const sort = LS.get("sort"); if (sort) $("sort").value = sort;
-  showView(location.pathname.startsWith("/plex") ? "plex" : "radio");
+  showView(viewFromPath());
 })();
 </script>
 </body>
