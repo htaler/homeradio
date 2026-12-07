@@ -51,7 +51,42 @@ Play history: the server reports each player's Plex track to `/:/timeline` every
 
 ## Running it
 
-Requirements: Docker with Compose, on a Linux **x86_64** host on the same LAN as the speakers (the Dockerfile builds cliraop and fetches deno for x86_64). Host networking is required for mDNS discovery.
+Home Radio runs as one Docker container from a ready image, `ghcr.io/htaler/homeradio:latest`. GitHub Actions builds it on every push to `main` ([`.github/workflows/image.yml`](.github/workflows/image.yml)), so your server only downloads it and never compiles anything.
+
+Requirements: a Linux **x86_64** machine with Docker, on the same LAN as the speakers. The container needs **host networking**: without it the page still works, but no speakers are found (mDNS discovery doesn't cross Docker's bridge network). Docker Desktop on Windows and macOS runs containers in a VM, so there the speakers usually aren't found either; playback in the browser ("This device") still works.
+
+Your settings live outside the container, in a folder on the server mapped to `/data` (see [Configuration](#configuration-dataconfigjson)). Deleting or updating the container never touches them.
+
+### Option A: a NAS app (QNAP Container Station, Synology Container Manager, Portainer)
+
+1. Create a folder for the settings, e.g. `/share/Container/home-radio/data` on QNAP or `/volume1/docker/home-radio/data` on Synology.
+2. Optionally put a `config.json` in it (copy [`config.example.json`](config.example.json) and fill in your keys). Without it the app starts with the built-in stations only.
+3. Create a new application (QNAP: *Applications → Create*; Synology: *Project → Create*; Portainer: *Stacks → Add stack*) and paste:
+
+```yaml
+services:
+  radio:
+    image: ghcr.io/htaler/homeradio:latest
+    container_name: home-radio
+    network_mode: host          # required: speaker discovery and speakers fetching the stream
+    restart: unless-stopped
+    pull_policy: always         # recreating the app fetches the newest image
+    environment:
+      - TZ=UTC                  # your timezone, e.g. Europe/Berlin
+    volumes:
+      - /share/Container/home-radio/data:/data   # your settings folder : /data (keep the right side)
+    logging:
+      driver: json-file
+      options:
+        max-size: "1m"
+        max-file: "3"
+```
+
+Change the left side of the `volumes` line to the full path of your folder. A relative path such as `./data` would point into the NAS app's own folder, so the app would start without your settings.
+
+**To update:** wait for the build on GitHub to finish (the *Actions* tab), then *Recreate* the app (on QNAP; *Rebuild* or *Pull and redeploy* elsewhere). Thanks to `pull_policy: always` it fetches the newest image. Old images stay on disk; delete them now and then under *Images*.
+
+### Option B: the command line
 
 ```sh
 git clone https://github.com/htaler/homeradio.git
@@ -62,15 +97,15 @@ chmod 600 data/config.json
 docker compose up -d
 ```
 
-Then open `http://<server-ip>:8780`; the albums are at `/plex`.
-
-`docker compose up -d` downloads the ready image `ghcr.io/htaler/homeradio:latest`, which GitHub Actions builds on every push to `main` ([`.github/workflows/image.yml`](.github/workflows/image.yml)), so the server never compiles anything. To update:
+To update:
 
 ```sh
 docker compose pull && docker compose up -d
 ```
 
 To build the image yourself instead (for example after changing the code), run `docker compose up -d --build`.
+
+Either way, open `http://<server-ip>:8780`; the albums are at `/plex`.
 
 ### Configuration: `data/config.json`
 
