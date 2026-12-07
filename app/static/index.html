@@ -300,7 +300,7 @@ async function playLocal(source, isRetry = false) {
   try {
     const px = await api(`/api/browser/${info.key}/proxy`, { method: "POST" });
     if (gen !== local.gen) return;
-    if (await tryUrl(px.url, gen, 45000)) return gen === local.gen && started("via NAS");
+    if (await tryUrl(px.url, gen, 45000)) return gen === local.gen && started("via Home Radio");
   } catch (e) { return gen === local.gen && setLocal({ status: "error", error: e.message }); }
   if (gen === local.gen) setLocal({ status: "error", error: LOCAL.error || "This browser couldn't play the stream" });
 }

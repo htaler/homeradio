@@ -1,7 +1,7 @@
 services:
   radio:
-    build: .
-    image: home-radio:1
+    image: ghcr.io/htaler/homeradio:latest   # built by GitHub Actions on every push
+    build: .                  # or build it yourself: docker compose up -d --build
     container_name: home-radio
     network_mode: host        # mDNS discovery + speakers must reach us directly
     restart: unless-stopped

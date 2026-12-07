@@ -59,19 +59,18 @@ cd homeradio
 mkdir data
 cp config.example.json data/config.json   # optional, see below
 chmod 600 data/config.json
-docker compose up -d --build
+docker compose up -d
 ```
 
 Then open `http://<server-ip>:8780`; the albums are at `/plex`.
 
-Building on a NAS with spinning disks is slow and loud. You can build the image on another machine and load it on the server instead:
+`docker compose up -d` downloads the ready image `ghcr.io/htaler/homeradio:latest`, which GitHub Actions builds on every push to `main` ([`.github/workflows/image.yml`](.github/workflows/image.yml)), so the server never compiles anything. To update:
 
 ```sh
-docker buildx build --platform linux/amd64 -t home-radio:1 --load .
-docker save home-radio:1 | gzip | ssh <server> 'gunzip | docker load'
-# on the server, in the repo folder:
-docker compose up -d --no-build
+docker compose pull && docker compose up -d
 ```
+
+To build the image yourself instead (for example after changing the code), run `docker compose up -d --build`.
 
 ### Configuration: `data/config.json`
 
