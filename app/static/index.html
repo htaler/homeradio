@@ -42,6 +42,7 @@ h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: v
 .sp-name { font-weight: 650; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .badge { font-size: 11px; padding: 2px 7px; border-radius: 99px; background: var(--chip); color: var(--muted); }
 .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--line); flex: none; }
+.link { cursor: pointer; } span.link:hover { text-decoration: underline; }
 .dot.playing { background: var(--ok); } .dot.paused { background: var(--muted); }
 .dot.connecting, .dot.retrying { background: var(--warn); } .dot.error { background: var(--err); }
 .sp-now { margin: 6px 0 2px 19px; font-size: 14px; display: flex; gap: 10px; align-items: center; }
@@ -423,6 +424,15 @@ for (const ev of ["error", "ended"]) audio.addEventListener(ev, () => {
   setTimeout(() => gen === local.gen && playLocal(src, true), 3000);
 });
 
+function localPause() {
+  if (local.q) return localControl("toggle");   // a track: real pause
+  const s = local.source; stopLocal(); local.source = s; setLocal({ status: "paused", title: LOCAL.title });
+}
+function localResume() {
+  if (local.q) return localControl("toggle");
+  if (local.source) playLocal(local.source);    // live: rejoin "now", not stale buffer
+}
+
 function updateMediaSession() {
   if (!("mediaSession" in navigator)) return;
   if (LOCAL.status === "idle") { navigator.mediaSession.metadata = null; return; }
@@ -434,14 +444,8 @@ function updateMediaSession() {
 }
 if ("mediaSession" in navigator) {
   const ms = navigator.mediaSession;
-  ms.setActionHandler("pause", () => {
-    if (local.q) return localControl("toggle");   // a track: real pause
-    const s = local.source; stopLocal(); local.source = s; setLocal({ status: "paused", title: LOCAL.title });
-  });
-  ms.setActionHandler("play", () => {
-    if (local.q) return localControl("toggle");
-    if (local.source) playLocal(local.source);    // live: rejoin "now", not stale buffer
-  });
+  ms.setActionHandler("pause", localPause);
+  ms.setActionHandler("play", localResume);
   ms.setActionHandler("stop", stopLocal);
   ms.setActionHandler("nexttrack", () => localControl("next"));
   ms.setActionHandler("previoustrack", () => localControl("prev"));
@@ -468,11 +472,20 @@ function pinNowHtml(s) {
     title="${on ? "Remove from" : "Add to"} My stations">${on ? "★ In My stations" : "☆ Add to My stations"}</button>`;
 }
 
+// An album or YouTube list a speaker plays, so its title and cover can reopen the track list.
+function listOf(s) {
+  const src = s.id === "local" ? local.source : s.source;
+  if (src?.type === "plex_album" && src.id) return `plex:${src.id}`;
+  if (src?.type === "saved" && byKey.get(`saved/${src.id}`)?.kind === "ytlist") return `yt:${src.id}`;
+  return null;
+}
+
 function nowHtml(s) {
   if (["playing", "connecting", "retrying", "paused"].includes(s.status)) {
     const q = s.queue ? ` <span class="t">· ${s.queue.index}/${s.queue.length}</span>` : "";
-    return `<div class="sp-now">${s.art ? `<img class="art" src="${esc(s.art)}?s=96" alt="">` : ""}<div>
-        ${esc(s.title || "")}${s.status !== "playing" ? ` <span class="t">· ${STATUS[s.status]}</span>` : ""}${s.route ? ` <span class="t">· ${s.route}</span>` : ""}${pinNowHtml(s)}
+    const list = listOf(s), open = list ? ` data-open="${esc(list)}" title="Show tracks"` : "";
+    return `<div class="sp-now">${s.art ? `<img class="art${list ? " link" : ""}" src="${esc(s.art)}?s=96" alt=""${open}>` : ""}<div>
+        ${list ? `<span class="link"${open}>${esc(s.title || "")}</span>` : esc(s.title || "")}${s.status !== "playing" ? ` <span class="t">· ${STATUS[s.status]}</span>` : ""}${s.route ? ` <span class="t">· ${s.route}</span>` : ""}${pinNowHtml(s)}
         ${s.track ? `<div class="t">🎵 ${esc(s.track)}${q}</div>` : ""}
         ${s.status === "retrying" && s.error ? `<div class="e">${esc(s.error)}</div>` : ""}</div></div>`;
   }
@@ -522,6 +535,25 @@ $("speakers").addEventListener("click", (e) => {
 document.addEventListener("change", (e) => { if (e.target.id === "mini-sel") { selectTarget(e.target.value); e.target.blur(); } });
 
 // stop / prev / pause / next / volume - delegated, so they work in both views
+document.addEventListener("click", (e) => {
+  const o = e.target.closest("[data-open]"); if (!o) return;
+  const [kind, id] = o.dataset.open.split(":");
+  kind === "plex" ? openAlbum(id) : openYtList(id);
+});
+// Space: pause / resume the selected speaker (albums on speakers; anything on "This device")
+document.addEventListener("keydown", (e) => {
+  if (e.key !== " " || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.target.closest?.("input:not([type=range]),textarea,select,[contenteditable]") || document.querySelector("dialog[open]")) return;
+  e.preventDefault();   // also stops Space from re-clicking the focused station button or scrolling
+  const s = allSpeakers().find(x => x.id === target); if (!s) return;
+  if (s.id === "local") {
+    if (local.q) return localControl("toggle");
+    return LOCAL.status === "paused" ? localResume() : LOCAL.status !== "idle" && localPause();
+  }
+  if (!s.controls) return toast("Pause works for albums on speakers; use Stop for radio");
+  api(`/api/speakers/${encodeURIComponent(s.id)}/control`, { method: "POST", body: { action: "toggle" } })
+    .then(refresh, (err) => toast(err.message));
+});
 document.addEventListener("click", async (e) => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.pinnow) return togglePin(b.dataset.pinnow, b.dataset.name);
