@@ -410,6 +410,28 @@ async def yt_track(req):
 
 
 
+# ---------- YouTube playlists shown like albums ----------
+
+@routes.get("/api/yt/playlist/{id}")
+async def api_yt_playlist(req):
+    try:
+        return web.json_response(await asyncio.to_thread(ctx.catalog.yt_playlist_view, req.match_info["id"]))
+    except Exception as e:
+        return bad(str(e))
+
+
+@routes.get("/yt/cover/{id}")
+async def yt_cover(req):
+    """Redirect to the playlist's YouTube thumbnail; speakers and the page use our URL, like Plex covers."""
+    try:
+        url = await asyncio.to_thread(ctx.catalog.yt_cover_url, req.match_info["id"])
+    except Exception:
+        url = None
+    if not url:
+        raise web.HTTPNotFound()
+    raise web.HTTPFound(url, headers={"Cache-Control": "max-age=3600"})
+
+
 # ---------- settings: keys can be set from the page; secrets are write-only ----------
 
 def _hint(secret):

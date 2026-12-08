@@ -682,7 +682,10 @@ function onStationClick(e) {
   const t = e.target.closest("[data-play],[data-pin],[data-unpin],[data-del],[data-list],[data-back]");
   if (!t) return;
   const d = t.dataset;
-  if (d.play) return play(srcOf(d.play));
+  if (d.play) {
+    if (byKey.get(d.play)?.kind === "ytlist") return openYtList(d.play.slice(6));   // saved/<id>
+    return play(srcOf(d.play));
+  }
   if (d.pin || d.unpin) return togglePin(d.pin || d.unpin);
   if (d.del) return deleteSaved(d.del);
   if (d.list) { browse.open = { list: d.list, title: d.title }; $("find").value = ""; renderBrowse(); return; }
@@ -808,12 +811,24 @@ $("sort").addEventListener("change", filterAlbums);
 
 $("grid").addEventListener("click", (e) => { const t = e.target.closest("[data-album]"); if (t) openAlbum(t.dataset.album); });
 
+// The album dialog serves Plex albums and saved YouTube playlists alike: `src` is what Play sends.
+let albumSrc = null;
 async function openAlbum(id) {
+  return openTracks({ type: "plex_album", id }, `/api/plex/albums/${encodeURIComponent(id)}`,
+                    (a) => a.thumb ? `/plex/thumb/${encodeURIComponent(a.id)}?s=400` : null);
+}
+async function openYtList(id) {
+  return openTracks({ type: "saved", id }, `/api/yt/playlist/${encodeURIComponent(id)}`, (a) => a.cover);
+}
+async function openTracks(src, url, coverOf) {
   const box = $("album-body");
+  albumSrc = src;
   box.innerHTML = `<div style="padding:24px" class="empty">Loading…</div>`;
   $("album").showModal();
   let a;
-  try { a = await api(`/api/plex/albums/${encodeURIComponent(id)}`); } catch (e) { box.innerHTML = `<div style="padding:24px" class="e">${esc(e.message)}</div>`; return; }
+  try { a = await api(url); } catch (e) { box.innerHTML = `<div style="padding:24px" class="e">${esc(e.message)}</div>`; return; }
+  if (albumSrc !== src) return;   // another album was opened meanwhile
+  const cover = coverOf(a);
   const total = a.tracks.reduce((s, t) => s + t.duration, 0);
   const discs = new Set(a.tracks.map(t => t.disc)).size > 1;
   let lastDisc = null;
@@ -824,23 +839,23 @@ async function openAlbum(id) {
     return `${head}<li data-start="${i}"><span class="n">${esc(t.index ?? i + 1)}</span><span class="nm">${esc(t.title)}${other}</span><span class="d">${mmss(t.duration)}</span></li>`;
   }).join("");
   box.innerHTML = `<button class="ad-close" data-close>✕</button>
-    <div class="ad-head">${a.thumb ? `<img src="/plex/thumb/${esc(a.id)}?s=400" alt="">` : `<div class="nocover">💿</div>`}
+    <div class="ad-head">${cover ? `<img src="${esc(cover)}" alt="">` : `<div class="nocover">💿</div>`}
       <div class="ad-meta"><h3>${esc(a.title)}</h3>
-        <div class="t">${esc(a.artist)}${a.year ? " · " + a.year : ""} · ${a.tracks.length} tracks · ${Math.round(total / 60)} min</div>
+        <div class="t">${esc(a.artist)}${a.year ? " · " + a.year : ""} · ${a.tracks.length} tracks · ${Math.round(total / 60)} min${
+          a.url ? ` · <a href="${esc(safeUrl(a.url) || "#")}" target="_blank" rel="noopener" style="color:inherit">YouTube ↗</a>` : ""}</div>
         <div class="t" style="margin-top:4px">on <b id="ad-target"></b></div>
         <div class="ad-actions"><button class="primary" data-play="0">▶ Play</button><button data-shuffle>🔀 Shuffle</button></div></div></div>
     <ul class="tracks">${rows}</ul>`;
   $("ad-target").textContent = allSpeakers().find(s => s.id === target)?.name || "—";
-  box.dataset.id = a.id;
 }
 
 $("album").addEventListener("click", (e) => {
   const d = $("album");
   if (e.target === d || e.target.closest("[data-close]")) return d.close();   // backdrop or ✕
-  const id = $("album-body").dataset.id;
+  if (!albumSrc) return;
   const li = e.target.closest("[data-start]"), pb = e.target.closest("[data-play]");
-  if (li || pb) { play({ type: "plex_album", id, start: +(li || pb).dataset[li ? "start" : "play"] }); return d.close(); }
-  if (e.target.closest("[data-shuffle]")) { play({ type: "plex_album", id, shuffle: true }); d.close(); }
+  if (li || pb) { play({ ...albumSrc, start: +(li || pb).dataset[li ? "start" : "play"] }); return d.close(); }
+  if (e.target.closest("[data-shuffle]")) { play({ ...albumSrc, shuffle: true }); d.close(); }
 });
 
 // =====================================================================

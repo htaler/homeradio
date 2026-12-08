@@ -6,6 +6,7 @@ speakers/ffmpeg - the browser only ever sees `network:channel` ids.
 """
 import hashlib
 import json
+import random
 import re
 import subprocess
 import threading
@@ -141,7 +142,16 @@ def _playlist_name(info):
     return re.sub(r"^Album - ", "", info.get("title") or "YouTube playlist")
 
 
-def _yt_tracks(info, album):
+def _yt_cover(info):
+    """Best playlist thumbnail up to 720 px wide (YouTube Music albums: the album cover)."""
+    th = [t for t in info.get("thumbnails") or [] if t.get("url")]
+    if not th:
+        return None
+    small = [t for t in th if (t.get("width") or 0) <= 720]
+    return max(small or th, key=lambda t: t.get("width") or 0)["url"]
+
+
+def _yt_tracks(info, album, art=None):
     out = []
     for e in info.get("entries") or []:
         vid, title = e.get("id"), e.get("title") or ""
@@ -149,7 +159,7 @@ def _yt_tracks(info, album):
             continue
         artist = re.sub(r" - Topic$", "", e.get("channel") or e.get("uploader") or "")
         out.append({"id": vid, "title": title, "artist": artist, "album": album,
-                    "duration": e.get("duration") or 0, "path": f"/yt/track/{vid}", "art": None,
+                    "duration": e.get("duration") or 0, "path": f"/yt/track/{vid}", "art": art,
                     "ctype": "audio/mpeg", "plex": False, "input": f"yt:{vid}"})   # resolved lazily, per track
     return out
 
@@ -190,6 +200,7 @@ class Catalog:
         self.directory = Directory(data / "cache" / "curated.json")
         self._lock = threading.Lock()
         self._track_cache = {}
+        self._pl_cache = {}    # url -> (fetched_at, yt-dlp playlist info): opening, then playing, lists once
 
     # --- AudioAddict ---
     def channels(self, net, force=False):
@@ -293,6 +304,35 @@ class Catalog:
             self.saved_file.write_text(json.dumps(items, indent=1, ensure_ascii=False))
         self.set_pins([p for p in self.pins() if p["key"] != f"saved/{sid}"])
 
+    # --- YouTube playlists: listed like albums ---
+    def yt_playlist(self, url):
+        hit = self._pl_cache.get(url)
+        if hit and time.time() - hit[0] < 600:
+            return hit[1]
+        info = ytdl_playlist(url)
+        self._pl_cache[url] = (time.time(), info)
+        return info
+
+    def _saved_list(self, sid):
+        s = next((s for s in self.saved() if s["id"] == sid and s["kind"] == "ytlist"), None)
+        if not s:
+            raise ValueError("this playlist is no longer saved")
+        return s
+
+    def yt_playlist_view(self, sid):
+        """For the album-style dialog: cover, tracks, and the most common artist as the album artist."""
+        s = self._saved_list(sid)
+        info = self.yt_playlist(s["url"])
+        tracks = [{"title": t["title"], "artist": t["artist"], "duration": t["duration"]}
+                  for t in _yt_tracks(info, s["name"])]
+        artists = [t["artist"] for t in tracks if t["artist"]]
+        top = max(set(artists), key=artists.count) if artists else ""
+        return {"id": sid, "title": s["name"], "artist": top if artists.count(top) * 2 > len(artists) else "Various artists",
+                "cover": f"/yt/cover/{sid}" if _yt_cover(info) else None, "url": s["url"], "tracks": tracks}
+
+    def yt_cover_url(self, sid):
+        return _yt_cover(self.yt_playlist(self._saved_list(sid)["url"]))
+
     # --- "My stations": pinned sources, shared by every device ---
     # A pin is {"key": "aa/di/deephouse" | "builtin/rp0" | "saved/<id>" | "curated/<id>", "name"}.
     # The name is only a fallback label: the page shows the current name from the catalog.
@@ -362,9 +402,14 @@ class Catalog:
             if s["kind"] == "ytdl":
                 return Playable(s["name"], "ytdl", page=s["url"])
             if s["kind"] == "ytlist":
-                tracks = _yt_tracks(ytdl_playlist(s["url"]), s["name"])
+                info = self.yt_playlist(s["url"])
+                tracks = _yt_tracks(info, s["name"], f"/yt/cover/{s['id']}" if _yt_cover(info) else None)
                 if not tracks:
                     raise ValueError("the playlist is empty")
+                if src.get("shuffle"):
+                    random.shuffle(tracks)
+                else:
+                    tracks = tracks[int(src.get("start") or 0):]
                 return Playable(s["name"], "queue", tracks=tracks)
             return Playable(s["name"], "radio", urls=[s["url"]], meta=("icy",))
         raise ValueError(f"bad source {src!r}")
