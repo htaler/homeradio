@@ -344,7 +344,7 @@ async function playLocal(source, isRetry = false) {
   catch (e) { return gen === local.gen && setLocal({ status: "error", error: e.message }); }
   if (gen !== local.gen) return;
   setLocal({ title: info.name });
-  if (info.queue) { local.q = info.queue; local.fails = 0; return playQueueAt(0, gen); }
+  if (info.queue) { local.q = info.queue; local.fails = 0; return playQueueAt(info.start || 0, gen); }
   local.key = info.key;
   // 1) straight from the station, like the Lenovo does
   for (const d of info.direct) {

@@ -156,14 +156,16 @@ class Ctx:
         if not self.plex:
             raise ValueError("Plex is not configured")
         album = await self.plex.album(src.get("id", ""))
-        tracks = Plex.order(album["tracks"], int(src.get("start") or 0), bool(src.get("shuffle")))
+        shuffle = bool(src.get("shuffle"))
+        tracks = Plex.order(album["tracks"], 0, shuffle)
+        start = 0 if shuffle else min(max(int(src.get("start") or 0), 0), max(len(tracks) - 1, 0))
         items = [{"id": t["id"], "title": t["title"], "artist": t["artist"], "album": t["album"],
                   "duration": t["duration"], "path": f"/plex/track/{t['id']}",
                   "art": f"/plex/thumb/{t['album_id']}" if t["thumb"] else None,
                   "ctype": DIRECT.get(t["codec"], "audio/mpeg"), "plex": True,
                   "input": self.plex.part_url(t)}       # has the token: server-side only
                  for t in tracks]
-        return Playable(f"{album['artist']} – {album['title']}", "queue", tracks=items)
+        return Playable(f"{album['artist']} – {album['title']}", "queue", tracks=items, start=start)
 
 
 PUBLIC_TRACK = ("id", "title", "artist", "album", "duration", "path", "art", "plex")
@@ -275,7 +277,7 @@ async def api_play(req):
     except Exception as e:
         return bad(str(e))
     if p.kind == "queue":
-        ctx.prefetch(p.tracks)
+        ctx.prefetch(p.tracks[p.start:])
     await asyncio.to_thread(sp.play, p, src)
     ctx._save("last", sp.id, src)
     return web.json_response(sp.info())
@@ -343,8 +345,8 @@ async def api_browser_play(req):
     except Exception as e:
         return bad(str(e))
     if p.kind == "queue":
-        ctx.prefetch(p.tracks)
-        return web.json_response({"name": p.name, "direct": [],
+        ctx.prefetch(p.tracks[p.start:])
+        return web.json_response({"name": p.name, "direct": [], "start": p.start,
                                   "queue": [{k: t.get(k) for k in PUBLIC_TRACK} for t in p.tracks]})
     key = secrets.token_urlsafe(6)
     ctx.browser[key] = p

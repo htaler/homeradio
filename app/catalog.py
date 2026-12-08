@@ -56,6 +56,7 @@ class Playable:
     page: str = ""                             # ytdl: page URL, re-resolved on every play
     meta: tuple = ()                           # how to find the current track
     tracks: list = field(default_factory=list) # queue: [{title, artist, album, path, input, ctype, art...}]
+    start: int = 0                             # queue: index to begin at (the whole album stays in the queue)
 
 
 # ---------- URL helpers ----------
@@ -406,11 +407,12 @@ class Catalog:
                 tracks = _yt_tracks(info, s["name"], f"/yt/cover/{s['id']}" if _yt_cover(info) else None)
                 if not tracks:
                     raise ValueError("the playlist is empty")
+                start = 0
                 if src.get("shuffle"):
                     random.shuffle(tracks)
                 else:
-                    tracks = tracks[int(src.get("start") or 0):]
-                return Playable(s["name"], "queue", tracks=tracks)
+                    start = min(max(int(src.get("start") or 0), 0), len(tracks) - 1)
+                return Playable(s["name"], "queue", tracks=tracks, start=start)
             return Playable(s["name"], "radio", urls=[s["url"]], meta=("icy",))
         raise ValueError(f"bad source {src!r}")
 

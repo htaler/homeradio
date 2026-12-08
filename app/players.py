@@ -154,7 +154,7 @@ class CastSpeaker(Speaker):
         """Album: first track via LOAD, the rest via QUEUE_INSERT. The speaker then walks
         the queue by itself (it fetches each track from our /plex/track proxy)."""
         base = self.ctx.base_url(cc.cast_info.host)
-        first, rest = p.tracks[0], p.tracks[1:]
+        first, rest = p.tracks[p.start], p.tracks[p.start + 1:]   # earlier tracks aren't queued on Cast
         st = self._cast(cc, base + first["path"], first["ctype"], None, stream_type="BUFFERED",
                         metadata=self._music_meta(first, base))
         if st != "PLAYING":
@@ -281,7 +281,7 @@ class AirPlaySpeaker(Speaker):
     def play(self, playable, source):
         self.stop()
         self.source, self.playable = source, playable
-        self.q_index, self.q_offset = 0, 0.0
+        self.q_index, self.q_offset = playable.start if playable.kind == "queue" else 0, 0.0
         self._start()
 
     def _start(self):
