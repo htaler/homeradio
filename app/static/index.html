@@ -370,7 +370,8 @@ async function playQueueAt(i, gen = ++local.gen) {
   setLocal({ status: "connecting", track: t.artist ? `${t.artist} - ${t.title}` : t.title, art: t.art,
     controls: true, queue: { index: i + 1, length: local.q.length }, route: null });
   if (await tryUrl(t.path, gen, 20000)) {
-    if (gen === local.gen) { local.fails = 0; setLocal({ status: "playing", error: null }); }
+    // YouTube tracks are always fetched and converted by the server, like the single-video fallback
+    if (gen === local.gen) { local.fails = 0; setLocal({ status: "playing", error: null, route: t.path.startsWith("/yt/") ? "via Home Radio" : null }); }
     return;
   }
   if (gen !== local.gen) return;
