@@ -97,13 +97,16 @@ chmod 600 data/config.json
 docker compose up -d
 ```
 
-To update:
+To update, get the current repo first, then either build the image on your machine or download the ready one:
 
 ```sh
-docker compose pull && docker compose up -d
+git pull
+docker compose up -d --build                    # build it here (always works, takes a few minutes)
+# or
+docker compose pull && docker compose up -d     # download the image GitHub built (faster, no compiling)
 ```
 
-To build the image yourself instead (for example after changing the code), run `docker compose up -d --build`.
+`git pull` matters either way: it brings the current `compose.yml` too. A clone made before December 7, 2026 names a local image (`home-radio:1`) that exists in no registry, so `docker compose pull` fails there until you `git pull`.
 
 Either way, open `http://<server-ip>:8780`; the albums are at `/plex`.
 
