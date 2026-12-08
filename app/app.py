@@ -345,7 +345,7 @@ async def api_browser_play(req):
     if p.kind == "queue":
         ctx.prefetch(p.tracks)
         return web.json_response({"name": p.name, "direct": [],
-                                  "queue": [{k: t[k] for k in PUBLIC_TRACK} for t in p.tracks]})
+                                  "queue": [{k: t.get(k) for k in PUBLIC_TRACK} for t in p.tracks]})
     key = secrets.token_urlsafe(6)
     ctx.browser[key] = p
     while len(ctx.browser) > 50:

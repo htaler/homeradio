@@ -150,7 +150,7 @@ def _yt_tracks(info, album):
         artist = re.sub(r" - Topic$", "", e.get("channel") or e.get("uploader") or "")
         out.append({"id": vid, "title": title, "artist": artist, "album": album,
                     "duration": e.get("duration") or 0, "path": f"/yt/track/{vid}", "art": None,
-                    "ctype": "audio/mpeg", "input": f"yt:{vid}"})   # resolved lazily, per track
+                    "ctype": "audio/mpeg", "plex": False, "input": f"yt:{vid}"})   # resolved lazily, per track
     return out
 
 
