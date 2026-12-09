@@ -8,6 +8,7 @@ A small self-hosted web app that puts internet radio, your **Plex music library*
 - **466 curated stations in 16 genres** from [recommended-radio-streams](https://github.com/deroverda/recommended-radio-streams) (underground electronic, freeform, jazz, ambient and more), with descriptions, homepages and the curator's picks. A snapshot ships with the app; **Update lists** fetches the current list and AudioAddict's channels and shows what's new and what's gone.
 - **Built-in stations**: Radio Paradise (Main, Mellow, Rock, Global, Serenity), Radio 357, Radio Nowy Świat.
 - **Plex albums** (optional): a separate Albums view (`/plex`) with your whole music library as a cover wall: search (diacritics-insensitive), sort, Play / Shuffle / play from a track, ⏮ ⏯ ⏭ on every speaker type. Built for libraries with thousands of albums.
+- **Plex radio**: your whole library on shuffle as a real internet-radio stream at `/radio/plex.mp3`. Paste the link into VLC, a phone radio app or a car, or pick it under Built-in. Everyone hears the same song, with titles in the stream. It runs only while someone listens.
 - **Plex play history**: every player reports to Plex like a Plexamp client would. Tracks show under "Now Playing" in Plex, and play counts and history stay correct.
 - **Paste any link**: a stream URL, `.pls`/`.m3u`, a YouTube video or live stream, a **YouTube / YouTube Music playlist or album** (opens like a Plex album: cover and track list, play from any track or shuffle), or anything else [yt-dlp](https://github.com/yt-dlp/yt-dlp) understands. Plays audio only. Only the **link** (and a name) is saved for one-tap replay; the audio itself is streamed each time and never downloaded or stored.
 - **Now playing**: track titles from the AudioAddict and Radio Paradise APIs, or ICY stream metadata.
@@ -46,6 +47,8 @@ The server is the middle man between Plex and the speakers. **The Plex token nev
 - clients only send numeric `ratingKey`s, never Plex paths.
 
 MP3, FLAC and AAC pass through untouched, with HTTP Range support for seeking. Other formats (Musepack, MP2…) are converted to MP3 on the fly. Covers Plex can't convert show a placeholder.
+
+**Plex radio** (`/radio/plex.mp3`): one ffmpeg per track decodes to raw PCM, and a single MP3 encoder (192 kbit/s) turns the joined PCM into one stream, so tracks follow each other without gaps. The server sends that stream to every listener and inserts ICY titles for clients that ask for them. Tracks come from Plex's own random sort. The last 500 aren't repeated, and an artist doesn't return within 5 tracks. The encoder starts with the first listener and stops 20 s after the last one leaves. CPU cost is the same for one listener or ten. Each listener needs about 0.2 Mbit/s of bandwidth. Plays are reported to Plex as one device, "Home Radio station".
 
 Play history: the server reports each player's Plex track to `/:/timeline` every 10 s ("Now Playing" in Plex), then sends `stopped` on a track change. Plex counts the play itself at ≥90%; a track left within 15 s of its end counts as played, so short tracks aren't missed between samples. Each speaker shows up in Plex as its own device. "This device" reports through the page.
 
@@ -156,6 +159,7 @@ One Python process ([aiohttp](https://docs.aiohttp.org/)), no workers or queues:
 - `app/app.py`: HTTP API, the MP3 transcoding endpoints, browser playback endpoints, the Plex play reporter.
 - `app/catalog.py`: AudioAddict channel lists, built-in and saved stations, URL resolution (`.pls`/`.m3u`/HLS/yt-dlp, YouTube playlists), now-playing lookups.
 - `app/directory.py`: the curated station list: parses the recommended-radio-streams README (same rules as that repo's own playlist generator), bundled snapshot `app/curated.json`, updates with a diff. `python3 app/directory.py` refreshes the snapshot.
+- `app/station.py`: Plex radio, the shared MP3 stream.
 - `app/plex.py`: Plex library (album list, tracks), the token-holding proxy, play reporting.
 - `app/players.py`: mDNS discovery (zeroconf), Cast speakers ([pychromecast](https://github.com/home-assistant-libs/pychromecast), one persistent connection each, native queue for albums), AirPlay speakers (ffmpeg → volume → cliraop, gapless album queue, with a watchdog that restarts on stalls and backs off).
 - `app/static/index.html`: the whole UI (Radio and Albums views in one document, so browser playback survives switching), vanilla JS, no build step.

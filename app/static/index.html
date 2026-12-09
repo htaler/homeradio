@@ -236,6 +236,17 @@ dialog::backdrop { background: rgba(0,0,0,.45); }
       <div class="set-res" id="plex-res"></div>
     </div>
 
+    <div class="set-card" id="radio-card" hidden>
+      <h3>Plex radio</h3>
+      <div class="lede">Your whole library on shuffle, as an internet radio station.</div>
+      <label for="radio-url">Stream link</label>
+      <div class="row">
+        <input type="text" id="radio-url" class="grow" readonly>
+        <button id="radio-copy">Copy</button>
+      </div>
+      <div class="hint">Paste it into VLC, a phone radio app or anything that plays internet radio, on your home network. Home Radio lists it under Built-in. It runs only while someone listens; everyone hears the same song.</div>
+    </div>
+
     <div class="set-card">
       <h3>AirPlay speakers</h3>
       <label for="air-vol">Maximum volume (0–100)</label>
@@ -655,7 +666,7 @@ function tiles() {
     h += `<div class="bgroup"><div class="sub">Curated</div><div class="tiles">${
       catalog.curated.genres.map(g => t(`genre:${g.id}`, g.name, `${g.stations.length} stations`)).join("")}</div></div>`;
   h += `<div class="bgroup"><div class="sub">More</div><div class="tiles">${
-    t("builtin", "Built-in", `${catalog.builtin.length} · Radio Paradise, Polish radio`)}${
+    t("builtin", "Built-in", `${catalog.builtin.length} · Radio Paradise, Polish radio${catalog.plex ? ", Plex radio" : ""}`)}${
     t("saved", "Your links", `${catalog.saved.length} pasted ${catalog.saved.length === 1 ? "link" : "links"}`)}</div></div>`;
   return h;
 }
@@ -935,7 +946,15 @@ function renderSettings() {
   $("air-vol").value = st.airplay_max_volume;
   $("aa-remove").hidden = !st.listen_key.set;
   $("plex-remove").hidden = !st.plex.token_set;
+  $("radio-card").hidden = !st.plex.token_set;
+  $("radio-url").value = `${location.origin}/radio/plex.mp3`;
 }
+$("radio-copy").addEventListener("click", async () => {
+  const i = $("radio-url");
+  try { await navigator.clipboard.writeText(i.value); }        // HTTPS only
+  catch { i.select(); document.execCommand("copy"); }          // plain http on the LAN
+  toast("Link copied");
+});
 function setRes(id, msg, ok) { const r = $(id); r.textContent = msg; r.className = `set-res ${ok ? "ok" : "err"}`; }
 
 async function saveSettings(body) {

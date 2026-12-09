@@ -126,7 +126,10 @@ class CastSpeaker(Speaker):
                 from catalog import resolve_url
                 for u in p.urls:
                     try:
-                        url, ctype, _, _ = resolve_url(u)
+                        if u.startswith("http://127.0.0.1:"):    # our own Plex radio stream
+                            url, ctype = self.ctx.lan_url(u, cc.cast_info.host), "audio/mpeg"
+                        else:
+                            url, ctype, _, _ = resolve_url(u)
                     except Exception as e:
                         problems.append(str(e))
                         continue

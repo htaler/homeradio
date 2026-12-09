@@ -16,6 +16,7 @@ from aiohttp import web
 from catalog import BUILTIN, Catalog, Playable, resolve_url, ytdl_info
 from players import Discovery
 from plex import DIRECT, Plex
+from station import BITRATE, METAINT, Station, icy_block
 
 HERE = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("DATA", HERE.parent / "data"))
@@ -23,6 +24,7 @@ PORT = int(os.environ.get("PORT", "8780"))
 log = logging.getLogger("radio")
 CONFIG = DATA / "config.json"
 DEFAULT_PLEX = "http://127.0.0.1:32400"
+LOCAL = f"http://127.0.0.1:{PORT}"      # our own URLs; speakers get the LAN address instead (lan_url)
 
 
 def read_config():
@@ -93,6 +95,8 @@ class Ctx:
     # --- audio inputs ---
     def input_for(self, p, attempt=0):
         """-> (url ffmpeg should read, user agent, is_live). Blocking."""
+        if p.urls and p.urls[0].startswith(LOCAL):   # our own Plex radio: nothing to resolve
+            return p.urls[0], None, True
         if p.kind == "ytdl":
             info = ytdl_info(p.page)   # re-resolved every time: googlevideo URLs expire
             ua = (info.get("http_headers") or {}).get("User-Agent")
@@ -112,6 +116,16 @@ class Ctx:
     def proxy_url(self, p, toward_host):
         """Absolute NAS URL for a Cast speaker."""
         return f"{self.base_url(toward_host)}/stream/{self.make_proxy(p)}.mp3"
+
+    def lan_url(self, url, toward_host):
+        """Our own http://127.0.0.1 URL as a speaker on the LAN must call it."""
+        return self.base_url(toward_host) + url[len(LOCAL):] if url.startswith(LOCAL) else url
+
+    def now_playing(self, p):
+        if p and p.meta and p.meta[0] == "station":
+            st = stations.get(p.meta[1])
+            return (st.title or None) if st else None
+        return self.catalog.now_playing(p)
 
     @staticmethod
     def base_url(toward_host):
@@ -151,6 +165,11 @@ class Ctx:
 
     async def playable(self, src):
         """Source descriptor -> Playable. Plex albums become a queue of tracks."""
+        if src.get("type") == "builtin" and src.get("id") == "plexradio":
+            if not self.plex:
+                raise ValueError("Plex is not configured")
+            st = stations["plex"]
+            return Playable(st.name, "radio", urls=[f"{LOCAL}/radio/{st.id}.mp3"], meta=("station", st.id))
         if src.get("type") != "plex_album":
             return await asyncio.to_thread(self.catalog.playable, src)
         if not self.plex:
@@ -172,6 +191,7 @@ PUBLIC_TRACK = ("id", "title", "artist", "album", "duration", "path", "art", "pl
 
 
 ctx = Ctx()
+stations = {"plex": Station(ctx)}
 discovery = None
 routes = web.RouteTableDef()
 
@@ -227,7 +247,8 @@ async def api_catalog(_):
     nets, favs = await asyncio.gather(asyncio.to_thread(c.networks), asyncio.to_thread(c.favorites))
     cur = c.directory.data()
     return web.json_response({"networks": nets, "favorites": favs,
-                              "builtin": [{"id": b["id"], "name": b["name"]} for b in BUILTIN],
+                              "builtin": [{"id": b["id"], "name": b["name"]} for b in BUILTIN] +
+                                         ([{"id": "plexradio", "name": stations["plex"].name}] if ctx.plex else []),
                               "saved": [{k: s[k] for k in ("id", "name", "kind", "url")} for s in c.saved()],
                               "curated": {"source": cur.get("source"), "updated": cur.get("updated", 0),
                                           "genres": cur.get("genres", [])},
@@ -263,7 +284,7 @@ async def api_state(_):
 
     async def track(sp, info):
         if sp.status == "playing" and sp.playable and sp.playable.kind != "queue":
-            info["track"] = await asyncio.to_thread(ctx.catalog.now_playing, sp.playable)
+            info["track"] = await asyncio.to_thread(ctx.now_playing, sp.playable)
     await asyncio.gather(*(track(s, i) for s, i in zip(sps, infos)))
     return web.json_response({"speakers": infos})
 
@@ -356,6 +377,8 @@ async def api_browser_play(req):
     def direct():
         if p.kind != "radio":
             return []                       # YouTube & co.: only via the NAS
+        if p.urls[0].startswith(LOCAL):     # our Plex radio: same origin as the page
+            return [{"url": p.urls[0][len(LOCAL):], "type": "audio/mpeg"}]
         if p.meta and p.meta[0] == "aa":    # .pls entries are already the streams
             return [{"url": u, "type": "audio/aac"} for u in p.urls]
         out = []
@@ -384,8 +407,46 @@ async def api_browser_proxy(req):
 @routes.get("/api/browser/{key}/track")
 async def api_browser_track(req):
     p = ctx.browser.get(req.match_info["key"])
-    track = await asyncio.to_thread(ctx.catalog.now_playing, p) if p else None
+    track = await asyncio.to_thread(ctx.now_playing, p) if p else None
     return web.json_response({"track": track})
+
+
+@routes.get("/radio/{sid}.mp3")
+async def radio_stream(req):
+    """Plex radio: a plain internet-radio MP3 stream. Paste the URL into VLC, a phone radio app,
+    a car, or play it in Home Radio. ICY titles for clients that ask (Icy-MetaData: 1)."""
+    st = stations.get(req.match_info["sid"])
+    if not st or not ctx.plex:
+        raise web.HTTPNotFound(text="no such station (is Plex configured?)")
+    icy = req.headers.get("Icy-MetaData") == "1"
+    hdr = {"Content-Type": "audio/mpeg", "Cache-Control": "no-cache, no-store", "icy-name": st.name,
+           "icy-br": str(BITRATE), "icy-pub": "0", "Access-Control-Allow-Origin": "*"}
+    if icy:
+        hdr["icy-metaint"] = str(METAINT)
+    resp = web.StreamResponse(headers=hdr)
+    await resp.prepare(req)
+    if req.method == "HEAD":
+        return resp
+    q = st.subscribe()
+    sent_title, left = None, METAINT
+    try:
+        while (chunk := await q.get()) is not None:
+            if not icy:
+                await resp.write(chunk)
+                continue
+            while chunk:                       # audio bytes, with a metadata block every METAINT
+                part, chunk = chunk[:left], chunk[left:]
+                await resp.write(part)
+                left -= len(part)
+                if left == 0:
+                    title = st.title or st.name
+                    await resp.write(icy_block(title) if title != sent_title else b"\0")
+                    sent_title, left = title, METAINT
+    except ConnectionError:
+        pass
+    finally:
+        st.unsubscribe(q)
+    return resp
 
 
 @routes.get("/stream/{token}")
@@ -753,6 +814,11 @@ def main():
     app.add_routes(routes)
     if ctx.plex:
         app.cleanup_ctx.append(reporter.run)
+
+    async def stop_stations(_):
+        for st in stations.values():
+            await st.close()
+    app.on_shutdown.append(stop_stations)
     web.run_app(app, port=PORT, access_log=None, print=lambda *_: log.info("listening on :%s", PORT))
 
 

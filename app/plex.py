@@ -87,6 +87,23 @@ class Plex:
         return {"id": rid, "title": meta.get("title", ""), "artist": meta.get("parentTitle", ""),
                 "year": meta.get("year"), "thumb": bool(meta.get("thumb")), "tracks": tracks}
 
+    async def random_tracks(self, n=100):
+        """n random tracks from the whole music library (Plex shuffles server-side)."""
+        sec = await self.music_section()
+        raw = (await self.get(f"/library/sections/{sec}/all?type=10&sort=random"
+                              f"&X-Plex-Container-Start=0&X-Plex-Container-Size={int(n)}")).get("Metadata", [])
+        out = []
+        for t in raw:
+            media = (t.get("Media") or [{}])[0]
+            part = (media.get("Part") or [{}])[0]
+            if part.get("key"):
+                out.append({"id": t["ratingKey"], "title": t.get("title", ""),
+                            "artist": t.get("originalTitle") or t.get("grandparentTitle", ""),
+                            "album": t.get("parentTitle", ""), "album_id": t.get("parentRatingKey"),
+                            "duration": (t.get("duration") or 0) / 1000, "part": part["key"],
+                            "thumb": bool(t.get("parentThumb") or t.get("thumb"))})
+        return out
+
     async def track(self, tid):
         tid = str(int(tid))
         tr = self._tracks.get(tid)
