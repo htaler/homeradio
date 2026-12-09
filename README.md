@@ -168,7 +168,7 @@ One Python process ([aiohttp](https://docs.aiohttp.org/)), no workers or queues:
 
 [libraop/cliraop](https://github.com/philippe44/libraop) by philippe44 (MIT) · [pychromecast](https://github.com/home-assistant-libs/pychromecast) · [python-zeroconf](https://github.com/python-zeroconf/python-zeroconf) · [yt-dlp](https://github.com/yt-dlp/yt-dlp) · [FFmpeg](https://ffmpeg.org/) · [aiohttp](https://github.com/aio-libs/aiohttp) · curated stations from [recommended-radio-streams](https://github.com/deroverda/recommended-radio-streams) by deroverda (CC0)
 
-Not affiliated with AudioAddict, Plex, Radio Paradise or any station. You need your own premium subscription for the AudioAddict networks.
+Not affiliated with AudioAddict, Plex, Radio Paradise or any station. You need your own premium subscription for the AudioAddict networks. Plex works with a free Plex account; no Plex Pass needed.
 
 ## License
 
