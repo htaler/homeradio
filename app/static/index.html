@@ -238,13 +238,15 @@ dialog::backdrop { background: rgba(0,0,0,.45); }
 
     <div class="set-card" id="radio-card" hidden>
       <h3>Plex radio</h3>
-      <div class="lede">Your whole library on shuffle, as an internet radio station.</div>
+      <div class="lede">Your library as an internet radio station: well-known songs, your favourites and discoveries, with songs that sound alike played together.</div>
+      <label for="radio-name">Station name</label>
+      <input type="text" id="radio-name" style="width:100%" maxlength="60" autocomplete="off">
       <label for="radio-url">Stream link</label>
       <div class="row">
         <input type="text" id="radio-url" class="grow" readonly>
         <button id="radio-copy">Copy</button>
       </div>
-      <div class="hint">Paste it into VLC, a phone radio app or anything that plays internet radio, on your home network. Home Radio lists it under Built-in. It runs only while someone listens; everyone hears the same song.</div>
+      <div class="hint">Paste the link into VLC, a phone radio app or anything that plays internet radio, on your home network. Home Radio lists the station under Built-in. It runs only while someone listens; everyone hears the same song. Christmas songs play only in December.</div>
     </div>
 
     <div class="set-card">
@@ -948,6 +950,7 @@ function renderSettings() {
   $("aa-remove").hidden = !st.listen_key.set;
   $("plex-remove").hidden = !st.plex.token_set;
   $("radio-card").hidden = !st.plex.token_set;
+  $("radio-name").value = st.radio_name; $("radio-name").placeholder = st.radio_default;
   $("radio-url").value = `${location.origin}/radio/plex.mp3`;
 }
 $("radio-copy").addEventListener("click", async () => {
@@ -975,7 +978,8 @@ async function saveSettings(body) {
 $("set-save").addEventListener("click", () => {
   $("aa-res").textContent = $("plex-res").textContent = "";
   saveSettings({ listen_key: $("aa-key").value, plex_url: $("plex-url").value, plex_token: $("plex-token").value,
-                 airplay_max_volume: $("air-vol").value === "" ? null : +$("air-vol").value });
+                 airplay_max_volume: $("air-vol").value === "" ? null : +$("air-vol").value,
+                 radio_name: $("radio-name").value.trim() || null });
 });
 $("aa-remove").addEventListener("click", () => saveSettings({ listen_key: null }));
 $("plex-remove").addEventListener("click", () => saveSettings({ plex_remove: true }));

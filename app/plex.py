@@ -101,6 +101,20 @@ class Plex:
                               f"&maxDistance={max_distance}")).get("Metadata", [])
         return [t for t in map(_station_track, raw) if t]
 
+    async def genre_ids(self, pattern):
+        """-> (album ratingKeys, track ratingKeys) tagged with a genre whose name matches pattern
+        (a regex, e.g. "holiday|christmas"). Album genres matter: their tracks often have none."""
+        import re
+        sec = await self.music_section()
+        albums, tracks = set(), set()
+        for gen in (await self.get(f"/library/sections/{sec}/genre")).get("Directory", []):
+            if not re.search(pattern, gen.get("title", ""), re.I):
+                continue
+            for typ, out in ((9, albums), (10, tracks)):
+                raw = (await self.get(f"/library/sections/{sec}/all?type={typ}&genre={gen['key']}")).get("Metadata", [])
+                out.update(x["ratingKey"] for x in raw)
+        return albums, tracks
+
     async def loudness(self, tid):
         """-> (gain dB, peak) from Plex's loudness analysis, or None."""
         meta = (await self.get(f"/library/metadata/{int(tid)}")).get("Metadata", [{}])[0]

@@ -8,6 +8,7 @@ The station only runs while somebody listens; it stops shortly after the last li
 """
 import asyncio
 import collections
+import datetime
 import logging
 import random
 import re
@@ -40,13 +41,25 @@ CLOSEST = 6                              # ...of which one of the closest few th
 PREAMP = 5.0                             # dB on top of Plex's loudness gain (which aims at about -18 LUFS)
 MAX_BOOST = 6.0                          # never raise a quiet track more than this (dB)
 JINGLE_EXT = {".mp3", ".m4a", ".aac", ".ogg", ".opus", ".flac", ".wav"}
+# Christmas songs (title or album), played in December only. Plex has no such tag, so: words.
+XMAS = re.compile("|".join([
+    r"christmas", r"x-?mas\b", r"\bsanta (claus|baby)", r"\bsanta'?s\b", r"jingle bell", r"sleigh", r"rudolph",
+    r"mistletoe", r"silent night", r"holy night", r"\bno[eë]l\b(?! gallagher)", r"nativity", r"let it snow",
+    r"winter wonderland", r"deck the hall", r"frosty the", r"little drummer boy", r"feliz navidad",
+    r"joy to the world", r"hark the herald", r"away in a manger", r"come all ye faithful", r"reindeer",
+    r"\byule", r"weihnacht", r"stille nacht", r"tannenbaum",
+    r"kol[eę]d", r"bo[zż]e narodzeni", r"bo[zż]ego narodzenia", r"cicha noc", r"w[sś]r[oó]d nocnej ciszy",
+    r"b[oó]g si[eę] rodzi", r"lulaj[zż]e", r"pada [sś]nieg", r"gwiazdk", r"miko[lł]aj", r"wigili",
+    r"pastora[lł]k", r"w betlejem", r"przybie[zż]eli", r"anio[lł] pasterzom", r"jezus malusie",
+    r"gore gwiazda", r"[sś]wi[eę]ta,? [sś]wi[eę]ta"]), re.I)
+HOLIDAY_GENRES = r"holiday|christmas|xmas"   # Plex genres (album or track) treated as Christmas
 FRESH_DAYS = 7                           # a track played in Plex within this many days is held back
 MIN_SECONDS = 60                         # skips intros, trailers, skits
 
 
 class Station:
-    def __init__(self, ctx, sid="plex", name="Plex · Library shuffle", jingles=None):
-        self.ctx, self.id, self.name = ctx, sid, name
+    def __init__(self, ctx, sid="plex", jingles=None):
+        self.ctx, self.id = ctx, sid
         self.jingles = Path(jingles) if jingles else None   # folder of short audio clips; optional
         self._last_jingle = None
         self._clock, self._written = 0.0, 0
@@ -61,8 +74,13 @@ class Station:
         self._recent_songs = collections.deque(maxlen=NO_REPEAT)   # same song on another album
         self._recent_artists = collections.deque(maxlen=ARTIST_GAP)
         self._pools = {name: [] for name in POOLS}
+        self._holiday = (0.0, set(), set())   # (fetched at, album ids, track ids) with a Holiday genre
         self._flow_left = 0                    # tracks left in the current sonic run
         self._last_id = None                   # the last track picked (the flow continues from it)
+
+    @property
+    def name(self):
+        return self.ctx.radio_name              # Settings page, config.json "radio_name"
 
     # ---------- listeners ----------
     def subscribe(self):
@@ -94,6 +112,11 @@ class Station:
         plex = self.ctx.plex
         if plex is None:
             raise RuntimeError("Plex is not configured")
+        if datetime.date.today().month != 12 and time.time() - self._holiday[0] > 6 * 3600:
+            try:
+                self._holiday = (time.time(), *await plex.genre_ids(HOLIDAY_GENRES))
+            except Exception:
+                self._holiday = (time.time(), *self._holiday[1:])
         t = await self._flow_track(plex) if self._flow_left > 0 and self._last_id else None
         if t:
             self._flow_left -= 1
@@ -154,6 +177,10 @@ class Station:
             return False
         if t["last_played"] and time.time() - t["last_played"] < FRESH_DAYS * 86400:
             return False
+        if datetime.date.today().month != 12 and (
+                XMAS.search(f"{t['title']} | {t['album']}") or t["id"] in self._holiday[2]
+                or t["album_id"] in self._holiday[1]):
+            return False                                     # Christmas songs in December only
         return not (pool == "discovery" and t["popularity"] >= HIT)
 
     # ---------- the pipeline ----------

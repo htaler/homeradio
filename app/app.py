@@ -24,6 +24,7 @@ PORT = int(os.environ.get("PORT", "8780"))
 log = logging.getLogger("radio")
 CONFIG = DATA / "config.json"
 DEFAULT_PLEX = "http://127.0.0.1:32400"
+DEFAULT_RADIO = "Plex Radio"
 LOCAL = f"http://127.0.0.1:{PORT}"      # our own URLs; speakers get the LAN address instead (lan_url)
 
 
@@ -75,6 +76,7 @@ class Ctx:
         # Without an AudioAddict premium key the AudioAddict networks are hidden; everything else works.
         self.catalog.key = cfg.get("listen_key", "")
         self.hw_volume = int(cfg.get("airplay_max_volume", 80))   # cliraop -v, 0-100 -> -30..0 dB
+        self.radio_name = (cfg.get("radio_name") or "").strip() or DEFAULT_RADIO
         plex = cfg.get("plex") or {}
         old = self.plex
         self.plex = Plex(plex.get("url") or DEFAULT_PLEX, plex["token"]) if plex.get("token") else None
@@ -528,6 +530,7 @@ async def api_settings(_):
         "plex": {"url": plex.get("url") or DEFAULT_PLEX, "token_set": bool(token),
                  "hint": _hint(token) if token else ""},
         "airplay_max_volume": int(cfg.get("airplay_max_volume", 80)),
+        "radio_name": cfg.get("radio_name") or "", "radio_default": DEFAULT_RADIO,
         "writable": writable})
 
 
@@ -562,6 +565,14 @@ async def api_settings_save(req):
                 plex["token"] = body["plex_token"].strip()
             if plex:
                 cfg["plex"] = plex
+        if "radio_name" in body:                     # "" or null: back to the default name
+            name = (body["radio_name"] or "").strip()
+            if len(name) > 60:
+                raise ValueError("The radio name is too long (60 characters at most)")
+            if name:
+                cfg["radio_name"] = name
+            else:
+                cfg.pop("radio_name", None)
         if body.get("airplay_max_volume") is not None:
             v = int(body["airplay_max_volume"])
             if not 0 <= v <= 100:

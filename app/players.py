@@ -156,48 +156,16 @@ class CastSpeaker(Speaker):
                 self.status, self.error = "error", str(e)
 
     def _play_station(self, cc, p, gen):
-        """The Plex radio as a LIVE stream whose title and cover follow the song: the stream is
-        never reloaded, only the queue item's metadata is replaced (QUEUE_UPDATE) on each change."""
+        """The Plex radio: one LIVE stream. Cast screens (Smart Clock, TV) don't take title updates
+        mid-stream (tested) and reconnecting at each song leaves a gap, so they show the station
+        name and logo; the page, the phone lock screen and radio apps follow every song."""
         base = self.ctx.base_url(cc.cast_info.host)
-        url = self.ctx.lan_url(p.urls[0], cc.cast_info.host)
-        t = self.ctx.station_track(p)
-        st = self._cast(cc, url, "audio/mpeg", None, metadata=self._station_meta(p, t, base))
+        meta = {"metadataType": 3, "title": p.name, "artist": "Home Radio",
+                "images": [{"url": f"{base}/icons/icon-512.png"}]}
+        st = self._cast(cc, self.ctx.lan_url(p.urls[0], cc.cast_info.host), "audio/mpeg", None, metadata=meta)
         if st != "PLAYING":
             raise RuntimeError(f"speaker state {st}")
         self._ok(gen)
-        shown = t and t["id"]
-        while gen == self._gen and self.playable is p and self.status in ("playing", "connecting", "retrying"):
-            time.sleep(2)
-            t = self.ctx.station_track(p)
-            if (t and t["id"]) == shown:
-                continue
-            shown = t and t["id"]
-            try:
-                self._retitle(cc.media_controller, url, self._station_meta(p, t, base))
-            except Exception as e:
-                log.info("%s: title update failed: %s", self.name, e)
-
-    def _station_meta(self, p, t, base):
-        if not t:                                    # a jingle, or the first song not picked yet
-            return {"metadataType": 3, "title": p.name, "artist": "Home Radio"}
-        m = {"metadataType": 3, "title": t["title"], "artist": t["artist"], "albumName": t["album"]}
-        if t.get("thumb") and t.get("album_id"):
-            m["images"] = [{"url": f"{base}/plex/thumb/{t['album_id']}?s=512"}]
-        return m
-
-    @staticmethod
-    def _retitle(mc, url, metadata):
-        """Replace the current item's metadata without touching playback."""
-        got, ev = {}, threading.Event()
-        mc.update_status(callback_function=lambda ok, data: (got.update(data or {}), ev.set()))
-        ev.wait(5)
-        status = (got.get("status") or [{}])[0]
-        item = status.get("currentItemId")
-        if item is None:
-            return
-        media = dict(status.get("media") or {"contentId": url, "contentType": "audio/mpeg", "streamType": "LIVE"})
-        media["metadata"] = metadata
-        mc._send_command({"type": "QUEUE_UPDATE", "items": [{"itemId": item, "media": media}]}, None)
 
     def _play_queue(self, cc, p, gen):
         """Album: first track via LOAD, the rest via QUEUE_INSERT. The speaker then walks
