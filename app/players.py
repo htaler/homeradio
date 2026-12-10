@@ -161,21 +161,36 @@ class CastSpeaker(Speaker):
         base = self.ctx.base_url(cc.cast_info.host)
         url = self.ctx.lan_url(p.urls[0], cc.cast_info.host)
         t = self.ctx.station_track(p)
-        st = self._cast(cc, url, "audio/mpeg", None, metadata=self._station_meta(p, t, base))
+        screen = self._has_screen()
+        st = self._cast(cc, f"{url}?from=now" if screen else url, "audio/mpeg", None,
+                        metadata=self._station_meta(p, t, base))
         if st != "PLAYING":
             raise RuntimeError(f"speaker state {st}")
         self._ok(gen)
         shown = t and t["id"]
         while gen == self._gen and self.playable is p and self.status in ("playing", "connecting", "retrying"):
-            time.sleep(2)
+            time.sleep(1)
             t = self.ctx.station_track(p)
             if (t and t["id"]) == shown:
                 continue
             shown = t and t["id"]
+            meta = self._station_meta(p, t, base)
             try:
-                self._retitle(cc.media_controller, url, self._station_meta(p, t, base))
+                if screen and t:
+                    # Screens ignore QUEUE_UPDATE (tested on the Smart Clock): reconnect with the
+                    # new title; the server starts this connection at the song's first second.
+                    self._cast(cc, f"{url}?from=song&t={t['id']}", "audio/mpeg", None, metadata=meta)
+                else:
+                    self._retitle(cc.media_controller, url, meta)
             except Exception as e:
                 log.info("%s: title update failed: %s", self.name, e)
+
+    def _has_screen(self):
+        """Smart displays report cast_type "audio" (the Smart Clock does), so go by model too."""
+        info = self.cast_info
+        model = (getattr(info, "model_name", "") or "").lower()
+        return getattr(info, "cast_type", "") == "cast" or any(
+            k in model for k in ("smart clock", "hub", "smart display", "show"))
 
     def _station_meta(self, p, t, base):
         if not t:                                    # a jingle, or the first song not picked yet
