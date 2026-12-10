@@ -63,6 +63,7 @@ class Station:
         self.jingles = Path(jingles) if jingles else None   # folder of short audio clips; optional
         self._last_jingle = None
         self._clock, self._written = 0.0, 0
+        self._warned = 0.0
         self.listeners = set()           # asyncio.Queue per connected client
         self.burst = collections.deque() # recent MP3 chunks for new listeners
         self._burst_len = 0
@@ -279,6 +280,9 @@ class Station:
                 ahead = self._written / PCM_BPS - (time.monotonic() - self._clock)
                 if ahead > LEAD:
                     await asyncio.sleep(ahead - LEAD)
+                elif ahead < 1.5 and self._written > PCM_BPS * 10 and time.monotonic() - self._warned > 5:
+                    self._warned = time.monotonic()     # diagnostics: Plex isn't delivering fast enough
+                    log.warning("station %s: running low, %.1fs of audio ready", self.id, ahead)
                 if self._idle():
                     return None
         finally:

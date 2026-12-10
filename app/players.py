@@ -469,9 +469,18 @@ class AirPlaySpeaker(Speaker):
         threading.Thread(target=read_ff, daemon=True).start()
 
         self._written, rem, broken = 0, b"", False   # rem is per input: never carry a partial frame over
+        started, warned = time.time(), 0.0
         try:
             while True:
+                t0 = time.time()
                 data = ff.stdout.read1(16384)
+                waited = time.time() - t0
+                # diagnostics: the speaker wanted audio but the input had none for a while
+                if waited > 0.5 and t0 - started > 10 and t0 - warned > 5:
+                    warned = t0
+                    msg = f"{time.strftime('%H:%M:%S')} input stalled {waited:.1f}s"
+                    self.log.append(msg)
+                    log.warning("%s: %s", self.name, msg)
                 if not data:
                     break
                 data = rem + data
