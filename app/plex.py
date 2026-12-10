@@ -87,22 +87,27 @@ class Plex:
         return {"id": rid, "title": meta.get("title", ""), "artist": meta.get("parentTitle", ""),
                 "year": meta.get("year"), "thumb": bool(meta.get("thumb")), "tracks": tracks}
 
-    async def random_tracks(self, n=100):
-        """n random tracks from the whole music library (Plex shuffles server-side)."""
+    async def random_tracks(self, n=100, filters=""):
+        """n random tracks from the music library (Plex shuffles server-side), optionally filtered
+        (e.g. "&ratingCount>>=100000": Last.fm listeners; "&userRating>>=8": 4+ stars)."""
         sec = await self.music_section()
-        raw = (await self.get(f"/library/sections/{sec}/all?type=10&sort=random"
+        raw = (await self.get(f"/library/sections/{sec}/all?type=10&sort=random{filters}"
                               f"&X-Plex-Container-Start=0&X-Plex-Container-Size={int(n)}")).get("Metadata", [])
-        out = []
-        for t in raw:
-            media = (t.get("Media") or [{}])[0]
-            part = (media.get("Part") or [{}])[0]
-            if part.get("key"):
-                out.append({"id": t["ratingKey"], "title": t.get("title", ""),
-                            "artist": t.get("originalTitle") or t.get("grandparentTitle", ""),
-                            "album": t.get("parentTitle", ""), "album_id": t.get("parentRatingKey"),
-                            "duration": (t.get("duration") or 0) / 1000, "part": part["key"],
-                            "thumb": bool(t.get("parentThumb") or t.get("thumb"))})
-        return out
+        return [t for t in map(_station_track, raw) if t]
+
+    async def nearest(self, tid, n=30, max_distance=0.35):
+        """Sonically similar tracks, closest first (needs Plex Pass + sonic analysis)."""
+        raw = (await self.get(f"/library/metadata/{int(tid)}/nearest?limit={int(n)}"
+                              f"&maxDistance={max_distance}")).get("Metadata", [])
+        return [t for t in map(_station_track, raw) if t]
+
+    async def loudness(self, tid):
+        """-> (gain dB, peak) from Plex's loudness analysis, or None."""
+        meta = (await self.get(f"/library/metadata/{int(tid)}")).get("Metadata", [{}])[0]
+        for st in ((meta.get("Media") or [{}])[0].get("Part") or [{}])[0].get("Stream", []):
+            if "gain" in st:
+                return float(st["gain"]), float(st.get("peak") or 1)
+        return None
 
     async def track(self, tid):
         tid = str(int(tid))
@@ -145,3 +150,18 @@ class Plex:
         inner = f"/library/metadata/{int(rid)}/thumb"
         return (f"{self.url}/photo/:/transcode?width={size}&height={size}&minSize=1&upscale=1"
                 f"&url={inner}&X-Plex-Token={self.token}")
+
+
+def _station_track(t):
+    """Plex track metadata -> the slim dict the Plex radio uses (None if it has no file)."""
+    media = (t.get("Media") or [{}])[0]
+    part = (media.get("Part") or [{}])[0]
+    if not part.get("key"):
+        return None
+    return {"id": t["ratingKey"], "title": t.get("title", ""),
+            "artist": t.get("originalTitle") or t.get("grandparentTitle", ""),
+            "album": t.get("parentTitle", ""), "album_id": t.get("parentRatingKey"),
+            "duration": (t.get("duration") or 0) / 1000, "part": part["key"],
+            "thumb": bool(t.get("parentThumb") or t.get("thumb")),
+            "popularity": t.get("ratingCount") or 0, "rating": t.get("userRating"),
+            "last_played": t.get("lastViewedAt"), "distance": t.get("distance")}

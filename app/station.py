@@ -9,6 +9,8 @@ The station only runs while somebody listens; it stops shortly after the last li
 import asyncio
 import collections
 import logging
+import random
+import re
 import time
 
 log = logging.getLogger("radio.station")
@@ -23,6 +25,22 @@ NO_REPEAT = 500                          # tracks remembered to avoid repeats
 ARTIST_GAP = 5                           # an artist doesn't come back within this many tracks
 METAINT = 16000                          # ICY: metadata block every N audio bytes
 
+# The mix, like Plexamp's Library Radio: Last.fm popularity, your star ratings, and recent plays
+# held back. Each pick first draws a pool, then a random track from it (Plex shuffles server-side).
+HIT = 100_000                            # Last.fm listeners (Plex's ratingCount) that make a "hit"
+POOLS = {                                # name: (share of picks, Plex filter)
+    "hits":      (0.50, f"&ratingCount>>={HIT}"),
+    "loved":     (0.10, "&userRating>>=8"),        # 4-5 stars
+    "discovery": (0.40, ""),                       # the whole library minus hits (see _fits)
+}
+FLOW = (3, 6)                            # sonic runs: this many similar tracks, then a jump elsewhere
+NEIGHBOURS = 60                          # sonic neighbours considered for the next track
+CLOSEST = 6                              # ...of which one of the closest few that fit is played
+PREAMP = 5.0                             # dB on top of Plex's loudness gain (which aims at about -18 LUFS)
+MAX_BOOST = 6.0                          # never raise a quiet track more than this (dB)
+FRESH_DAYS = 7                           # a track played in Plex within this many days is held back
+MIN_SECONDS = 60                         # skips intros, trailers, skits
+
 
 class Station:
     def __init__(self, ctx, sid="plex", name="Plex · Library shuffle"):
@@ -35,8 +53,11 @@ class Station:
         self._task = None
         self._stop_at = None
         self._recent_ids = collections.deque(maxlen=NO_REPEAT)
+        self._recent_songs = collections.deque(maxlen=NO_REPEAT)   # same song on another album
         self._recent_artists = collections.deque(maxlen=ARTIST_GAP)
-        self._pool = []
+        self._pools = {name: [] for name in POOLS}
+        self._flow_left = 0                    # tracks left in the current sonic run
+        self._last_id = None                   # the last track picked (the flow continues from it)
 
     # ---------- listeners ----------
     def subscribe(self):
@@ -68,18 +89,66 @@ class Station:
         plex = self.ctx.plex
         if plex is None:
             raise RuntimeError("Plex is not configured")
-        for _ in range(10):
-            if not self._pool:
-                self._pool = await plex.random_tracks(100)
-                if not self._pool:
-                    raise RuntimeError("the Plex library has no tracks")
-            t = self._pool.pop()
-            if t["id"] in self._recent_ids or t["artist"].lower() in self._recent_artists:
-                continue
-            break
+        t = await self._flow_track(plex) if self._flow_left > 0 and self._last_id else None
+        if t:
+            self._flow_left -= 1
+        else:
+            t = await self._jump_track(plex)
+            self._flow_left = random.randint(*FLOW)
+        self._last_id = t["id"]
         self._recent_ids.append(t["id"])
+        self._recent_songs.append(_song(t))
         self._recent_artists.append(t["artist"].lower())
         return t
+
+    async def _flow_track(self, plex):
+        """A sonic neighbour of the track playing now, keeping the hits / discovery mix."""
+        try:
+            near = await plex.nearest(self._last_id, NEIGHBOURS)
+        except Exception:                           # no sonic analysis (or no Plex Pass): just jump
+            return None
+        fits = [c for c in near if self._fits(c, "flow")]
+        if not fits:
+            return None
+        kind = random.choices(list(POOLS), [v[0] for v in POOLS.values()])[0]
+        want = {"hits": lambda c: c["popularity"] >= HIT, "loved": lambda c: (c["rating"] or 0) >= 8,
+                "discovery": lambda c: c["popularity"] < HIT}[kind]
+        pick = [c for c in fits if want(c)] or fits
+        return random.choice(pick[:CLOSEST])
+
+    async def _jump_track(self, plex):
+        """A fresh start: a track from one of the pools (hits, loved, discovery)."""
+        names, shares = list(POOLS), [POOLS[n][0] for n in POOLS]
+        fallback = None
+        for _ in range(30):
+            name = random.choices(names, shares)[0]
+            pool = self._pools[name]
+            if not pool:
+                pool += await plex.random_tracks(100, POOLS[name][1])
+                if not pool:                       # e.g. nothing rated yet: don't draw it again
+                    shares[names.index(name)] = 0
+                    if not any(shares):
+                        raise RuntimeError("the Plex library has no tracks")
+                    continue
+            t = pool.pop()
+            if self._fits(t, name):
+                break
+            if fallback is None and t["id"] not in self._recent_ids:
+                fallback = t
+        else:
+            t = fallback or t                       # very small library: take what there is
+        return t
+
+    def _fits(self, t, pool):
+        if t["id"] in self._recent_ids or _song(t) in self._recent_songs:
+            return False
+        if t["artist"].lower() in self._recent_artists or t["duration"] < MIN_SECONDS:
+            return False
+        if t["rating"] and t["rating"] <= 4:                 # 1-2 stars: you don't want it
+            return False
+        if t["last_played"] and time.time() - t["last_played"] < FRESH_DAYS * 86400:
+            return False
+        return not (pool == "discovery" and t["popularity"] >= HIT)
 
     # ---------- the pipeline ----------
     async def _run(self):
@@ -106,7 +175,7 @@ class Station:
                     pass
             self.burst.clear()
             self._burst_len = 0
-            self.title, self.track = "", None
+            self.title, self.track, self._last_id, self._flow_left = "", None, None, 0
             log.info("station %s stopped", self.id)
 
     async def _broadcast(self, enc):
@@ -133,11 +202,13 @@ class Station:
             if self._stop_at and time.monotonic() > self._stop_at and not self.listeners:
                 return
             t = await self._next_track()
-            log.info("station %s: next %s - %s (listeners %d)", self.id, t["artist"], t["title"], len(self.listeners))
+            how = f"flow {t['distance']:.2f}" if t.get("distance") is not None else "jump"
+            log.info("station %s: next %s - %s [%s, %s] (listeners %d)", self.id, t["artist"], t["title"],
+                     t["popularity"], how, len(self.listeners))
             dec = await asyncio.create_subprocess_exec(
                 "ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error",
                 "-reconnect", "1", "-reconnect_delay_max", "5",
-                "-i", self.ctx.plex.part_url(t), "-vn", "-f", "s16le", "-ar", str(RATE), "-ac", str(CH), "pipe:1",
+                "-i", self.ctx.plex.part_url(t), "-vn", *await self._level(t), "-f", "s16le", "-ar", str(RATE), "-ac", str(CH), "pipe:1",
                 stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL)
             # listeners hear this track once the encoder's lead has played out
             loop.call_later(max(0.0, written / PCM_BPS - (time.monotonic() - clock)), self._now, t)
@@ -167,6 +238,19 @@ class Station:
             loop.call_later(max(0.0, written / PCM_BPS - (time.monotonic() - clock)),
                             lambda t=t, d=played: asyncio.ensure_future(self._played(t, d)))
 
+    async def _level(self, t):
+        """Even out volume between tracks with Plex's loudness analysis: its gain plus PREAMP,
+        boosts capped, and a limiter so a raised quiet track never clips."""
+        try:
+            lo = await self.ctx.plex.loudness(t["id"])
+        except Exception:
+            lo = None
+        if not lo:
+            return []                               # not analysed: play as is
+        db = min(lo[0] + PREAMP, MAX_BOOST)
+        t["gain"] = round(db, 1)
+        return ["-af", f"volume={db:.2f}dB,alimiter=limit=0.95:level=false"]
+
     def _now(self, t):
         self.track = t
         self.title = f"{t['artist']} - {t['title']}" if t["artist"] else t["title"]
@@ -193,6 +277,12 @@ async def _reap(proc):
         await asyncio.wait_for(proc.communicate(), 5)
     except (Exception, asyncio.TimeoutError):
         pass
+
+
+def _song(t):
+    """Same song on a compilation or a reissue: compare artist + title, minus "(Remastered)" etc."""
+    title = re.sub(r"\s*[(\[].*?[)\]]", "", t["title"]).strip().lower()
+    return t["artist"].lower(), title
 
 
 def icy_block(title):
