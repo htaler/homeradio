@@ -104,7 +104,7 @@ class Station:
         self._last_id = t["id"]
         self._recent_ids.append(t["id"])
         self._recent_songs.append(_song(t))
-        self._recent_artists.append(t["artist"].lower())
+        self._recent_artists.append(_artist(t))
         return t
 
     async def _flow_track(self, plex):
@@ -148,7 +148,7 @@ class Station:
     def _fits(self, t, pool):
         if t["id"] in self._recent_ids or _song(t) in self._recent_songs:
             return False
-        if t["artist"].lower() in self._recent_artists or t["duration"] < MIN_SECONDS:
+        if _artist(t) in self._recent_artists or t["duration"] < MIN_SECONDS:
             return False
         if t["rating"] and t["rating"] <= 4:                 # 1-2 stars: you don't want it
             return False
@@ -317,10 +317,16 @@ async def _reap(proc):
         pass
 
 
+def _artist(t):
+    """Artist as a comparison key: Plex may hold "The Prodigy" and "Prodigy" as two artists."""
+    name = re.sub(r"^the\s+", "", t["artist"].lower().strip())
+    return re.sub(r"[^\w]+", "", name)
+
+
 def _song(t):
     """Same song on a compilation or a reissue: compare artist + title, minus "(Remastered)" etc."""
     title = re.sub(r"\s*[(\[].*?[)\]]", "", t["title"]).strip().lower()
-    return t["artist"].lower(), title
+    return _artist(t), title
 
 
 def icy_block(title):
