@@ -442,7 +442,7 @@ async def radio_stream(req):
     await resp.prepare(req)
     if req.method == "HEAD":
         return resp
-    q = st.subscribe(start_at=req.query.get("from"))
+    q = st.subscribe()
     sent_title, left = None, METAINT
     try:
         while (chunk := await q.get()) is not None:

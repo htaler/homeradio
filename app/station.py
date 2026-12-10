@@ -20,9 +20,7 @@ RATE, CH = 44100, 2
 PCM_BPS = RATE * CH * 2                  # bytes of PCM per second
 BITRATE = 192                            # kbit/s MP3
 LEAD = 4.0                               # seconds the encoder runs ahead of the clock (a new listener's burst)
-MP3_BPS = BITRATE * 1000 // 8            # MP3 bytes per second (constant bitrate: byte = time)
-BURST = MP3_BPS * 8                      # MP3 bytes a new listener gets at once (~8 s): quick start
-HISTORY = MP3_BPS * 20                   # MP3 kept for listeners who rejoin at the start of the song
+BURST = BITRATE * 1000 // 8 * 8          # MP3 bytes a new listener gets at once (~8 s): quick start
 IDLE_STOP = 20                           # seconds without listeners before the station stops
 NO_REPEAT = 500                          # tracks remembered to avoid repeats
 ARTIST_GAP = 5                           # an artist doesn't come back within this many tracks
@@ -53,8 +51,8 @@ class Station:
         self._last_jingle = None
         self._clock, self._written = 0.0, 0
         self.listeners = set()           # asyncio.Queue per connected client
-        self.history = collections.deque()   # (stream position, MP3 chunk): the last HISTORY bytes
-        self._mp3_pos = 0                       # MP3 bytes produced since the station started
+        self.burst = collections.deque() # recent MP3 chunks for new listeners
+        self._burst_len = 0
         self.title = ""                  # "Artist - Title" as listeners hear it now
         self.track = None
         self._task = None
@@ -67,42 +65,15 @@ class Station:
         self._last_id = None                   # the last track picked (the flow continues from it)
 
     # ---------- listeners ----------
-    def subscribe(self, start_at=None):
-        """A new listener. Normally it gets the last few seconds at once (quick start). With from_song
-        start_at="song" it starts at the beginning of the song heard now: a Cast screen reconnects
-        on every song change (to show the new title) and must not repeat or skip audio. "now" starts
-        where the clock is: no head start, so the speaker is barely behind (its first reconnect
-        then cuts only a moment of the previous song)."""
+    def subscribe(self):
         q = asyncio.Queue(maxsize=1024)  # ~1-2 min of small pipe reads; a client that far behind is dropped
-        start = self._mp3_pos - BURST
-        if start_at == "song" and self.track and "at" in self.track:
-            start = int(self.track["at"] * MP3_BPS)
-        elif start_at == "now" and self._task and not self._task.done():
-            start = int((time.monotonic() - self._clock) * MP3_BPS)
-        head = self._history_from(start)
-        if head:
-            q.put_nowait(head)
+        if self.burst:
+            q.put_nowait(b"".join(self.burst))
         self.listeners.add(q)
         self._stop_at = None
         if self._task is None or self._task.done():
             self._task = asyncio.create_task(self._run())
         return q
-
-    def _history_from(self, pos):
-        """Stream bytes from absolute position pos (as far back as kept), from an MP3 frame start."""
-        out, first = [], None
-        for at, chunk in self.history:
-            if at + len(chunk) <= pos:
-                continue
-            if first is None:
-                first = max(pos - at, 0)
-                chunk = chunk[first:]
-            out.append(chunk)
-        data = b"".join(out)
-        for i in range(min(len(data) - 1, 4096)):          # resync: MP3 frame header 0xFFE.
-            if data[i] == 0xFF and data[i + 1] & 0xE0 == 0xE0:
-                return data[i:]
-        return data
 
     def unsubscribe(self, q):
         self.listeners.discard(q)
@@ -208,17 +179,17 @@ class Station:
                     q.put_nowait(None)
                 except asyncio.QueueFull:
                     pass
-            self.history.clear()
-            self._mp3_pos = 0
+            self.burst.clear()
+            self._burst_len = 0
             self.title, self.track, self._last_id, self._flow_left = "", None, None, 0
             log.info("station %s stopped", self.id)
 
     async def _broadcast(self, enc):
         while chunk := await enc.stdout.read(8192):
-            self.history.append((self._mp3_pos, chunk))
-            self._mp3_pos += len(chunk)
-            while self.history and self.history[0][0] + len(self.history[0][1]) < self._mp3_pos - HISTORY:
-                self.history.popleft()
+            self.burst.append(chunk)
+            self._burst_len += len(chunk)
+            while self._burst_len - len(self.burst[0]) > BURST:
+                self._burst_len -= len(self.burst.popleft())
             for q in list(self.listeners):
                 try:
                     q.put_nowait(chunk)
@@ -239,7 +210,6 @@ class Station:
                      t["popularity"], how, len(self.listeners))
             if t.get("jump") and await self._jingle(enc) is None:
                 return
-            t["at"] = self._written / PCM_BPS        # where the song starts in the stream (seconds)
             self._at_ear(self._now, t)               # listeners hear it once the encoder's lead has played out
             played = await self._pipe(enc, ["-reconnect", "1", "-reconnect_delay_max", "5",
                                             "-i", self.ctx.plex.part_url(t), *await self._level(t)])
@@ -300,8 +270,7 @@ class Station:
         f = random.choice(files)
         self._last_jingle = f.name
         self._at_ear(self._on_air, f.stem)
-        # 2 s of silence after it: a radio-like pause, and where a Cast screen's reconnect lands
-        return await self._pipe(enc, ["-i", str(f), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11,apad=pad_dur=2"])
+        return await self._pipe(enc, ["-i", str(f), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11"])
 
     def _on_air(self, jingle):
         self.track, self.title = None, self.name
