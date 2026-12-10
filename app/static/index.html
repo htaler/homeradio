@@ -350,7 +350,7 @@ async function playLocal(source, isRetry = false) {
   const gen = ++local.gen;
   local.source = source; local.q = null;
   if (!isRetry) local.retries = 0;
-  setLocal({ status: "connecting", error: null, track: null, route: null, art: null, controls: false, queue: null });
+  setLocal({ status: "connecting", error: null, track: null, route: null, art: null, detail: null, controls: false, queue: null });
   let info;
   try { info = await api("/api/browser/play", { method: "POST", body: { source } }); }
   catch (e) { return gen === local.gen && setLocal({ status: "error", error: e.message }); }
@@ -379,7 +379,7 @@ async function playQueueAt(i, gen = ++local.gen) {
   if (i >= local.q.length) return stopLocal();
   local.qi = i;
   const t = local.q[i];
-  setLocal({ status: "connecting", track: t.artist ? `${t.artist} - ${t.title}` : t.title, art: t.art,
+  setLocal({ status: "connecting", track: t.artist ? `${t.artist} - ${t.title}` : t.title, art: t.art, detail: null,
     controls: true, queue: { index: i + 1, length: local.q.length }, route: null });
   if (await tryUrl(t.path, gen, 20000)) {
     // YouTube tracks are always fetched and converted by the server, like the single-video fallback
@@ -413,7 +413,7 @@ function started(route) { local.retries = 0; setLocal({ status: "playing", error
 function stopLocal() {
   local.gen++; local.source = null; local.q = null;
   audio.pause(); audio.removeAttribute("src"); audio.load();
-  setLocal({ status: "idle", title: null, track: null, error: null, route: null, art: null, controls: false, queue: null });
+  setLocal({ status: "idle", title: null, track: null, error: null, route: null, art: null, detail: null, controls: false, queue: null });
 }
 
 async function localTrack() {
@@ -421,7 +421,7 @@ async function localTrack() {
   const gen = local.gen;   // the lookup can take seconds (ICY): drop the answer if playback changed meanwhile
   try {
     const r = await api(`/api/browser/${local.key}/track`);
-    if (gen === local.gen && !local.q) setLocal({ track: r.track });
+    if (gen === local.gen && !local.q) setLocal({ track: r.track, art: r.art || null, detail: r.detail || null });
   } catch {}
 }
 
@@ -451,7 +451,8 @@ function updateMediaSession() {
   navigator.mediaSession.metadata = local.q
     ? new MediaMetadata({ title: local.q[local.qi]?.title || "", artist: local.q[local.qi]?.artist || "",
         album: local.q[local.qi]?.album || "", artwork: art })
-    : new MediaMetadata({ title: LOCAL.track || LOCAL.title || "Home Radio", artist: LOCAL.track ? LOCAL.title : "Home Radio" });
+    : new MediaMetadata({ title: LOCAL.track || LOCAL.title || "Home Radio", artist: LOCAL.track ? LOCAL.title : "Home Radio",
+        album: LOCAL.detail || "", artwork: art });
 }
 if ("mediaSession" in navigator) {
   const ms = navigator.mediaSession;
@@ -497,7 +498,7 @@ function nowHtml(s) {
     const list = listOf(s), open = list ? ` data-open="${esc(list)}" title="Show tracks"` : "";
     return `<div class="sp-now">${s.art ? `<img class="art${list ? " link" : ""}" src="${esc(s.art)}?s=96" alt=""${open}>` : ""}<div>
         ${list ? `<span class="link"${open}>${esc(s.title || "")}</span>` : esc(s.title || "")}${s.status !== "playing" ? ` <span class="t">· ${STATUS[s.status]}</span>` : ""}${s.route ? ` <span class="t">· ${s.route}</span>` : ""}${pinNowHtml(s)}
-        ${s.track ? `<div class="t">🎵 ${esc(s.track)}${q}</div>` : ""}
+        ${s.track ? `<div class="t">🎵 ${esc(s.track)}${q}</div>` : ""}${s.detail ? `<div class="t">💿 ${esc(s.detail)}</div>` : ""}
         ${s.status === "retrying" && s.error ? `<div class="e">${esc(s.error)}</div>` : ""}</div></div>`;
   }
   return `<div class="sp-now"><div><span class="t">${STATUS[s.status] || s.status}${s.status === "other" && s.error ? ": " + esc(s.error) : ""}</span>

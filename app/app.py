@@ -126,6 +126,15 @@ class Ctx:
         st = stations.get(p.meta[1]) if p and p.meta and p.meta[0] == "station" else None
         return st.track if st else None
 
+    def station_now(self, p):
+        """Plex radio extras for the page: cover and "Album · Year" of the song heard now."""
+        t = self.station_track(p)
+        if not t:
+            return {}
+        detail = " · ".join(str(x) for x in (t.get("album"), t.get("year")) if x)
+        return {"art": f"/plex/thumb/{t['album_id']}" if t.get("thumb") and t.get("album_id") else None,
+                "detail": detail or None}
+
     def now_playing(self, p):
         if p and p.meta and p.meta[0] == "station":
             st = stations.get(p.meta[1])
@@ -290,6 +299,7 @@ async def api_state(_):
     async def track(sp, info):
         if sp.status == "playing" and sp.playable and sp.playable.kind != "queue":
             info["track"] = await asyncio.to_thread(ctx.now_playing, sp.playable)
+            info.update(ctx.station_now(sp.playable))
     await asyncio.gather(*(track(s, i) for s, i in zip(sps, infos)))
     return web.json_response({"speakers": infos})
 
@@ -413,7 +423,7 @@ async def api_browser_proxy(req):
 async def api_browser_track(req):
     p = ctx.browser.get(req.match_info["key"])
     track = await asyncio.to_thread(ctx.now_playing, p) if p else None
-    return web.json_response({"track": track})
+    return web.json_response({"track": track, **(ctx.station_now(p) if p else {})})
 
 
 @routes.get("/radio/{sid}.mp3")

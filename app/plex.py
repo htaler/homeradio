@@ -164,4 +164,5 @@ def _station_track(t):
             "duration": (t.get("duration") or 0) / 1000, "part": part["key"],
             "thumb": bool(t.get("parentThumb") or t.get("thumb")),
             "popularity": t.get("ratingCount") or 0, "rating": t.get("userRating"),
-            "last_played": t.get("lastViewedAt"), "distance": t.get("distance")}
+            "last_played": t.get("lastViewedAt"), "distance": t.get("distance"),
+            "year": t.get("parentYear") or t.get("year")}
