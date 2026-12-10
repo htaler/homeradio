@@ -31,9 +31,9 @@ METAINT = 16000                          # ICY: metadata block every N audio byt
 # held back. Each pick first draws a pool, then a random track from it (Plex shuffles server-side).
 HIT = 100_000                            # Last.fm listeners (Plex's ratingCount) that make a "hit"
 POOLS = {                                # name: (share of picks, Plex filter)
-    "hits":      (0.50, f"&ratingCount>>={HIT}"),
+    "hits":      (0.35, f"&ratingCount>>={HIT}"),
     "loved":     (0.10, "&userRating>>=8"),        # 4-5 stars
-    "discovery": (0.40, ""),                       # the whole library minus hits (see _fits)
+    "discovery": (0.55, ""),                       # the whole library minus hits (see _fits)
 }
 FLOW = (3, 6)                            # sonic runs: this many similar tracks, then a jump elsewhere
 NEIGHBOURS = 60                          # sonic neighbours considered for the next track
