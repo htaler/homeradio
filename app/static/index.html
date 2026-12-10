@@ -63,7 +63,7 @@ button:disabled { opacity: .5; cursor: default; }
 .target-label b { color: var(--ink); }
 .row { display: flex; gap: 8px; flex-wrap: wrap; }
 .row > * { min-width: 0; }
-select, input[type=text], input[type=url], input[type=search], input[type=password], input[type=number] { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line);
+select, textarea, input[type=text], input[type=url], input[type=search], input[type=password], input[type=number] { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line);
   border-radius: 10px; padding: 9px 10px; }
 .grow { flex: 1 1 200px; }
 .stations { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -241,6 +241,9 @@ dialog::backdrop { background: rgba(0,0,0,.45); }
       <div class="lede">Your library as an internet radio station: well-known songs, your favourites and discoveries, with songs that sound alike played together.</div>
       <label for="radio-name">Station name</label>
       <input type="text" id="radio-name" style="width:100%" maxlength="60" autocomplete="off">
+      <label for="radio-exclude">Never play</label>
+      <textarea id="radio-exclude" rows="4" style="width:100%;resize:vertical" spellcheck="false" autocomplete="off"></textarea>
+      <div class="hint">One per line. A song is skipped if its file path contains any line, capitals ignored: a folder, an artist, an album or a word, e.g. <code>Audiobooks</code> or <code>/Soundtracks/</code>.</div>
       <label for="radio-url">Stream link</label>
       <div class="row">
         <input type="text" id="radio-url" class="grow" readonly>
@@ -951,6 +954,7 @@ function renderSettings() {
   $("plex-remove").hidden = !st.plex.token_set;
   $("radio-card").hidden = !st.plex.token_set;
   $("radio-name").value = st.radio_name; $("radio-name").placeholder = st.radio_default;
+  $("radio-exclude").value = (st.radio_exclude || []).join("\n");
   $("radio-url").value = `${location.origin}/radio/plex.mp3`;
 }
 $("radio-copy").addEventListener("click", async () => {
@@ -979,7 +983,8 @@ $("set-save").addEventListener("click", () => {
   $("aa-res").textContent = $("plex-res").textContent = "";
   saveSettings({ listen_key: $("aa-key").value, plex_url: $("plex-url").value, plex_token: $("plex-token").value,
                  airplay_max_volume: $("air-vol").value === "" ? null : +$("air-vol").value,
-                 radio_name: $("radio-name").value.trim() || null });
+                 radio_name: $("radio-name").value.trim() || null,
+                 ...(settings?.plex.token_set && { radio_exclude: $("radio-exclude").value.split("\n") }) });
 });
 $("aa-remove").addEventListener("click", () => saveSettings({ listen_key: null }));
 $("plex-remove").addEventListener("click", () => saveSettings({ plex_remove: true }));

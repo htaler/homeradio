@@ -165,13 +165,22 @@ class Station:
             t = pool.pop()
             if self._fits(t, name):
                 break
-            if fallback is None and t["id"] not in self._recent_ids:
+            if fallback is None and t["id"] not in self._recent_ids and not self._excluded(t):
                 fallback = t
         else:
-            t = fallback or t                       # very small library: take what there is
+            if fallback is None:                    # exclusions never give way
+                raise RuntimeError("no track to play: check Settings > Plex radio > Never play")
+            t = fallback                            # very small library: take what there is
         return t
 
+    def _excluded(self, t):
+        """Settings > Plex radio > Never play: a fragment of the file path, any case."""
+        path = t.get("file", "").lower()
+        return any(x in path for x in self.ctx.radio_exclude)
+
     def _fits(self, t, pool):
+        if self._excluded(t):
+            return False
         if t["id"] in self._recent_ids or _song(t) in self._recent_songs:
             return False
         if time.time() - self._recent_artists.get(_artist(t), 0) < ARTIST_HOURS * 3600 or t["duration"] < MIN_SECONDS:

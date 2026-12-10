@@ -77,6 +77,7 @@ class Ctx:
         self.catalog.key = cfg.get("listen_key", "")
         self.hw_volume = int(cfg.get("airplay_max_volume", 80))   # cliraop -v, 0-100 -> -30..0 dB
         self.radio_name = (cfg.get("radio_name") or "").strip() or DEFAULT_RADIO
+        self.radio_exclude = tuple(x.lower() for x in cfg.get("radio_exclude") or [] if x.strip())
         plex = cfg.get("plex") or {}
         old = self.plex
         self.plex = Plex(plex.get("url") or DEFAULT_PLEX, plex["token"]) if plex.get("token") else None
@@ -531,6 +532,7 @@ async def api_settings(_):
                  "hint": _hint(token) if token else ""},
         "airplay_max_volume": int(cfg.get("airplay_max_volume", 80)),
         "radio_name": cfg.get("radio_name") or "", "radio_default": DEFAULT_RADIO,
+        "radio_exclude": cfg.get("radio_exclude") or [],
         "writable": writable})
 
 
@@ -573,6 +575,14 @@ async def api_settings_save(req):
                 cfg["radio_name"] = name
             else:
                 cfg.pop("radio_name", None)
+        if "radio_exclude" in body:                  # list of path fragments; [] or null: none
+            ex = [x.strip() for x in body["radio_exclude"] or [] if isinstance(x, str) and x.strip()]
+            if len(ex) > 200 or any(len(x) > 300 for x in ex):
+                raise ValueError("Too many exclusions (200 at most, 300 characters each)")
+            if ex:
+                cfg["radio_exclude"] = list(dict.fromkeys(ex))
+            else:
+                cfg.pop("radio_exclude", None)
         if body.get("airplay_max_volume") is not None:
             v = int(body["airplay_max_volume"])
             if not 0 <= v <= 100:

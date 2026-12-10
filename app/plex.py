@@ -175,7 +175,7 @@ def _station_track(t):
     return {"id": t["ratingKey"], "title": t.get("title", ""),
             "artist": t.get("originalTitle") or t.get("grandparentTitle", ""),
             "album": t.get("parentTitle", ""), "album_id": t.get("parentRatingKey"),
-            "duration": (t.get("duration") or 0) / 1000, "part": part["key"],
+            "duration": (t.get("duration") or 0) / 1000, "part": part["key"], "file": part.get("file") or "",
             "thumb": bool(t.get("parentThumb") or t.get("thumb")),
             "popularity": t.get("ratingCount") or 0, "rating": t.get("userRating"),
             "last_played": t.get("lastViewedAt"), "distance": t.get("distance"),
