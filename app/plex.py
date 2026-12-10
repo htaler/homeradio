@@ -5,6 +5,7 @@ process: speakers and browsers only ever get /plex/... URLs on this app, and
 clients only ever send ratingKeys (never Plex paths).
 """
 import asyncio
+import json
 import random
 import time
 
@@ -40,7 +41,8 @@ class Plex:
         s = await self.session()
         async with s.get(self.url + path) as r:
             r.raise_for_status()
-            return (await r.json())["MediaContainer"]
+            # lenient: a file name in an old encoding on disk (e.g. Latin-1) must not break a whole batch
+            return json.loads(await r.text(errors="replace"))["MediaContainer"]
 
     async def music_section(self):
         if self._section is None:
