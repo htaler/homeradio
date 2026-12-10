@@ -121,6 +121,11 @@ class Ctx:
         """Our own http://127.0.0.1 URL as a speaker on the LAN must call it."""
         return self.base_url(toward_host) + url[len(LOCAL):] if url.startswith(LOCAL) else url
 
+    def station_track(self, p):
+        """The Plex radio's song listeners hear now (None during a jingle)."""
+        st = stations.get(p.meta[1]) if p and p.meta and p.meta[0] == "station" else None
+        return st.track if st else None
+
     def now_playing(self, p):
         if p and p.meta and p.meta[0] == "station":
             st = stations.get(p.meta[1])
