@@ -24,7 +24,7 @@ LEAD = 4.0                               # seconds the encoder runs ahead of the
 BURST = BITRATE * 1000 // 8 * 8          # MP3 bytes a new listener gets at once (~8 s): quick start
 IDLE_STOP = 20                           # seconds without listeners before the station stops
 NO_REPEAT = 500                          # tracks remembered to avoid repeats
-ARTIST_GAP = 5                           # an artist doesn't come back within this many tracks
+ARTIST_HOURS = 3                         # an artist doesn't come back within this many hours (~45 songs)
 METAINT = 16000                          # ICY: metadata block every N audio bytes
 
 # The mix, like Plexamp's Library Radio: Last.fm popularity, your star ratings, and recent plays
@@ -72,7 +72,7 @@ class Station:
         self._stop_at = None
         self._recent_ids = collections.deque(maxlen=NO_REPEAT)
         self._recent_songs = collections.deque(maxlen=NO_REPEAT)   # same song on another album
-        self._recent_artists = collections.deque(maxlen=ARTIST_GAP)
+        self._recent_artists = {}               # artist key -> when last picked (time.time())
         self._pools = {name: [] for name in POOLS}
         self._holiday = (0.0, set(), set())   # (fetched at, album ids, track ids) with a Holiday genre
         self._flow_left = 0                    # tracks left in the current sonic run
@@ -127,7 +127,9 @@ class Station:
         self._last_id = t["id"]
         self._recent_ids.append(t["id"])
         self._recent_songs.append(_song(t))
-        self._recent_artists.append(_artist(t))
+        now = time.time()
+        self._recent_artists[_artist(t)] = now
+        self._recent_artists = {a: at for a, at in self._recent_artists.items() if now - at < ARTIST_HOURS * 3600}
         return t
 
     async def _flow_track(self, plex):
@@ -171,7 +173,7 @@ class Station:
     def _fits(self, t, pool):
         if t["id"] in self._recent_ids or _song(t) in self._recent_songs:
             return False
-        if _artist(t) in self._recent_artists or t["duration"] < MIN_SECONDS:
+        if time.time() - self._recent_artists.get(_artist(t), 0) < ARTIST_HOURS * 3600 or t["duration"] < MIN_SECONDS:
             return False
         if t["rating"] and t["rating"] <= 4:                 # 1-2 stars: you don't want it
             return False
