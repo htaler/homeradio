@@ -191,7 +191,7 @@ PUBLIC_TRACK = ("id", "title", "artist", "album", "duration", "path", "art", "pl
 
 
 ctx = Ctx()
-stations = {"plex": Station(ctx)}
+stations = {"plex": Station(ctx, jingles=os.environ.get("JINGLES") or DATA / "jingles")}
 discovery = None
 routes = web.RouteTableDef()
 

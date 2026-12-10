@@ -12,6 +12,7 @@ import logging
 import random
 import re
 import time
+from pathlib import Path
 
 log = logging.getLogger("radio.station")
 
@@ -38,13 +39,17 @@ NEIGHBOURS = 60                          # sonic neighbours considered for the n
 CLOSEST = 6                              # ...of which one of the closest few that fit is played
 PREAMP = 5.0                             # dB on top of Plex's loudness gain (which aims at about -18 LUFS)
 MAX_BOOST = 6.0                          # never raise a quiet track more than this (dB)
+JINGLE_EXT = {".mp3", ".m4a", ".aac", ".ogg", ".opus", ".flac", ".wav"}
 FRESH_DAYS = 7                           # a track played in Plex within this many days is held back
 MIN_SECONDS = 60                         # skips intros, trailers, skits
 
 
 class Station:
-    def __init__(self, ctx, sid="plex", name="Plex · Library shuffle"):
+    def __init__(self, ctx, sid="plex", name="Plex · Library shuffle", jingles=None):
         self.ctx, self.id, self.name = ctx, sid, name
+        self.jingles = Path(jingles) if jingles else None   # folder of short audio clips; optional
+        self._last_jingle = None
+        self._clock, self._written = 0.0, 0
         self.listeners = set()           # asyncio.Queue per connected client
         self.burst = collections.deque() # recent MP3 chunks for new listeners
         self._burst_len = 0
@@ -94,6 +99,7 @@ class Station:
             self._flow_left -= 1
         else:
             t = await self._jump_track(plex)
+            t["jump"] = self.jingles is not None      # a jingle marks the new direction
             self._flow_left = random.randint(*FLOW)
         self._last_id = t["id"]
         self._recent_ids.append(t["id"])
@@ -194,49 +200,81 @@ class Station:
                     q.put_nowait(None)
 
     async def _feed(self, enc):
-        """Decode track after track into the encoder, paced to real time."""
-        clock, written = time.monotonic(), 0
-        loop = asyncio.get_running_loop()
+        """Track after track (and a jingle before each jump) into the encoder, paced to real time."""
+        self._clock, self._written = time.monotonic(), 0
         fails = 0
-        while True:
-            if self._stop_at and time.monotonic() > self._stop_at and not self.listeners:
-                return
+        while not self._idle():
             t = await self._next_track()
             how = f"flow {t['distance']:.2f}" if t.get("distance") is not None else "jump"
             log.info("station %s: next %s - %s [%s, %s] (listeners %d)", self.id, t["artist"], t["title"],
                      t["popularity"], how, len(self.listeners))
-            dec = await asyncio.create_subprocess_exec(
-                "ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error",
-                "-reconnect", "1", "-reconnect_delay_max", "5",
-                "-i", self.ctx.plex.part_url(t), "-vn", *await self._level(t), "-f", "s16le", "-ar", str(RATE), "-ac", str(CH), "pipe:1",
-                stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL)
-            # listeners hear this track once the encoder's lead has played out
-            loop.call_later(max(0.0, written / PCM_BPS - (time.monotonic() - clock)), self._now, t)
-            started, rem = written, b""
-            try:
-                while data := await dec.stdout.read(65536):
-                    data = rem + data
-                    n = len(data) & ~3               # whole stereo frames only
-                    rem = data[n:]
-                    enc.stdin.write(data[:n])
-                    await enc.stdin.drain()
-                    written += n
-                    ahead = written / PCM_BPS - (time.monotonic() - clock)
-                    if ahead > LEAD:
-                        await asyncio.sleep(ahead - LEAD)
-                    if self._stop_at and time.monotonic() > self._stop_at and not self.listeners:
-                        return
-            finally:
-                await _reap(dec)
-            played = (written - started) / PCM_BPS
+            if t.get("jump") and await self._jingle(enc) is None:
+                return
+            self._at_ear(self._now, t)               # listeners hear it once the encoder's lead has played out
+            played = await self._pipe(enc, ["-reconnect", "1", "-reconnect_delay_max", "5",
+                                            "-i", self.ctx.plex.part_url(t), *await self._level(t)])
+            if played is None:
+                return
             if played < 1:                            # unreadable file: skip, but don't spin
                 fails += 1
                 if fails >= 5:
                     raise RuntimeError("five tracks in a row failed to decode")
                 continue
             fails = 0
-            loop.call_later(max(0.0, written / PCM_BPS - (time.monotonic() - clock)),
-                            lambda t=t, d=played: asyncio.ensure_future(self._played(t, d)))
+            self._at_ear(lambda t=t, d=played: asyncio.ensure_future(self._played(t, d)))
+
+    def _idle(self):
+        return bool(self._stop_at and time.monotonic() > self._stop_at and not self.listeners)
+
+    def _at_ear(self, fn, *args):
+        """Run fn when what was just written to the encoder reaches listeners' ears."""
+        delay = self._written / PCM_BPS - (time.monotonic() - self._clock)
+        asyncio.get_running_loop().call_later(max(0.0, delay), fn, *args)
+
+    async def _pipe(self, enc, ffmpeg_input):
+        """Decode one input (ffmpeg input args) into the encoder as PCM, paced to the clock.
+        -> seconds of audio written, or None when the station went idle meanwhile."""
+        dec = await asyncio.create_subprocess_exec(
+            "ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", *ffmpeg_input,
+            "-vn", "-f", "s16le", "-ar", str(RATE), "-ac", str(CH), "pipe:1",
+            stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL)
+        started, rem = self._written, b""
+        try:
+            while data := await dec.stdout.read(65536):
+                data = rem + data
+                n = len(data) & ~3                   # whole stereo frames only
+                rem = data[n:]
+                enc.stdin.write(data[:n])
+                await enc.stdin.drain()
+                self._written += n
+                ahead = self._written / PCM_BPS - (time.monotonic() - self._clock)
+                if ahead > LEAD:
+                    await asyncio.sleep(ahead - LEAD)
+                if self._idle():
+                    return None
+        finally:
+            await _reap(dec)
+        return (self._written - started) / PCM_BPS
+
+    async def _jingle(self, enc):
+        """A random jingle from the jingles folder (never the same twice in a row), loudness-matched
+        to the music. -> seconds played (0 without jingles), or None when the station went idle."""
+        try:
+            files = [f for f in self.jingles.iterdir() if f.suffix.lower() in JINGLE_EXT and not f.name.startswith(".")]
+        except OSError:
+            return 0
+        if len(files) > 1:
+            files = [f for f in files if f.name != self._last_jingle] or files
+        if not files:
+            return 0
+        f = random.choice(files)
+        self._last_jingle = f.name
+        self._at_ear(self._on_air, f.stem)
+        return await self._pipe(enc, ["-i", str(f), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11"])
+
+    def _on_air(self, jingle):
+        self.track, self.title = None, self.name
+        log.info("station %s: jingle %s", self.id, jingle)
 
     async def _level(self, t):
         """Even out volume between tracks with Plex's loudness analysis: its gain plus PREAMP,
