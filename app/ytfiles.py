@@ -137,6 +137,9 @@ class YtFiles:
             for used, vid in idle:
                 if now - used < KEEP and total <= MAX_BYTES:
                     continue
+                why = f"unused for {(now - used) / 60:.0f} min" if now - used >= KEEP else \
+                    f"folder over {MAX_BYTES >> 20} MB"
                 it = self.items.pop(vid)
                 total -= it.have
                 it.path.unlink(missing_ok=True)
+                log.info("youtube %s: deleted (%s), %.1f MB", vid, why, it.have / 1e6)
