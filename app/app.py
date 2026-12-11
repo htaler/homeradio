@@ -325,6 +325,7 @@ async def api_play(req):
     log.info("▶ %s: %s (%s)", sp.name, p.name, source_kind(p, src))
     watcher.seen[sp.id] = ("connecting", None)
     await asyncio.to_thread(sp.play, p, src)
+    asyncio.create_task(watcher.soon(sp))
     ctx._save("last", sp.id, src)
     return web.json_response(sp.info())
 
@@ -388,11 +389,14 @@ async def api_del_saved(req):
 @routes.post("/api/browser/play")
 async def api_browser_play(req):
     """-> direct stream URLs for the browser (like a Cast speaker gets) + a key for fallback/track."""
-    src = (await req.json()).get("source") or {}
+    body = await req.json()
+    src = body.get("source") or {}
     try:
         p = await ctx.playable(src)
     except Exception as e:
         return bad(str(e))
+    if not body.get("retry"):                 # reconnects of a dropped stream aren't new plays
+        log.info("▶ This device: %s (%s)", p.name, source_kind(p, src))
     if p.kind == "queue":
         ctx.prefetch(p.tracks[p.start:])
         return web.json_response({"name": p.name, "direct": [], "start": p.start,
@@ -432,10 +436,32 @@ async def api_browser_proxy(req):
     return web.json_response({"url": f"/stream/{token}.mp3"})
 
 
+BROWSER_SEEN = {}    # browser play key -> last logged title
+
+
+@routes.post("/api/browser/log")
+async def api_browser_log(req):
+    """The page reports what the server can't see: album/playlist track changes, pause, stop, end."""
+    body = await req.json()
+    event = body.get("event")
+    text = " ".join(str(body.get("text") or "").split())[:200]     # one line, short
+    if event == "track" and text:
+        log.info("♪ This device: %s", text)
+    elif event in ("stopped", "paused", "ended"):
+        log.info("■ This device: %s", event)
+    return web.json_response({})
+
+
 @routes.get("/api/browser/{key}/track")
 async def api_browser_track(req):
-    p = ctx.browser.get(req.match_info["key"])
+    key = req.match_info["key"]
+    p = ctx.browser.get(key)
     track = await asyncio.to_thread(ctx.now_playing, p) if p else None
+    if track and BROWSER_SEEN.get(key) != track:     # the page asks every few seconds: log changes only
+        BROWSER_SEEN[key] = track
+        while len(BROWSER_SEEN) > 50:
+            BROWSER_SEEN.pop(next(iter(BROWSER_SEEN)))
+        log.info("♪ This device: %s", track)
     return web.json_response({"track": track, **(ctx.station_now(p) if p else {})})
 
 
@@ -838,6 +864,19 @@ class Watcher:
 
     def __init__(self):
         self.seen = {}       # speaker id -> (status, now-playing text)
+        self.lock = asyncio.Lock()    # the loop and soon() must not log the same change twice
+
+    async def soon(self, sp):
+        """Right after Play: log the first title within seconds, not at the next 10 s tick."""
+        for delay in (2, 3, 5):      # AirPlay/Cast report "playing" 1-5 s after connecting
+            await asyncio.sleep(delay)
+            try:
+                await self._check(sp)
+            except Exception as e:
+                log.debug("watcher %s: %s", sp.name, e)
+                return
+            if self.seen.get(sp.id, ("",))[0] != "connecting":
+                return
 
     async def run(self, _app):
         task = asyncio.create_task(self._loop())
@@ -854,6 +893,10 @@ class Watcher:
                     log.debug("watcher %s: %s", sp.name, e)
 
     async def _check(self, sp):
+        async with self.lock:
+            await self._check_locked(sp)
+
+    async def _check_locked(self, sp):
         info = await asyncio.to_thread(sp.info)    # Cast: also notices a finished album
         status, p = info["status"], sp.playable
         old_status, old_text = self.seen.get(sp.id, ("idle", None))

@@ -357,7 +357,7 @@ async function playLocal(source, isRetry = false) {
   if (!isRetry) local.retries = 0;
   setLocal({ status: "connecting", error: null, track: null, route: null, art: null, detail: null, controls: false, queue: null });
   let info;
-  try { info = await api("/api/browser/play", { method: "POST", body: { source } }); }
+  try { info = await api("/api/browser/play", { method: "POST", body: { source, retry: isRetry } }); }
   catch (e) { return gen === local.gen && setLocal({ status: "error", error: e.message }); }
   if (gen !== local.gen) return;
   setLocal({ title: info.name });
@@ -381,14 +381,17 @@ async function playLocal(source, isRetry = false) {
 // --- album queue in the browser ---
 async function playQueueAt(i, gen = ++local.gen) {
   if (!local.q || i < 0) return;
-  if (i >= local.q.length) return stopLocal();
+  if (i >= local.q.length) return stopLocal("ended");
   local.qi = i;
   const t = local.q[i];
   setLocal({ status: "connecting", track: t.artist ? `${t.artist} - ${t.title}` : t.title, art: t.art, detail: null,
     controls: true, queue: { index: i + 1, length: local.q.length }, route: null });
   if (await tryUrl(t.path, gen, 20000)) {
     // YouTube tracks are always fetched and converted by the server, like the single-video fallback
-    if (gen === local.gen) { local.fails = 0; setLocal({ status: "playing", error: null, route: t.path.startsWith("/yt/") ? "via Home Radio" : null }); }
+    if (gen === local.gen) {
+      local.fails = 0; setLocal({ status: "playing", error: null, route: t.path.startsWith("/yt/") ? "via Home Radio" : null });
+      browserLog("track", LOCAL.track);
+    }
     return;
   }
   if (gen !== local.gen) return;
@@ -415,7 +418,11 @@ function localControl(action) {
 
 function started(route) { local.retries = 0; setLocal({ status: "playing", error: null, route }); localTrack(); }
 
-function stopLocal() {
+// tell the server's log what only the page knows (fire and forget)
+function browserLog(event, text) { api("/api/browser/log", { method: "POST", body: { event, text } }).catch(() => {}); }
+
+function stopLocal(why = "stopped") {
+  if (LOCAL.status !== "idle" && why) browserLog(why);
   local.gen++; local.source = null; local.q = null;
   audio.pause(); audio.removeAttribute("src"); audio.load();
   setLocal({ status: "idle", title: null, track: null, error: null, route: null, art: null, detail: null, controls: false, queue: null });
@@ -442,7 +449,7 @@ for (const ev of ["error", "ended"]) audio.addEventListener(ev, () => {
 
 function localPause() {
   if (local.q) return localControl("toggle");   // a track: real pause
-  const s = local.source; stopLocal(); local.source = s; setLocal({ status: "paused", title: LOCAL.title });
+  const s = local.source; stopLocal("paused"); local.source = s; setLocal({ status: "paused", title: LOCAL.title });
 }
 function localResume() {
   if (local.q) return localControl("toggle");
