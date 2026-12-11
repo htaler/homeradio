@@ -17,6 +17,7 @@ from catalog import BUILTIN, Catalog, Playable, resolve_url, ytdl_info
 from players import Discovery
 from plex import DIRECT, Plex
 from station import BITRATE, METAINT, Station, icy_block
+from ytfiles import YtFiles
 
 HERE = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("DATA", HERE.parent / "data"))
@@ -69,6 +70,7 @@ class Ctx:
         self.apply_config(read_config())
         self.proxies = {}   # token -> (input_url, user_agent, created)
         self._yt_cache = {} # video id -> (googlevideo url, user agent, resolved_at)
+        self.yt = YtFiles(os.environ.get("YT_CACHE") or "/tmp/homeradio-yt")
         self.browser = {}   # key -> Playable, for "This device" playback
 
     def apply_config(self, cfg):
@@ -101,9 +103,15 @@ class Ctx:
         if p.urls and p.urls[0].startswith(LOCAL):   # our own Plex radio: nothing to resolve
             return p.urls[0], None, True
         if p.kind == "ytdl":
+            vid = re.search(r"(?:v=|youtu\.be/|shorts/)([A-Za-z0-9_-]{11})", p.page or "")
+            if vid and (it := self.yt.get(vid[1])) and not it.error:
+                return f"{LOCAL}/yt/file/{vid[1]}", None, False   # already on disk
             info = ytdl_info(p.page)   # re-resolved every time: googlevideo URLs expire
             ua = (info.get("http_headers") or {}).get("User-Agent")
-            return info["url"], ua, bool(info.get("is_live"))
+            if info.get("is_live") or not info.get("id"):
+                return info["url"], ua, bool(info.get("is_live"))  # live streams can't be downloaded
+            self.yt.ensure(info["id"], info["url"], ua)
+            return f"{LOCAL}/yt/file/{info['id']}", None, False
         url, _, _, _ = resolve_url(p.urls[attempt % len(p.urls)])
         return url, None, True
 
@@ -153,28 +161,33 @@ class Ctx:
         s.close()
         return f"http://{ip}:{PORT}"
 
-    def track_input(self, t):
+    def track_input(self, t, download=True):
         """Queue track -> (url ffmpeg reads, user agent). YouTube tracks are resolved on demand
-        (googlevideo URLs expire after hours) and cached for a while."""
+        (googlevideo URLs expire after hours), cached for a while, and downloaded to a temporary
+        file that ffmpeg reads through /yt/file (playable while the download is still running)."""
         inp = t["input"]
         if not inp.startswith("yt:"):
             return inp, None
         vid = inp[3:]
+        it = self.yt.get(vid)
+        if it and not it.error:
+            return f"{LOCAL}/yt/file/{vid}", None
         hit = self._yt_cache.get(vid)
-        if hit and time.time() - hit[2] < 3 * 3600:
+        if not (hit and time.time() - hit[2] < 3 * 3600) or (it and it.error):
+            info = ytdl_info(f"https://www.youtube.com/watch?v={vid}")
+            hit = self._yt_cache[vid] = (info["url"], (info.get("http_headers") or {}).get("User-Agent"), time.time())
+        if not download:
             return hit[0], hit[1]
-        info = ytdl_info(f"https://www.youtube.com/watch?v={vid}")
-        ua = (info.get("http_headers") or {}).get("User-Agent")
-        self._yt_cache[vid] = (info["url"], ua, time.time())
-        return info["url"], ua
+        self.yt.ensure(vid, hit[0], hit[1])
+        return f"{LOCAL}/yt/file/{vid}", None
 
     def prefetch(self, tracks):
         """Resolve upcoming YouTube tracks in the background so track changes don't wait for yt-dlp."""
         todo = [t for t in tracks[:25] if t["input"].startswith("yt:")]
         def run():
-            for t in todo:
+            for i, t in enumerate(todo):
                 try:
-                    self.track_input(t)
+                    self.track_input(t, download=i < 2)   # files for the next two, URLs for the rest
                 except Exception:
                     pass
         if todo:
@@ -475,6 +488,53 @@ async def stream(req):
         raise web.HTTPNotFound()
     url, ua, _ = entry
     return await mp3_response(req, url, ua)
+
+
+@routes.get("/yt/file/{vid}")
+async def yt_file(req):
+    """A downloaded (or still downloading) YouTube audio file, with Range, for our own ffmpeg."""
+    if req.remote not in ("127.0.0.1", "::1"):
+        raise web.HTTPForbidden()
+    it = ctx.yt.get(req.match_info["vid"])
+    if not it:
+        raise web.HTTPNotFound()
+    if it.done:
+        return web.FileResponse(it.path, headers={"Content-Type": "application/octet-stream"})
+    await asyncio.to_thread(it.sized.wait, 30)
+    if it.error or not it.size:
+        raise web.HTTPBadGateway(text=it.error or "download did not start")
+    start, end = 0, it.size - 1
+    m = re.fullmatch(r"bytes=(\d+)-(\d*)", req.headers.get("Range", ""))
+    if m:
+        start, end = int(m[1]), min(int(m[2] or end), end)
+        if start > end:
+            raise web.HTTPRequestRangeNotSatisfiable(headers={"Content-Range": f"bytes */{it.size}"})
+    resp = web.StreamResponse(status=206 if m else 200, headers={
+        "Content-Type": "application/octet-stream", "Accept-Ranges": "bytes",
+        "Content-Length": str(end - start + 1),
+        **({"Content-Range": f"bytes {start}-{end}/{it.size}"} if m else {})})
+    it.readers += 1
+    try:
+        await resp.prepare(req)
+        with open(it.path, "rb") as f:
+            pos = start
+            while pos <= end:
+                avail = min(it.have, end + 1)
+                if pos >= avail:
+                    if it.error:
+                        break
+                    await asyncio.sleep(0.1)        # the download is far faster than playback
+                    continue
+                f.seek(pos)
+                chunk = f.read(min(avail - pos, 1 << 16))
+                await resp.write(chunk)
+                pos += len(chunk)
+                it.used = time.time()
+    except ConnectionError:
+        pass
+    finally:
+        it.readers -= 1
+    return resp
 
 
 @routes.get("/yt/track/{vid}")
