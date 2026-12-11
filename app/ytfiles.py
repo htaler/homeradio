@@ -41,6 +41,16 @@ class YtFiles:
         self.root.mkdir(parents=True, exist_ok=True)
         self.items = {}               # video id -> Item
         self.lock = threading.Lock()
+        threading.Thread(target=self._sweep, daemon=True).start()
+
+    def _sweep(self):
+        """Remove files an hour after last use even if nothing new is downloaded."""
+        while True:
+            time.sleep(600)
+            try:
+                self.cleanup()
+            except Exception as e:
+                log.warning("youtube cleanup: %s", e)
 
     def ensure(self, vid, url, ua):
         """Start downloading vid unless it's on disk or on its way. -> Item. Doesn't block."""
