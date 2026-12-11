@@ -1,23 +1,21 @@
 """YouTube audio downloaded to a temporary folder before (and while) it plays.
 
 Streaming from googlevideo at playback speed over one long request gets throttled: the input
-can stall for seconds mid-song. Fetching in Range chunks (as yt-dlp does) runs at full line
-speed, so a song is on disk in about a second, and a long mix stays far ahead of playback.
+can stall for seconds mid-song. yt-dlp downloads far faster than playback, so a song is on disk
+within seconds, and a long mix stays ahead of playback.
 Files are deleted an hour after last use, the folder is kept under MAX_BYTES, and it is
 emptied when the server starts.
 """
+import json
 import logging
-import re
 import shutil
+import subprocess
 import threading
 import time
-import urllib.error
-import urllib.request
 from pathlib import Path
 
 log = logging.getLogger("radio.yt")
 
-CHUNK = 2 << 20          # bytes per Range request
 KEEP = 3600              # delete a file this long after it was last used
 MAX_BYTES = 500 << 20    # and keep the folder under this (oldest unused files go first)
 
@@ -25,7 +23,7 @@ MAX_BYTES = 500 << 20    # and keep the folder under this (oldest unused files g
 class Item:
     def __init__(self, path):
         self.path = path
-        self.size = 0                 # total bytes (known after the first chunk)
+        self.size = 0                 # total bytes (known once yt-dlp reports it)
         self.have = 0                 # bytes on disk so far
         self.done = False
         self.error = None
@@ -52,16 +50,16 @@ class YtFiles:
             except Exception as e:
                 log.warning("youtube cleanup: %s", e)
 
-    def ensure(self, vid, url, ua, refresh=None):
+    def ensure(self, vid, info=None):
         """Start downloading vid unless it's on disk or on its way. -> Item. Doesn't block.
-        refresh() -> (url, ua): a fresh address if YouTube refuses this one (403)."""
+        info: yt-dlp's metadata if the caller already has it (saves a second ~5 s lookup)."""
         with self.lock:
             it = self.items.get(vid)
             if it and not it.error:
                 it.used = time.time()
                 return it
             it = self.items[vid] = Item(self.root / f"{vid}.audio")
-        threading.Thread(target=self._download, args=(it, url, ua, refresh), daemon=True).start()
+        threading.Thread(target=self._download, args=(it, vid, info), daemon=True).start()
         return it
 
     def get(self, vid):
@@ -70,63 +68,45 @@ class YtFiles:
             it.used = time.time()
         return it
 
-    def _download(self, it, url, ua, refresh=None):
-        t0 = time.time()
+    def _download(self, it, vid, info):
+        """yt-dlp does the download itself: it knows how each YouTube client must be asked
+        (plain Range requests to some of its addresses are refused). Its progress lines tell
+        how much is on disk, so playback can start long before the end."""
+        t0, tail = time.time(), []
+        cmd = ["yt-dlp", "-f", "bestaudio/best", "--no-playlist", "--no-part", "--force-overwrites",
+               "--quiet", "--no-warnings", "--progress", "--newline",
+               "--progress-template", "download:@@ %(progress.downloaded_bytes)s %(progress.total_bytes)s",
+               "-o", str(it.path)]
+        if info:
+            meta = self.root / f"{vid}.info.json"
+            meta.write_text(json.dumps(info))
+            cmd += ["--load-info-json", str(meta)]
+        else:
+            cmd.append(f"https://www.youtube.com/watch?v={vid}")
         try:
-            with open(it.path, "wb") as f:
-                while not it.size or it.have < it.size:
-                    end = it.have + CHUNK - 1
-                    if it.size:
-                        end = min(end, it.size - 1)
-                    try:
-                        data, total = self._chunk(url, ua, it.have, end)
-                    except urllib.error.HTTPError as e:
-                        if e.code not in (401, 403, 410) or not refresh:
-                            raise
-                        log.info("youtube %s: address refused (%s), asking for a new one", it.path.stem, e.code)
-                        url, ua = refresh()
-                        refresh = None                    # once: a second refusal is a real error
-                        continue
-                    if not it.size:
-                        it.size = total or 0
+            proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+            for line in proc.stdout:
+                if line.startswith("@@ "):
+                    _, done, total = line.split()
+                    if total.isdigit() and not it.size:
+                        it.size = int(total)
                         it.sized.set()
-                    if not data:
-                        break
-                    f.write(data)
-                    f.flush()
-                    it.have += len(data)
-                    if not total and len(data) < CHUNK:   # server didn't say the size: short read = end
-                        break
-            it.size = it.have
+                    if it.path.exists():
+                        it.have = it.path.stat().st_size
+                elif line.strip():
+                    tail = (tail + [line.strip()])[-3:]
+            if proc.wait() != 0 or not it.path.exists():
+                raise RuntimeError((tail or ["yt-dlp failed"])[-1].removeprefix("ERROR: "))
+            it.size = it.have = it.path.stat().st_size
             it.done = True
-            log.info("youtube %s: %.1f MB in %.1fs", it.path.stem, it.have / 1e6, time.time() - t0)
+            log.info("youtube %s: %.1f MB in %.1fs", vid, it.have / 1e6, time.time() - t0)
         except Exception as e:
             it.error = str(e) or type(e).__name__
-            log.warning("youtube %s: download failed after %.1f MB: %s", it.path.stem, it.have / 1e6, it.error)
+            log.warning("youtube %s: download failed after %.1f MB: %s", vid, it.have / 1e6, it.error)
         finally:
             it.sized.set()
+            (self.root / f"{vid}.info.json").unlink(missing_ok=True)
             self.cleanup()
-
-    @staticmethod
-    def _chunk(url, ua, start, end):
-        """One Range request, retried. -> (bytes, total size or None)."""
-        for attempt in range(4):
-            try:
-                req = urllib.request.Request(url, headers={"Range": f"bytes={start}-{end}",
-                                                          **({"User-Agent": ua} if ua else {})})
-                with urllib.request.urlopen(req, timeout=20) as r:
-                    m = re.search(r"/(\d+)$", r.headers.get("Content-Range", ""))
-                    return r.read(), int(m.group(1)) if m else None
-            except urllib.error.HTTPError as e:
-                if e.code == 416:                 # asked past the end
-                    return b"", start
-                if e.code in (401, 403, 404, 410):  # expired or gone: retrying won't help
-                    raise
-                err = e
-            except Exception as e:
-                err = e
-            time.sleep(1 + 2 * attempt)
-        raise err
 
     def cleanup(self):
         now = time.time()

@@ -69,7 +69,6 @@ class Ctx:
         self.plex = None
         self.apply_config(read_config())
         self.proxies = {}   # token -> (input_url, user_agent, created)
-        self._yt_cache = {} # video id -> (googlevideo url, user agent, resolved_at)
         self.yt = YtFiles(os.environ.get("YT_CACHE") or "/tmp/homeradio-yt")
         self.browser = {}   # key -> Playable, for "This device" playback
 
@@ -110,7 +109,7 @@ class Ctx:
             ua = (info.get("http_headers") or {}).get("User-Agent")
             if info.get("is_live") or not info.get("id"):
                 return info["url"], ua, bool(info.get("is_live"))  # live streams can't be downloaded
-            self.yt.ensure(info["id"], info["url"], ua, refresh=lambda: self._yt_resolve(info["id"])[:2])
+            self.yt.ensure(info["id"], info)
             return f"{LOCAL}/yt/file/{info['id']}", None, False
         url, _, _, _ = resolve_url(p.urls[attempt % len(p.urls)])
         return url, None, True
@@ -161,38 +160,26 @@ class Ctx:
         s.close()
         return f"http://{ip}:{PORT}"
 
-    def track_input(self, t, download=True):
-        """Queue track -> (url ffmpeg reads, user agent). YouTube tracks are resolved on demand
-        (googlevideo URLs expire after hours), cached for a while, and downloaded to a temporary
-        file that ffmpeg reads through /yt/file (playable while the download is still running)."""
+    def track_input(self, t):
+        """Queue track -> (url ffmpeg reads, user agent). YouTube tracks are downloaded by yt-dlp
+        to a temporary file that ffmpeg reads through /yt/file (playable while still downloading)."""
         inp = t["input"]
         if not inp.startswith("yt:"):
             return inp, None
         vid = inp[3:]
-        it = self.yt.get(vid)
-        if it and not it.error:
-            return f"{LOCAL}/yt/file/{vid}", None
-        hit = self._yt_cache.get(vid)
-        if not (hit and time.time() - hit[2] < 3 * 3600) or (it and it.error):
-            hit = self._yt_resolve(vid)
-        if not download:
-            return hit[0], hit[1]
-        self.yt.ensure(vid, hit[0], hit[1], refresh=lambda: self._yt_resolve(vid)[:2])
+        it = self.yt.ensure(vid)
+        it.sized.wait(120)                        # until yt-dlp knows the size (or gave up)
+        if it.error:
+            raise ValueError(it.error)            # e.g. a video that went private: the queue skips it
         return f"{LOCAL}/yt/file/{vid}", None
 
-    def _yt_resolve(self, vid):
-        """-> (googlevideo url, user agent, resolved_at), fresh from yt-dlp, and cached."""
-        info = ytdl_info(f"https://www.youtube.com/watch?v={vid}")
-        hit = self._yt_cache[vid] = (info["url"], (info.get("http_headers") or {}).get("User-Agent"), time.time())
-        return hit
-
     def prefetch(self, tracks):
-        """Resolve upcoming YouTube tracks in the background so track changes don't wait for yt-dlp."""
-        todo = [t for t in tracks[:25] if t["input"].startswith("yt:")]
+        """Download the next two YouTube tracks in the background so track changes don't wait."""
+        todo = [t for t in tracks[:2] if t["input"].startswith("yt:")]
         def run():
-            for i, t in enumerate(todo):
+            for t in todo:
                 try:
-                    self.track_input(t, download=i < 2)   # files for the next two, URLs for the rest
+                    self.track_input(t)               # the next two songs go on disk ahead
                 except Exception:
                     pass
         if todo:
