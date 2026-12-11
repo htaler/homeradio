@@ -245,10 +245,10 @@ class Station:
         while not self._idle():
             t = await self._next_track()
             how = f"flow {t['distance']:.2f}" if t.get("distance") is not None else "jump"
+            if t.get("jump") and await self._jingle(enc) is None:   # the jingle goes before the song it introduces
+                return
             log.info("station %s: next %s - %s [%s, %s] (listeners %d)", self.id, t["artist"], t["title"],
                      t["popularity"], how, len(self.listeners))
-            if t.get("jump") and await self._jingle(enc) is None:
-                return
             self._at_ear(self._now, t)               # listeners hear it once the encoder's lead has played out
             played = await self._pipe(enc, ["-reconnect", "1", "-reconnect_delay_max", "5",
                                             "-i", self.ctx.plex.part_url(t), *await self._level(t)])

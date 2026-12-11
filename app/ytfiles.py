@@ -30,6 +30,7 @@ class Item:
         self.used = time.time()
         self.readers = 0              # open /yt/file responses
         self.sized = threading.Event()
+        self.title = ""
 
 
 class YtFiles:
@@ -50,7 +51,7 @@ class YtFiles:
             except Exception as e:
                 log.warning("youtube cleanup: %s", e)
 
-    def ensure(self, vid, info=None):
+    def ensure(self, vid, info=None, title=None):
         """Start downloading vid unless it's on disk or on its way. -> Item. Doesn't block.
         info: yt-dlp's metadata if the caller already has it (saves a second ~5 s lookup)."""
         with self.lock:
@@ -59,6 +60,7 @@ class YtFiles:
                 it.used = time.time()
                 return it
             it = self.items[vid] = Item(self.root / f"{vid}.audio")
+            it.title = title or (info or {}).get("title") or ""
         threading.Thread(target=self._download, args=(it, vid, info), daemon=True).start()
         return it
 
@@ -99,10 +101,10 @@ class YtFiles:
                 raise RuntimeError((tail or ["yt-dlp failed"])[-1].removeprefix("ERROR: "))
             it.size = it.have = it.path.stat().st_size
             it.done = True
-            log.info("youtube %s: %.1f MB in %.1fs", vid, it.have / 1e6, time.time() - t0)
+            log.info("youtube %s: downloaded, %.1f MB in %.1fs", _name(vid, it), it.have / 1e6, time.time() - t0)
         except Exception as e:
             it.error = str(e) or type(e).__name__
-            log.warning("youtube %s: download failed after %.1f MB: %s", vid, it.have / 1e6, it.error)
+            log.warning("youtube %s: download failed after %.1f MB: %s", _name(vid, it), it.have / 1e6, it.error)
         finally:
             it.sized.set()
             (self.root / f"{vid}.info.json").unlink(missing_ok=True)
@@ -122,4 +124,8 @@ class YtFiles:
                 it = self.items.pop(vid)
                 total -= it.have
                 it.path.unlink(missing_ok=True)
-                log.info("youtube %s: deleted (%s), %.1f MB", vid, why, it.have / 1e6)
+                log.info("youtube %s: deleted (%s), %.1f MB", _name(vid, it), why, it.have / 1e6)
+
+
+def _name(vid, it):
+    return f'"{it.title}" [{vid}]' if it.title else vid

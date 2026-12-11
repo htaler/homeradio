@@ -14,7 +14,7 @@ import aiohttp
 from aiohttp import web
 
 from catalog import BUILTIN, Catalog, Playable, resolve_url, ytdl_info
-from players import Discovery
+from players import Discovery, track_text
 from plex import DIRECT, Plex
 from station import BITRATE, METAINT, Station, icy_block
 from ytfiles import YtFiles
@@ -109,7 +109,7 @@ class Ctx:
             ua = (info.get("http_headers") or {}).get("User-Agent")
             if info.get("is_live") or not info.get("id"):
                 return info["url"], ua, bool(info.get("is_live"))  # live streams can't be downloaded
-            self.yt.ensure(info["id"], info)
+            self.yt.ensure(info["id"], info, title=p.name)
             return f"{LOCAL}/yt/file/{info['id']}", None, False
         url, _, _, _ = resolve_url(p.urls[attempt % len(p.urls)])
         return url, None, True
@@ -167,7 +167,7 @@ class Ctx:
         if not inp.startswith("yt:"):
             return inp, None
         vid = inp[3:]
-        it = self.yt.ensure(vid)
+        it = self.yt.ensure(vid, title=track_text(t))
         it.sized.wait(120)                        # until yt-dlp knows the size (or gave up)
         if it.error:
             raise ValueError(it.error)            # e.g. a video that went private: the queue skips it
@@ -322,6 +322,8 @@ async def api_play(req):
         return bad(str(e))
     if p.kind == "queue":
         ctx.prefetch(p.tracks[p.start:])
+    log.info("▶ %s: %s (%s)", sp.name, p.name, source_kind(p, src))
+    watcher.seen[sp.id] = ("connecting", None)
     await asyncio.to_thread(sp.play, p, src)
     ctx._save("last", sp.id, src)
     return web.json_response(sp.info())
@@ -330,6 +332,9 @@ async def api_play(req):
 @routes.post("/api/speakers/{sid}/stop")
 async def api_stop(req):
     sp = speaker(req)
+    if sp.status != "idle":
+        log.info("■ %s: stopped", sp.name)
+    watcher.seen[sp.id] = ("idle", None)
     await asyncio.to_thread(sp.stop)
     return web.json_response(sp.info())
 
@@ -812,6 +817,64 @@ async def mp3_response(req, url, ua):
     return resp
 
 
+# ---------- what each speaker plays, in the log ----------
+
+def source_kind(p, src):
+    if p.meta and p.meta[0] == "station":
+        return "Plex radio"
+    if src.get("type") == "plex_album":
+        return f"Plex album, {len(p.tracks)} tracks"
+    if p.kind == "queue":
+        yt = p.tracks and p.tracks[0].get("input", "").startswith("yt:")
+        return f"{'YouTube playlist' if yt else 'queue'}, {len(p.tracks)} tracks"
+    return "YouTube" if p.kind == "ytdl" else "radio"
+
+
+class Watcher:
+    """Every 10 s: log song changes (albums, YouTube playlists, radio titles) and the end of
+    playback for each speaker. Cast speakers walk their queue by themselves, so this is the only
+    place that sees their track changes. The Plex radio logs its own songs (station.py)."""
+    EVERY = 10
+
+    def __init__(self):
+        self.seen = {}       # speaker id -> (status, now-playing text)
+
+    async def run(self, _app):
+        task = asyncio.create_task(self._loop())
+        yield
+        task.cancel()
+
+    async def _loop(self):
+        while True:
+            await asyncio.sleep(self.EVERY)
+            for sp in list(discovery.speakers.values()):
+                try:
+                    await self._check(sp)
+                except Exception as e:
+                    log.debug("watcher %s: %s", sp.name, e)
+
+    async def _check(self, sp):
+        info = await asyncio.to_thread(sp.info)    # Cast: also notices a finished album
+        status, p = info["status"], sp.playable
+        old_status, old_text = self.seen.get(sp.id, ("idle", None))
+        text = old_text
+        if status == "playing" and p:
+            if p.kind == "queue":
+                text = info.get("track")
+            elif not (p.meta and p.meta[0] == "station"):
+                text = await asyncio.to_thread(ctx.now_playing, p)
+            if text and text != old_text:
+                log.info("♪ %s: %s", sp.name, text)
+        elif status == "idle" and old_status != "idle":
+            log.info("■ %s: ended", sp.name)
+            text = None
+        if status in ("playing", "idle"):
+            self.seen[sp.id] = (status, text)
+
+
+watcher = Watcher()
+
+
 # ---------- play history to Plex ----------
 
 class PlexReporter:
@@ -902,6 +965,7 @@ def main():
     app.add_routes(routes)
     if ctx.plex:
         app.cleanup_ctx.append(reporter.run)
+    app.cleanup_ctx.append(watcher.run)
 
     async def stop_stations(_):
         for st in stations.values():
