@@ -110,7 +110,7 @@ class Ctx:
             ua = (info.get("http_headers") or {}).get("User-Agent")
             if info.get("is_live") or not info.get("id"):
                 return info["url"], ua, bool(info.get("is_live"))  # live streams can't be downloaded
-            self.yt.ensure(info["id"], info["url"], ua)
+            self.yt.ensure(info["id"], info["url"], ua, refresh=lambda: self._yt_resolve(info["id"])[:2])
             return f"{LOCAL}/yt/file/{info['id']}", None, False
         url, _, _, _ = resolve_url(p.urls[attempt % len(p.urls)])
         return url, None, True
@@ -174,12 +174,17 @@ class Ctx:
             return f"{LOCAL}/yt/file/{vid}", None
         hit = self._yt_cache.get(vid)
         if not (hit and time.time() - hit[2] < 3 * 3600) or (it and it.error):
-            info = ytdl_info(f"https://www.youtube.com/watch?v={vid}")
-            hit = self._yt_cache[vid] = (info["url"], (info.get("http_headers") or {}).get("User-Agent"), time.time())
+            hit = self._yt_resolve(vid)
         if not download:
             return hit[0], hit[1]
-        self.yt.ensure(vid, hit[0], hit[1])
+        self.yt.ensure(vid, hit[0], hit[1], refresh=lambda: self._yt_resolve(vid)[:2])
         return f"{LOCAL}/yt/file/{vid}", None
+
+    def _yt_resolve(self, vid):
+        """-> (googlevideo url, user agent, resolved_at), fresh from yt-dlp, and cached."""
+        info = ytdl_info(f"https://www.youtube.com/watch?v={vid}")
+        hit = self._yt_cache[vid] = (info["url"], (info.get("http_headers") or {}).get("User-Agent"), time.time())
+        return hit
 
     def prefetch(self, tracks):
         """Resolve upcoming YouTube tracks in the background so track changes don't wait for yt-dlp."""

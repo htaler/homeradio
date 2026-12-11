@@ -490,6 +490,8 @@ class AirPlaySpeaker(Speaker):
                 self._written += n
         except (BrokenPipeError, OSError, ValueError):
             broken = True
+        if broken and ff.poll() is None:
+            ff.kill()        # nobody reads its output any more: waiting for it would hang forever
         return ff.wait(), broken
 
     def _feed_queue(self, p, cl, st, ev):

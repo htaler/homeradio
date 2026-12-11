@@ -52,15 +52,16 @@ class YtFiles:
             except Exception as e:
                 log.warning("youtube cleanup: %s", e)
 
-    def ensure(self, vid, url, ua):
-        """Start downloading vid unless it's on disk or on its way. -> Item. Doesn't block."""
+    def ensure(self, vid, url, ua, refresh=None):
+        """Start downloading vid unless it's on disk or on its way. -> Item. Doesn't block.
+        refresh() -> (url, ua): a fresh address if YouTube refuses this one (403)."""
         with self.lock:
             it = self.items.get(vid)
             if it and not it.error:
                 it.used = time.time()
                 return it
             it = self.items[vid] = Item(self.root / f"{vid}.audio")
-        threading.Thread(target=self._download, args=(it, url, ua), daemon=True).start()
+        threading.Thread(target=self._download, args=(it, url, ua, refresh), daemon=True).start()
         return it
 
     def get(self, vid):
@@ -69,7 +70,7 @@ class YtFiles:
             it.used = time.time()
         return it
 
-    def _download(self, it, url, ua):
+    def _download(self, it, url, ua, refresh=None):
         t0 = time.time()
         try:
             with open(it.path, "wb") as f:
@@ -77,7 +78,15 @@ class YtFiles:
                     end = it.have + CHUNK - 1
                     if it.size:
                         end = min(end, it.size - 1)
-                    data, total = self._chunk(url, ua, it.have, end)
+                    try:
+                        data, total = self._chunk(url, ua, it.have, end)
+                    except urllib.error.HTTPError as e:
+                        if e.code not in (401, 403, 410) or not refresh:
+                            raise
+                        log.info("youtube %s: address refused (%s), asking for a new one", it.path.stem, e.code)
+                        url, ua = refresh()
+                        refresh = None                    # once: a second refusal is a real error
+                        continue
                     if not it.size:
                         it.size = total or 0
                         it.sized.set()
