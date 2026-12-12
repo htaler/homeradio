@@ -1010,6 +1010,11 @@ def main():
         app.cleanup_ctx.append(reporter.run)
     app.cleanup_ctx.append(watcher.run)
 
+    async def warm_stations(_):
+        for st in stations.values():
+            app["warm"] = asyncio.create_task(st.warm())   # in the background: don't delay startup
+    app.on_startup.append(warm_stations)
+
     async def stop_stations(_):
         for st in stations.values():
             await st.close()

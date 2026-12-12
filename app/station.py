@@ -242,25 +242,49 @@ class Station:
         """Track after track (and a jingle before each jump) into the encoder, paced to real time."""
         self._clock, self._written = time.monotonic(), 0
         fails = 0
-        while not self._idle():
-            t = await self._next_track()
-            how = f"flow {t['distance']:.2f}" if t.get("distance") is not None else "jump"
-            if t.get("jump") and await self._jingle(enc) is None:   # the jingle goes before the song it introduces
-                return
-            log.info("station %s: next %s - %s [%s, %s] (listeners %d)", self.id, t["artist"], t["title"],
-                     t["popularity"], how, len(self.listeners))
-            self._at_ear(self._now, t)               # listeners hear it once the encoder's lead has played out
-            played = await self._pipe(enc, ["-reconnect", "1", "-reconnect_delay_max", "5",
-                                            "-i", self.ctx.plex.part_url(t), *await self._level(t)])
-            if played is None:
-                return
-            if played < 1:                            # unreadable file: skip, but don't spin
-                fails += 1
-                if fails >= 5:
-                    raise RuntimeError("five tracks in a row failed to decode")
-                continue
-            fails = 0
-            self._at_ear(lambda t=t, d=played: asyncio.ensure_future(self._played(t, d)))
+        nxt = asyncio.create_task(self._prepare())
+        try:
+            while not self._idle():
+                t, level = await nxt
+                # pick the following track now, while this one plays: Plex can take 10-30 s to answer
+                # (sonic neighbours on a busy NAS), and only LEAD seconds of audio are buffered
+                nxt = asyncio.create_task(self._prepare())
+                how = f"flow {t['distance']:.2f}" if t.get("distance") is not None else "jump"
+                if t.get("jump") and await self._jingle(enc) is None:   # the jingle goes before the song it introduces
+                    return
+                log.info("station %s: next %s - %s [%s, %s] (listeners %d)", self.id, t["artist"], t["title"],
+                         t["popularity"], how, len(self.listeners))
+                self._at_ear(self._now, t)           # listeners hear it once the encoder's lead has played out
+                played = await self._pipe(enc, ["-reconnect", "1", "-reconnect_delay_max", "5",
+                                                "-i", self.ctx.plex.part_url(t), *level])
+                if played is None:
+                    return
+                if played < 1:                            # unreadable file: skip, but don't spin
+                    fails += 1
+                    if fails >= 5:
+                        raise RuntimeError("five tracks in a row failed to decode")
+                    continue
+                fails = 0
+                self._at_ear(lambda t=t, d=played: asyncio.ensure_future(self._played(t, d)))
+        finally:
+            nxt.cancel()
+
+    async def _prepare(self):
+        """The next track and its volume filter: everything that waits on Plex."""
+        t = await self._next_track()
+        return t, await self._level(t)
+
+    async def warm(self):
+        """Fill the empty pools ahead of the first listener (each Plex query can take ~10 s)."""
+        plex = self.ctx.plex
+        if plex is None:
+            return
+        empty = [n for n in POOLS if not self._pools[n]]
+        got = await asyncio.gather(*(plex.random_tracks(100, POOLS[n][1]) for n in empty), return_exceptions=True)
+        for n, r in zip(empty, got):
+            if isinstance(r, list) and not self._pools[n]:
+                self._pools[n] += r
+        log.info("station %s: pools ready (%s)", self.id, ", ".join(f"{n} {len(self._pools[n])}" for n in POOLS))
 
     def _idle(self):
         return bool(self._stop_at and time.monotonic() > self._stop_at and not self.listeners)
