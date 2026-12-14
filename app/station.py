@@ -53,6 +53,10 @@ XMAS = re.compile("|".join([
     r"pastora[lł]k", r"w betlejem", r"przybie[zż]eli", r"anio[lł] pasterzom", r"jezus malusie",
     r"gore gwiazda", r"[sś]wi[eę]ta,? [sś]wi[eę]ta"]), re.I)
 HOLIDAY_GENRES = r"holiday|christmas|xmas"   # Plex genres (album or track) treated as Christmas
+# stand-up and spoken word (Plex genre "Comedy/Spoken", AllMusic styles) is skipped,
+# unless the album also has a music style: Weird Al, comedy rock and Zappa stay
+SPOKEN_TAGS = r"comedy/spoken|spoken word|stand-?up|humou?r|political comedy|audiobook|speech|interview"
+MUSIC_COMEDY = r"parody|novelty|comedy rock|music comedy|comedy rap|country comedy"
 FRESH_DAYS = 7                           # a track played in Plex within this many days is held back
 MIN_SECONDS = 60                         # skips intros, trailers, skits
 
@@ -76,6 +80,7 @@ class Station:
         self._recent_artists = {}               # artist key -> when last picked (time.time())
         self._pools = {name: [] for name in POOLS}
         self._holiday = (0.0, set(), set())   # (fetched at, album ids, track ids) with a Holiday genre
+        self._spoken = (0.0, set())           # (fetched at, album ids): stand-up and spoken word
         self._flow_left = 0                    # tracks left in the current sonic run
         self._last_id = None                   # the last track picked (the flow continues from it)
 
@@ -118,6 +123,8 @@ class Station:
                 self._holiday = (time.time(), *await plex.genre_ids(HOLIDAY_GENRES))
             except Exception:
                 self._holiday = (time.time(), *self._holiday[1:])
+        if time.time() - self._spoken[0] > 6 * 3600:
+            await self._refresh_spoken(plex)
         t = await self._flow_track(plex) if self._flow_left > 0 and self._last_id else None
         if t:
             self._flow_left -= 1
@@ -184,6 +191,8 @@ class Station:
         if t["id"] in self._recent_ids or _song(t) in self._recent_songs:
             return False
         if time.time() - self._recent_artists.get(_artist(t), 0) < ARTIST_HOURS * 3600 or t["duration"] < MIN_SECONDS:
+            return False
+        if t["album_id"] in self._spoken[1]:                 # stand-up, spoken word
             return False
         if t["rating"] and t["rating"] <= 4:                 # 1-2 stars: you don't want it
             return False
@@ -274,13 +283,22 @@ class Station:
         t = await self._next_track()
         return t, await self._level(t)
 
+    async def _refresh_spoken(self, plex):
+        try:
+            self._spoken = (time.time(), await plex.spoken_album_ids(SPOKEN_TAGS, MUSIC_COMEDY))
+            log.info("station %s: skipping %d spoken-word albums", self.id, len(self._spoken[1]))
+        except Exception as e:
+            log.warning("station %s: spoken-word lookup failed: %s", self.id, e)
+            self._spoken = (time.time(), self._spoken[1])
+
     async def warm(self):
         """Fill the empty pools ahead of the first listener (each Plex query can take ~10 s)."""
         plex = self.ctx.plex
         if plex is None:
             return
         empty = [n for n in POOLS if not self._pools[n]]
-        got = await asyncio.gather(*(plex.random_tracks(100, POOLS[n][1]) for n in empty), return_exceptions=True)
+        got = await asyncio.gather(*(plex.random_tracks(100, POOLS[n][1]) for n in empty),
+                                   self._refresh_spoken(plex), return_exceptions=True)
         for n, r in zip(empty, got):
             if isinstance(r, list) and not self._pools[n]:
                 self._pools[n] += r

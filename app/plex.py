@@ -117,6 +117,24 @@ class Plex:
                 out.update(x["ratingKey"] for x in raw)
         return albums, tracks
 
+    async def spoken_album_ids(self, spoken, music):
+        """-> album ratingKeys that are talk, not music: tagged with a genre or style matching
+        `spoken` (regex), minus any that also carry a style matching `music` (parody songs,
+        comedy rock: those stay). Styles are AllMusic's finer tags on top of Plex's ~20 genres."""
+        import re
+        sec = await self.music_section()
+        talk, songs = set(), set()
+        for kind in ("genre", "style"):
+            for tag in (await self.get(f"/library/sections/{sec}/{kind}")).get("Directory", []):
+                title = tag.get("title", "")
+                out = songs if kind == "style" and re.search(music, title, re.I) else \
+                    talk if re.search(spoken, title, re.I) else None
+                if out is None:
+                    continue
+                raw = (await self.get(f"/library/sections/{sec}/all?type=9&{kind}={tag['key']}")).get("Metadata", [])
+                out.update(x["ratingKey"] for x in raw)
+        return talk - songs
+
     async def loudness(self, tid):
         """-> (gain dB, peak) from Plex's loudness analysis, or None."""
         meta = (await self.get(f"/library/metadata/{int(tid)}")).get("Metadata", [{}])[0]
