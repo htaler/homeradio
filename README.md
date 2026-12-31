@@ -31,21 +31,21 @@ More: [Plex albums and phone screenshots](#screenshots).
 
 **Plex albums**: the cover wall
 
-<img src="assets/albums.png" alt="Albums view: player bar, search, sorting and a wall of album covers" width="100%">
+<img src="assets/albums.jpg" alt="Albums view: player bar, search, sorting and a wall of album covers" width="100%">
 
 **An open album**: play it all, shuffle, or start from any track
 
-<img src="assets/album.png" alt="An open album with Play, Shuffle and the track list" width="100%">
+<img src="assets/album.jpg" alt="An open album with Play, Shuffle and the track list" width="100%">
 
 **On a phone**
 
 <p align="center">
   <img src="assets/phone.png" alt="Radio view on a phone" width="300">
   &nbsp;&nbsp;
-  <img src="assets/phone-albums.png" alt="Albums view on a phone" width="300">
+  <img src="assets/phone-albums.jpg" alt="Albums view on a phone" width="300">
 </p>
 
-<sub>Screenshots show demo data: the speakers, albums and covers are made up.</sub>
+<sub>The speakers are made up; the albums are a random pick from a real Plex library. Cover art belongs to its respective owners.</sub>
 
 ## Why AirPlay goes through cliraop
 
