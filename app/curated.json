@@ -166,6 +166,14 @@
 "url": "https://mountain-chill.radiocult.fm/stream"
 },
 {
+"id": "nordic-lodge",
+"name": "Nordic Lodge",
+"desc": "Copenhagen-based downtempo and lounge.",
+"home": "https://www.nordiclodgeradio.com/",
+"fav": false,
+"url": "http://radio.streemlion.com:1160/stream"
+},
+{
 "id": "nts-field-recordings",
 "name": "NTS - Field Recordings",
 "desc": "Listener-submitted field recordings of homes, cities, and gardens worldwide.",
@@ -196,6 +204,14 @@
 "home": "https://www.radioislanegra.com/",
 "fav": false,
 "url": "https://radioislanegra.org/radio/8000/basic.aac"
+},
+{
+"id": "radio-of-magic",
+"name": "Radio of Magic",
+"desc": "Unofficial ride, show and park music from Disneyland Paris, run by one fan since 2012.",
+"home": "https://www.radio-of-magic.com/en/",
+"fav": false,
+"url": "https://play.radioking.io/radio-of-magic-stream"
 },
 {
 "id": "rain-thunderstorms-sounds",
@@ -1029,7 +1045,7 @@
 "desc": "DJ sets from a Brooklyn shipping container.",
 "home": "https://www.thelotradio.com",
 "fav": true,
-"url": "https://livepeercdn.studio/hls/85c28sa2o8wppm58/index.m3u8"
+"url": "https://live-test.thelotradio.com/live/vaudio/index.m3u8"
 },
 {
 "id": "lyl-radio",
@@ -1454,6 +1470,14 @@
 "home": "https://sohoradio.com/",
 "fav": false,
 "url": "https://sohoradiomusic.doughunt.co.uk:8010/320mp3"
+},
+{
+"id": "spaz-radio",
+"name": "SPAZ Radio",
+"desc": "Underground DJ sets from the Bay Area collective behind free festivals and DIY art events.",
+"home": "https://www.spaz.org/radio/",
+"fav": false,
+"url": "http://radio.spaz.org:8050/radio"
 },
 {
 "id": "station-station",
@@ -2178,6 +2202,14 @@
 "home": "https://tm-radio.com/",
 "fav": false,
 "url": "https://stream.tm-radio.com/tribalmixes"
+},
+{
+"id": "trax-radio-uk",
+"name": "Trax Radio UK",
+"desc": "Live DJ sets every night from 6pm, independent since 1996, house to breakbeat and electro.",
+"home": "https://trax-radio-uk.com/",
+"fav": false,
+"url": "https://stream.trax-radio-uk.com/listen/trax/radio.aac"
 }
 ]
 },
@@ -3034,6 +3066,14 @@
 "url": "http://london-dedicated.myautodj.com:8862/stream"
 },
 {
+"id": "la-grosse-radio-reggae",
+"name": "La Grosse Radio - Reggae",
+"desc": "Roots, dub, dancehall and self-released reggae from a volunteer-run French non-profit, since 2003.",
+"home": "https://www.lagrosseradio.com/radio-reggae/ecouter-radio-reggae/",
+"fav": false,
+"url": "http://hd.lagrosseradio.info/lagrosseradio-reggae-192.mp3"
+},
+{
 "id": "nts-island-time",
 "name": "NTS - Island Time",
 "desc": "Reggae, dub, and rocksteady rhythms out of the Caribbean.",
@@ -3674,14 +3714,6 @@
 "url": "http://stream.radio.co/s63541ce9b/listen"
 },
 {
-"id": "dead-air",
-"name": "Dead Air",
-"desc": "Spooky songs, novelty records and horror movie clips, run by a radio veteran since 2012.",
-"home": "https://deadair.co/",
-"fav": false,
-"url": "https://screamcheese.radioca.st/stream"
-},
-{
 "id": "holidaze-halloween-radio",
 "name": "Holidaze Halloween Radio",
 "desc": "Horror punk, horror surf, murder ballads and psychobilly, hosted by Queen Halloween since 2009.",
@@ -3826,5 +3858,5 @@
 ]
 }
 ],
-"updated": 1796556449
+"updated": 1798704140
 }

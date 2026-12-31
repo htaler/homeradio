@@ -1,11 +1,21 @@
+<p align="center"><img src="assets/header.png" alt="Home Radio: radio, Plex and YouTube on the speakers you already own" width="100%"></p>
+
 # Home Radio
 
 A small self-hosted web app that puts internet radio, your **Plex music library** and YouTube audio on the speakers in your house: **Google Cast** devices, **AirPlay** receivers, or the browser you're holding. One Docker container on a NAS or home server, one web page, no accounts, no cloud. Playback keeps going when your phone is off: the server is the player.
 
+| Speakers and My stations | Browse 16 genres |
+|:---:|:---:|
+| <img src="assets/radio.png" alt="Radio view: four speakers, two of them playing, and the pinned stations" width="420"> | <img src="assets/browse.png" alt="The Jazz &amp; Blues genre with station descriptions" width="420"> |
+
+More: [Plex albums and phone screenshots](#screenshots).
+
+## Features
+
 - **Speakers found automatically** over mDNS: Google Cast (Nest/Google speakers, smart displays, TVs) and AirPlay (RAOP) receivers.
 - **My stations, one search, browse**: the stations you actually play are pinned at the top (shared by every device in the house). Everything else is one diacritics-insensitive search away, or browsed by source and genre with one-line descriptions. No 100-item dropdowns. While a station plays, **☆ Add to My stations** on the speaker card pins it in one tap.
-- **AudioAddict premium**: one listen key unlocks all six networks (DI.FM, RadioTunes, Rock Radio, JazzRadio, Classical Radio, Zen Radio), with your DI.FM favorites marked (optional).
-- **466 curated stations in 16 genres** from [recommended-radio-streams](https://github.com/deroverda/recommended-radio-streams) (underground electronic, freeform, jazz, ambient and more), with descriptions, homepages and the curator's picks. A snapshot ships with the app; **Update lists** fetches the current list and AudioAddict's channels and shows what's new and what's gone.
+- **AudioAddict premium**: one listen key unlocks 382 channels on six networks (DI.FM, RadioTunes, Rock Radio, JazzRadio, Classical Radio, Zen Radio), with your DI.FM favorites marked (optional).
+- **470 curated stations in 16 genres** from [recommended-radio-streams](https://github.com/deroverda/recommended-radio-streams) (underground electronic, freeform, jazz, ambient and more), with descriptions, homepages and the curator's picks. A snapshot ships with the app; **Update lists** fetches the current list and AudioAddict's channels and shows what's new and what's gone.
 - **Built-in stations**: Radio Paradise (Main, Mellow, Rock, Global, Serenity), Radio 357, Radio Nowy Świat.
 - **Plex albums** (optional): a separate Albums view (`/plex`) with your whole music library as a cover wall: search (diacritics-insensitive), sort, Play / Shuffle / play from a track, ⏮ ⏯ ⏭ on every speaker type. Built for libraries with thousands of albums.
 - **Plex radio**: your library as a real internet-radio stream at `/radio/plex.mp3`. It's a smart shuffle: about a quarter of the songs are well known (Last.fm popularity), the rest are deep cuts and your 4–5★ tracks. With Plex sonic analysis it plays short runs of songs that sound alike, then jumps somewhere new. Volume is evened out between songs. Paste the link into VLC, a phone radio app or a car, or pick it under Built-in. Everyone hears the same song, with titles in the stream. It runs only while someone listens.
@@ -15,7 +25,27 @@ A small self-hosted web app that puts internet radio, your **Plex music library*
 - **"This device"**: play in the browser itself. Radio streams go straight from the station to the browser, and the server only steps in for YouTube and formats the browser can't play. Lock-screen controls via the Media Session API.
 - **Installable app**: an **⬇ Install app** button adds Home Radio to the Dock or home screen with its own icon and window (Safari *Add to Dock*, Chrome *Create shortcut → Open as window*, iOS *Add to Home Screen*). Over HTTPS, Chrome and Edge show their one-click install prompt instead. The service worker has no fetch handler, so streams never pass through it.
 - Per-speaker volume and stop; several speakers can play different things at once.
-- **Nothing is downloaded or stored**: audio is streamed and decoded in memory, and the server's data folder holds only settings and links (~100 KB).
+- **No audio is kept**: everything is streamed and decoded in memory, apart from the temporary YouTube files above. The data folder holds only settings, links and cached station lists.
+
+## Screenshots
+
+**Plex albums**: the cover wall
+
+<img src="assets/albums.png" alt="Albums view: player bar, search, sorting and a wall of album covers" width="100%">
+
+**An open album**: play it all, shuffle, or start from any track
+
+<img src="assets/album.png" alt="An open album with Play, Shuffle and the track list" width="100%">
+
+**On a phone**
+
+<p align="center">
+  <img src="assets/phone.png" alt="Radio view on a phone" width="300">
+  &nbsp;&nbsp;
+  <img src="assets/phone-albums.png" alt="Albums view on a phone" width="300">
+</p>
+
+<sub>Screenshots show demo data: the speakers, albums and covers are made up.</sub>
 
 ## Why AirPlay goes through cliraop
 
@@ -25,7 +55,7 @@ Many AirPlay 2 receivers that aren't Apple devices (in my case a Belkin SOUNDFOR
 ffmpeg (any source → 44.1 kHz s16le PCM) → Python (software volume) → cliraop → receiver
 ```
 
-[cliraop](https://github.com/philippe44/libraop) is built from source in the Dockerfile, from a pinned commit plus [`cliraop-home-radio.patch`](cliraop-home-radio.patch), which fixes three problems in its demo main loop:
+[cliraop](https://github.com/philippe44/libraop) is built from source in the Dockerfile, from a pinned commit plus [`cliraop-home-radio.patch`](cliraop-home-radio.patch), which fixes four problems:
 
 1. **Partial pipe reads corrupt audio.** `read()` on a pipe can return a byte count that isn't a multiple of a frame. The remainder was dropped, which misaligned the 16-bit samples and produced loud noise, mostly in the first seconds of a stream.
 2. **Busy-wait.** The loop polled the player with no sleep, so it used 100% of a CPU core for the whole stream. With the patch the container uses about 1–2% CPU while streaming.
@@ -133,6 +163,8 @@ Anyone on your network who can open the page can change these settings, the same
 | `airplay_max_volume` | cliraop volume, 0–100 (maps to −30…0 dB on the receiver). The page's slider scales below this. Default 80. |
 | `plex.url` | Plex Media Server address as seen from the container. With host networking on the same machine: `http://127.0.0.1:32400`. |
 | `plex.token` | Your Plex token. Leave the `plex` block out to hide the Albums view. |
+| `radio_name` | Name of the Plex radio station. Default "Plex Radio". |
+| `radio_exclude` | Plex radio's **Never play** list: an array of text fragments matched against file paths. |
 
 **Getting the Plex token:** in Plex Web, open any item → ⋯ → *Get Info* → *View XML*. The token is the `X-Plex-Token=` value in the address bar. On the Plex server machine it's also `PlexOnlineToken` in `Preferences.xml`.
 
@@ -150,7 +182,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 CLIRAOP=/path/to/cliraop PATH="$PWD/.venv/bin:$PATH" .venv/bin/python app/app.py
 ```
 
-Environment variables: `DATA` (default `./data`), `PORT` (default `8780`), `CLIRAOP` (default `cliraop`).
+Environment variables: `DATA` (default `./data`), `PORT` (default `8780`), `CLIRAOP` (default `cliraop`), `YT_CACHE` (temporary YouTube files, default `/tmp/homeradio-yt`), `JINGLES` (Plex radio jingles, default `jingles` in the data folder).
 
 ## Notes and limitations
 
