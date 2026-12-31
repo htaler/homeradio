@@ -86,9 +86,26 @@ MP3, FLAC and AAC pass through untouched, with HTTP Range support for seeking. O
 - Stand-up and spoken word never play. The station skips albums with Plex's "Comedy/Spoken" genre or a stand-up / spoken-word / humor style, unless the album also has a music style (song parody, novelty, comedy rock), so comedy music like "Weird Al" Yankovic still plays.
 - **Never play** (Settings → Plex radio): one entry per line. A song is skipped whenever its file path contains an entry, capitals ignored, so an entry can be a folder, an artist, an album or a single word, e.g. `Audiobooks` or `/Soundtracks/`. It applies from the next song.
 - Volume: Plex's loudness analysis (`gain`) plus 5 dB, boosts capped at 6 dB, with a limiter. The stream lands around −14 LUFS.
-- Jingles (optional): put short audio clips (mp3, m4a, ogg, flac, wav) in `data/jingles/`, or mount any folder and point the `JINGLES` environment variable at it. A random one plays when the stream starts and before every jump, never the same one twice in a row, loudness-matched to the music. The folder is read each time, so new clips are picked up without a restart. The encoder starts with the first listener and stops 20 s after the last one leaves. CPU cost is the same for one listener or ten. Each listener needs about 0.2 Mbit/s of bandwidth. Plays are reported to Plex as one device, "Home Radio station". The station's name (default "Plex Radio") is set on the Settings page. Cast speakers with a screen show that name and the Home Radio logo: they don't take title changes in the middle of a live stream, and reconnecting at each song leaves a gap. The page, the phone's lock screen and radio apps show every song.
+- Jingles (optional): put short audio clips (mp3, m4a, ogg, flac, wav) in `data/jingles/`, or [use another folder](#jingles-folder). A random one plays when the stream starts and before every jump, never the same one twice in a row, loudness-matched to the music. The folder is read each time, so new clips are picked up without a restart. The encoder starts with the first listener and stops 20 s after the last one leaves. CPU cost is the same for one listener or ten. Each listener needs about 0.2 Mbit/s of bandwidth. Plays are reported to Plex as one device, "Home Radio station". The station's name (default "Plex Radio") is set on the Settings page. Cast speakers with a screen show that name and the Home Radio logo: they don't take title changes in the middle of a live stream, and reconnecting at each song leaves a gap. The page, the phone's lock screen and radio apps show every song.
 
 Play history: the server reports each player's Plex track to `/:/timeline` every 10 s ("Now Playing" in Plex), then sends `stopped` on a track change. Plex counts the play itself at ≥90%; a track left within 15 s of its end counts as played, so short tracks aren't missed between samples. Each speaker shows up in Plex as its own device. "This device" reports through the page.
+
+### Jingles folder
+
+There's no jingles setting on the Settings page: the app plays whatever clips it finds in the folder. By default that's `jingles` inside your data folder, e.g. `/share/Container/home-radio/data/jingles/` on QNAP. Create it if it doesn't exist.
+
+To keep the clips somewhere else, mount that folder and point `JINGLES` at it. Add the two marked lines to your `compose.yml` or NAS app, then recreate the container:
+
+```yaml
+    environment:
+      - TZ=UTC
+      - JINGLES=/jingles                         # add: the folder as the container sees it
+    volumes:
+      - /share/Container/home-radio/data:/data
+      - /share/Music/jingles:/jingles:ro         # add: your folder : /jingles (read-only is enough)
+```
+
+To turn jingles off, empty the folder.
 
 ## Running it
 
