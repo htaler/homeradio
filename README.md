@@ -100,7 +100,8 @@ The station's name (default "Plex Radio") and its **Never play** list are on the
 
 **Sound and playback:**
 - Volume: Plex's loudness analysis (`gain`) plus 5 dB, boosts capped at 6 dB, with a limiter. The stream lands around −14 LUFS.
-- The encoder starts with the first listener and stops 20 s after the last one leaves. CPU cost is the same for one listener or ten. Each listener needs about 0.2 Mbit/s of bandwidth.
+- The station starts with the first listener. Everyone who tunes in after that joins the same broadcast and hears the same song at the same point, give or take a few seconds of buffering, like on a real radio station. It stops 20 s after the last listener leaves.
+- CPU cost is the same for one listener or ten. Each listener needs about 0.2 Mbit/s of bandwidth.
 - Plays are reported to Plex as one device, "Home Radio station".
 - Cast speakers with a screen show the station's name and the Home Radio logo: they don't take title changes in the middle of a live stream, and reconnecting at each song leaves a gap. The page, the phone's lock screen and radio apps show every song.
 
