@@ -18,7 +18,7 @@ More: [Plex albums and phone screenshots](#screenshots).
 - **470 curated stations in 16 genres** from [recommended-radio-streams](https://github.com/deroverda/recommended-radio-streams) (underground electronic, freeform, jazz, ambient and more), with descriptions, homepages and the curator's picks. A snapshot ships with the app; **Update lists** fetches the current list and AudioAddict's channels and shows what's new and what's gone.
 - **Built-in stations**: Radio Paradise (Main, Mellow, Rock, Global, Serenity), Radio 357, Radio Nowy Świat.
 - **Plex albums** (optional): a separate Albums view (`/plex`) with your whole music library as a cover wall: search (diacritics-insensitive), sort, Play / Shuffle / play from a track, ⏮ ⏯ ⏭ on every speaker type. Built for libraries with thousands of albums.
-- **Plex radio**: your library as a real internet-radio stream at `/radio/plex.mp3`. It's a smart shuffle: about a quarter of the songs are well known (Last.fm popularity), the rest are deep cuts and your 4–5★ tracks. With Plex sonic analysis it plays short runs of songs that sound alike, then jumps somewhere new. Volume is evened out between songs. Paste the link into VLC, a phone radio app or a car, or pick it under Built-in. Everyone hears the same song, with titles in the stream. It runs only while someone listens.
+- **Plex radio**: your library as a real internet-radio stream at `/radio/plex.mp3`. It's a smart shuffle: about a quarter of the songs are well known (Last.fm popularity), the rest are deep cuts and your 4–5★ tracks. With Plex sonic analysis it plays short runs of songs that sound alike, then jumps somewhere new. Volume is evened out between songs. Paste the link into VLC, a phone radio app or a car, or pick it under Built-in. Everyone hears the same song, with titles in the stream. It runs only while someone listens. It can play your own [jingles](#jingles-plex-radio-only) too. [More about Plex radio](#plex-radio).
 - **Plex play history**: every player reports to Plex like a Plexamp client would. Tracks show under "Now Playing" in Plex, and play counts and history stay correct.
 - **Paste any link**: a stream URL, `.pls`/`.m3u`, a YouTube video or live stream, a **YouTube / YouTube Music playlist or album** (opens like a Plex album: cover and track list, play from any track or shuffle), or anything else [yt-dlp](https://github.com/yt-dlp/yt-dlp) understands. Plays audio only. Only the **link** (and a name) is saved for one-tap replay. YouTube audio is downloaded by yt-dlp to a temporary folder just before it plays (playback starts while the download runs; the next two songs of a playlist are fetched ahead), because YouTube throttles slow streaming and songs would stall mid-way. The files are deleted an hour after last use, the folder stays under 500 MB, and it's emptied whenever the server starts. Set `YT_CACHE` to move it (default `/tmp/homeradio-yt` inside the container). Live streams are streamed as before.
 - **Now playing**: track titles from the AudioAddict and Radio Paradise APIs, or ICY stream metadata.
@@ -78,21 +78,39 @@ The server is the middle man between Plex and the speakers. **The Plex token nev
 
 MP3, FLAC and AAC pass through untouched, with HTTP Range support for seeking. Other formats (Musepack, MP2…) are converted to MP3 on the fly. Covers Plex can't convert show a placeholder.
 
-**Plex radio** (`/radio/plex.mp3`): one ffmpeg per track decodes to raw PCM, and a single MP3 encoder (192 kbit/s) turns the joined PCM into one stream, so tracks follow each other without gaps. The server sends that stream to every listener and inserts ICY titles for clients that ask for them. Picking:
+**Play history**: the server reports each player's Plex track to `/:/timeline` every 10 s ("Now Playing" in Plex), then sends `stopped` on a track change. Plex counts the play itself at ≥90%; a track left within 15 s of its end counts as played, so short tracks aren't missed between samples. Each speaker shows up in Plex as its own device. "This device" reports through the page.
+
+### Plex radio
+
+Plex radio turns your music library into an internet radio station. It appears as soon as Plex is set up. Two ways to listen:
+- in Home Radio, pick it under **Built-in**, on any speaker or on "This device";
+- in VLC, a phone radio app or anything else that plays internet radio, open `http://<server-ip>:8780/radio/plex.mp3`.
+
+The station's name (default "Plex Radio") and its **Never play** list are on the **Settings** page, under *Plex radio*.
+
+**How it works:** one ffmpeg per track decodes to raw PCM, and a single MP3 encoder (192 kbit/s) turns the joined PCM into one stream, so tracks follow each other without gaps. The server sends that stream to every listener and inserts ICY titles for clients that ask for them.
+
+**How it picks songs:**
 - Each run of 3–6 songs starts from one of three groups: hits (≥100k Last.fm listeners, Plex's `ratingCount`), your 4–5★ tracks, or anything else. The share is 35/10/55.
 - The rest of the run comes from the current song's sonic neighbours (`/library/metadata/{id}/nearest`), keeping the same mix where it can. Without sonic analysis, every song is a fresh pick.
 - Skipped: 1–2★ tracks, anything played in Plex within 7 days, tracks under a minute, the last 500 songs (including the same song on another album), and an artist heard within the last 3 hours.
 - Christmas songs play only in December. Outside December the station skips tracks on albums or tracks with a Holiday/Christmas genre in Plex, plus anything with a Christmas word in the song or album title (English, Polish and a few German ones, e.g. "Christmas", "Jingle Bells", "Cicha noc", "kolęda"). It's not perfect, but it catches most of them.
 - Stand-up and spoken word never play. The station skips albums with Plex's "Comedy/Spoken" genre or a stand-up / spoken-word / humor style, unless the album also has a music style (song parody, novelty, comedy rock), so comedy music like "Weird Al" Yankovic still plays.
 - **Never play** (Settings → Plex radio): one entry per line. A song is skipped whenever its file path contains an entry, capitals ignored, so an entry can be a folder, an artist, an album or a single word, e.g. `Audiobooks` or `/Soundtracks/`. It applies from the next song.
+
+**Sound and playback:**
 - Volume: Plex's loudness analysis (`gain`) plus 5 dB, boosts capped at 6 dB, with a limiter. The stream lands around −14 LUFS.
-- Jingles (optional): put short audio clips (mp3, m4a, ogg, flac, wav) in `data/jingles/`, or [use another folder](#jingles-folder). A random one plays when the stream starts and before every jump, never the same one twice in a row, loudness-matched to the music. The folder is read each time, so new clips are picked up without a restart. The encoder starts with the first listener and stops 20 s after the last one leaves. CPU cost is the same for one listener or ten. Each listener needs about 0.2 Mbit/s of bandwidth. Plays are reported to Plex as one device, "Home Radio station". The station's name (default "Plex Radio") is set on the Settings page. Cast speakers with a screen show that name and the Home Radio logo: they don't take title changes in the middle of a live stream, and reconnecting at each song leaves a gap. The page, the phone's lock screen and radio apps show every song.
+- The encoder starts with the first listener and stops 20 s after the last one leaves. CPU cost is the same for one listener or ten. Each listener needs about 0.2 Mbit/s of bandwidth.
+- Plays are reported to Plex as one device, "Home Radio station".
+- Cast speakers with a screen show the station's name and the Home Radio logo: they don't take title changes in the middle of a live stream, and reconnecting at each song leaves a gap. The page, the phone's lock screen and radio apps show every song.
 
-Play history: the server reports each player's Plex track to `/:/timeline` every 10 s ("Now Playing" in Plex), then sends `stopped` on a track change. Plex counts the play itself at ≥90%; a track left within 15 s of its end counts as played, so short tracks aren't missed between samples. Each speaker shows up in Plex as its own device. "This device" reports through the page.
+#### Jingles (Plex radio only)
 
-### Jingles folder
+Plex radio can play short audio clips between songs, like a real station. **Jingles only work on Plex radio**: you won't hear them on other stations, Plex albums, YouTube or pasted links.
 
-There's no jingles setting on the Settings page: the app plays whatever clips it finds in the folder. By default that's `jingles` inside your data folder, e.g. `/share/Container/home-radio/data/jingles/` on QNAP. Create it if it doesn't exist.
+Put your clips (mp3, m4a, ogg, flac, wav) in the jingles folder. A random one plays when the stream starts and before every jump to a new run of songs, never the same one twice in a row, loudness-matched to the music. New clips are picked up without a restart.
+
+There's no jingles option on the Settings page, only the folder. By default that's `jingles` inside your data folder, e.g. `/share/Container/home-radio/data/jingles/` on QNAP. Create it if it doesn't exist.
 
 To keep the clips somewhere else, mount that folder and point `JINGLES` at it. Add the two marked lines to your `compose.yml` or NAS app, then recreate the container:
 
